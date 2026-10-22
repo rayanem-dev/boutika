@@ -1,0 +1,15 @@
+/* blocversion — carte « Version » (site / serveur, ✓ à jour ou ⚠ message). Aucune dépendance.
+ * Couleurs : variables --blv-* (valeurs par défaut = palette Darsy+, clair et sombre). Pour s'accorder à un autre site, les redéfinir dans :root. */
+:root {
+  --blv-card: #fff; --blv-ink: #1f2430; --blv-muted: #6b7385; --blv-line: #e3e6ee; --blv-ok: #2f9e44; --blv-warn: #e8590c;
+}
+:root[data-theme="dark"] {
+  --blv-card: #1c1f28; --blv-ink: #e8eaf0; --blv-muted: #98a0b3; --blv-line: #2b2f3b; --blv-ok: #69db7c; --blv-warn: #ffa94d;
+}
+.blv { display: flex; align-items: center; gap: 8px; color: var(--blv-ink); }
+.blv.blv-carte { background: var(--blv-card); border: 1px solid var(--blv-line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.blv .blv-ico { font-size: 22px; line-height: 1; flex: none; }
+.blv .blv-txt { flex: 1; min-width: 0; }
+.blv .blv-lignes { color: var(--blv-muted); font-size: 13px; }
+.blv .blv-ok { color: var(--blv-ok); font-size: 13px; }
+.blv .blv-alerte { color: var(--blv-warn); font-size: 13px; }

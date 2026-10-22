@@ -1,0 +1,13 @@
+{
+  "name": "boutika",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boutika — gestion universelle de commerce (kiosque, cosmétique, alimentation) : caisse, stock, livraison, multi-boutiques. PWA + Google Apps Script.",
+  "scripts": {
+    "start": "node dev/server.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node dev/build.js",
+    "icons": "node dev/icons.js"
+  },
+  "license": "UNLICENSED"
+}
