@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Boutika">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#F7A23B"/><stop offset="1" stop-color="#EE7F12"/></linearGradient></defs>
+  <rect width="128" height="128" rx="28" fill="#3F7D1E"/>
+  <path d="M26 44 34 24h60l8 20z" fill="#fff"/>
+  <path d="M26 44h12v0c0 7-5.4 12-12 12zM38 44h17c0 7-3.8 12-8.5 12S38 51 38 44zM55 44h18c0 7-4 12-9 12s-9-5-9-12zM73 44h17c0 7-3.8 12-8.5 12S73 51 73 44zM90 44h12c0 7-5.4 12-12 12z" fill="url(#g)"/>
+  <path d="M38 24h17l-3 20H38zM73 24h17l-4 20H70z" fill="url(#g)"/>
+  <rect x="30" y="58" width="68" height="46" rx="6" fill="#fff"/>
+  <rect x="40" y="70" width="28" height="34" rx="3" fill="#3F7D1E"/>
+  <rect x="74" y="70" width="16" height="16" rx="3" fill="#F28C28"/>
+</svg>

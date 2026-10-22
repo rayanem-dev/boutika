@@ -60,6 +60,8 @@ var PUBLIC_ = {
     Setup.install(email_(a[0]), String(a[1]), clip_(a[2], 80)); PropertiesService.getScriptProperties().setProperty('OWNER_EMAILS', email_(a[0]));
     return { ok: true };
   },
+  prospect: function (a) { return Prospects.soumettre(a[0]); },
+  entreprises: function () { return { entreprises: Tenants.vitrine() }; },
   changelog: function () { return { version: CFG.VERSION, copyright: CFG.COPYRIGHT, versions: changelogView('tous') }; },
   charte: function () {
     return { editeur: Tenants.contact().nom, sections: [
