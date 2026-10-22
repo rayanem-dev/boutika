@@ -107,6 +107,7 @@
     ,
     ['✓ Tout est à jour', '✓ Everything is up to date', '✓ كل شيء محدّث'], ['Objet', 'Subject', 'الموضوع'], ['Copié ✓', 'Copied ✓', 'تم النسخ ✓'], ['Impossible de lire la version du site.', 'Unable to read the site version.', 'تعذّر قراءة إصدار الموقع.'],
     ['pce', 'pc', 'قطعة'], ['boîte', 'box', 'علبة'], ['Boissons', 'Drinks', 'مشروبات'],
+    ['Définissez d\'abord la propriété de script INSTALL_KEY (Paramètres du projet Apps Script)', 'First set the script property INSTALL_KEY (Apps Script project settings)', 'عرّف أولاً خاصية السكربت INSTALL_KEY (إعدادات مشروع Apps Script)'],
     // Messages du serveur
     ['Accès refusé', 'Access denied', 'الوصول مرفوض'], ['Accès refusé : ce profil n\'a pas ce droit', 'Access denied: this role does not have this right', 'الوصول مرفوض: هذه الصفة لا تملك هذا الحق'], ['Session expirée : reconnectez-vous', 'Session expired: sign in again', 'انتهت الجلسة: سجّل الدخول مجدداً'],
     ['E-mail ou mot de passe incorrect', 'Incorrect email or password', 'البريد أو كلمة المرور غير صحيحة'], ['Trop de tentatives : réessayez dans 10 minutes', 'Too many attempts: try again in 10 minutes', 'محاولات كثيرة: أعد المحاولة بعد 10 دقائق'], ['Compte désactivé', 'Account disabled', 'الحساب معطّل'],

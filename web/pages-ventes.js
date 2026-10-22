@@ -163,7 +163,7 @@ function CaissePage() {
 }
 function recuBox(r) {
   var v = r.vente; var m; var liv = v.type === 'livraison';
-  var body = h('div', null, h('div', { class: 'empty', style: 'padding:8px' }, h('span', { class: 'big-e' }, liv ? '🚚' : '✅'), h('h3', null, tr(liv ? 'Commande enregistrée' : 'Vente enregistrée')), h('b', null, v.num), h('div', { style: 'font-size:1.8rem;font-weight:800;margin:6px 0' }, money(v.total)),
+  var body = h('div', null, h('div', { style: 'text-align:center;padding:8px' }, h('span', { class: 'big-e', style: 'font-size:2.4rem;display:block' }, liv ? '🚚' : '✅'), h('h3', null, tr(liv ? 'Commande enregistrée' : 'Vente enregistrée')), h('b', null, v.num), h('div', { style: 'font-size:1.8rem;font-weight:800;margin:6px 0' }, money(v.total)),
     r.rendu ? h('div', { class: 'badge warn', style: 'font-size:1rem;padding:6px 16px' }, trf('Rendu : {v}', { v: money(r.rendu) })) : null, liv ? h('p', { class: 'muted' }, trf('À encaisser à la livraison : {v}', { v: money(v.reste) })) : null),
     h('div', { class: 'foot', style: 'justify-content:center' }, h('button', { type: 'button', onclick: function () { printTicket(r); } }, '🖨 ' + tr('Imprimer le ticket')), h('button', { type: 'button', class: 'primary', onclick: function () { m.close(); } }, tr('Nouvelle vente'))));
   m = modal('Terminé', body, { noFocus: true });
