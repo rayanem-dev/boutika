@@ -95,3 +95,13 @@ test('compte suprême : boutiques, création d\'un client, pas d\'accès pour un
   assert.doesNotMatch(await p2.locator('.side').innerText(), /Prospects/); await p2.evaluate(() => { location.hash = '#/clients'; }); await p2.waitForTimeout(500); assert.doesNotMatch(await p2.locator('#page').innerText(), /Nouveau client/);
   await ctx.close(); await g.close();
 });
+
+test('support : l\'éditeur entre dans une boutique, bandeau visible, retour à l\'administration', { skip }, async () => {
+  const ctx = await nav.newContext({ viewport: { width: 1360, height: 860 } }); const page = await connexion(ctx, 'ADMIN', 'admin@boutika.local', 'boutika123');
+  await page.evaluate(() => { location.hash = '#/clients'; }); await page.waitForSelector('text=Entrer dans l’espace');
+  await page.locator('tr', { hasText: 'KIOSQUE' }).first().getByRole('button', { name: /Entrer dans/ }).click();
+  await page.waitForSelector('.banner'); assert.match(await page.locator('.banner').innerText(), /Kiosque El Amel/); assert.match(await page.locator('.top').innerText(), /Kiosque El Amel/);
+  assert.doesNotMatch(await page.locator('.side').innerText(), /Prospects/, 'en support, jamais les droits d\'éditeur');
+  await page.getByRole('button', { name: /Retour à l.administration/ }).click(); await page.waitForSelector('.side >> text=Prospects'); assert.strictEqual(await page.locator('.banner').count(), 0);
+  assert.deepStrictEqual(page.__erreurs, []); await ctx.close();
+});
