@@ -42,6 +42,18 @@ Deux morceaux : le **serveur** (Google Apps Script + Sheets, gratuit, sans hébe
 
 Après chaque modification du serveur : *Déployer → Gérer les déploiements → Nouvelle version*. La carte **Version** (Réglages) et la ligne de version du pied de page (✓ / ⚠) signalent un décalage entre site et serveur.
 
+### Déploiement automatique (comme les autres applications)
+
+`./deploy.sh` (ou `deploy.ps1`) construit, envoie dans Apps Script avec `clasp` et met à jour le déploiement existant : l'adresse `/exec` ne change pas (copier `.clasp.json.example` en `.clasp.json` avec l'ID du projet). Le workflow `.github/workflows/deploy.yml` fait la même chose à chaque envoi sur `main`, après les tests, avec les secrets `CLASPRC_JSON`, `BOUTIKA_SCRIPT_ID`, `BOUTIKA_DEPLOYMENT_ID` (sans eux, seuls les tests tournent).
+
+### Version PHP / MySQL
+
+Même site, même interface, même logique, pour un hébergement classique : `node dev/build.js` produit `dist/php/` à envoyer tel quel (voir `php/README.md` : `config.php`, `php bin/install.php`). Tests : `npm run test:php` (SQLite, ou MySQL avec `BOUTIKA_DSN`) et `npm run test:php:e2e`.
+
+### Aide, traductions et kit commercial
+
+L'aide intégrée (bouton « ? ») vient de `kit/aide.json` ; le kit commercial (manuel PDF, présentation, e-mails, flyer, dépliant) est décrit dans `kit/README.md`.
+
 ## Vendre l'application
 
 - **Essai gratuit** : le formulaire de la page d'accueil alimente *Prospects* ; *Créer l'essai* prépare la boutique (durée au choix) et envoie les accès.

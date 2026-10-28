@@ -3,6 +3,12 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.1.0', date: '2026-10-28', titre: 'Version PHP / MySQL et aide intégrée', points: [
+    'Aide complète dans l’application : guides pas à pas par profil, avec captures d’écran, en français, arabe et anglais.',
+    'Traductions revues et complétées dans les trois langues.',
+    '# Nouvelle version PHP / MySQL, identique à la version Apps Script, pour un hébergement classique.',
+    '§ Déploiement automatique sur Apps Script et kit commercial (manuel, présentation, e-mails, flyer, dépliant).'
+  ] },
   { v: '1.0.0', date: '2026-10-22', titre: 'Première version', points: [
     'Caisse tactile : recherche, scan de code-barres, remises, paiement espèces, carte, CCP ou crédit, ticket imprimable.',
     'Catalogue universel : kiosque, cosmétique, alimentation ou commerce général, avec modèles prêts à l’emploi.',

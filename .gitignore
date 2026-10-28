@@ -7,3 +7,5 @@ kit/.*.html
 php/config.php
 php/data/
 *.sqlite
+.clasp.json
+.deployment-id

@@ -1,0 +1,89 @@
+name: Déployer Boutika sur Apps Script
+
+# À chaque mise à jour du serveur ou du site : tests, puis envoi dans Apps Script et nouvelle version du déploiement existant
+# (l'adresse /exec ne change pas). Si un test échoue, RIEN n'est envoyé. Sans les 3 secrets
+# (CLASPRC_JSON, BOUTIKA_SCRIPT_ID, BOUTIKA_DEPLOYMENT_ID), l'envoi est simplement ignoré avec un avertissement.
+on:
+  push:
+    branches: [main]
+    paths: ['serveur/**', 'web/**', 'appsscript.json', 'dev/build.js', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploiement-boutika
+  cancel-in-progress: false
+
+jobs:
+  tests-php:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8
+        env: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: boutika }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2', extensions: pdo_mysql, pdo_sqlite }
+      - name: Version PHP (SQLite)
+        run: npm run test:php
+      - name: Version PHP (MySQL)
+        run: npm run test:php
+        env:
+          BOUTIKA_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=boutika;charset=utf8mb4'
+          BOUTIKA_DB_USER: root
+          BOUTIKA_DB_PASS: root
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tests
+        run: npm test
+
+      - name: Construire
+        run: node dev/build.js
+
+      - name: Secrets présents ?
+        id: secrets
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          SCRIPT_ID: ${{ secrets.BOUTIKA_SCRIPT_ID }}
+          DEPLOYMENT_ID: ${{ secrets.BOUTIKA_DEPLOYMENT_ID }}
+        run: |
+          if [ -n "$CLASPRC_JSON" ] && [ -n "$SCRIPT_ID" ] && [ -n "$DEPLOYMENT_ID" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Secrets CLASPRC_JSON, BOUTIKA_SCRIPT_ID et BOUTIKA_DEPLOYMENT_ID à renseigner : tests faits, mais rien n'a été envoyé dans Apps Script."; fi
+
+      - name: Installer clasp
+        if: steps.secrets.outputs.ready == 'true'
+        run: npm install -g @google/clasp@2.4.2
+
+      - name: Connexion à Google et projet cible
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          SCRIPT_ID: ${{ secrets.BOUTIKA_SCRIPT_ID }}
+        run: |
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+          printf '{"scriptId":"%s","rootDir":"."}' "$SCRIPT_ID" > dist/appsscript/.clasp.json
+
+      - name: Envoyer le code dans Apps Script
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: dist/appsscript
+        run: clasp push --force
+
+      - name: Nouvelle version du déploiement existant (même adresse /exec)
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: dist/appsscript
+        env:
+          DEPLOYMENT_ID: ${{ secrets.BOUTIKA_DEPLOYMENT_ID }}
+        run: clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "GitHub ${GITHUB_SHA::7}"
+
+      - name: Nettoyage des accès
+        if: always()
+        run: rm -f ~/.clasprc.json dist/appsscript/.clasp.json

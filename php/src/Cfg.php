@@ -2,7 +2,7 @@
 /** Constantes de l'application (port de serveur/Config.gs). */
 class Cfg
 {
-    const VERSION = '1.0.0';
+    const VERSION = '1.1.0';
     const NOM = 'Boutika';
     const EDITEUR = 'Boutika';
     const COPYRIGHT = '© 2026 JawlaDev — Tous droits réservés';
