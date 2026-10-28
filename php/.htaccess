@@ -1,0 +1,11 @@
+# Boutika (Apache) : l'API est api.php ; le reste du code et la configuration ne sont jamais servis.
+Options -Indexes
+<FilesMatch "^(config\.php|config\.sample\.php|.*\.sqlite|.*\.sql|.*\.jsonl)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/?(.*/)?(src|bin|data)/
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "same-origin"
+</IfModule>
+AddType application/manifest+json .webmanifest

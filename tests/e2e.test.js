@@ -1,7 +1,7 @@
 // Parcours réels dans Chromium (Playwright) contre un serveur local jetable. Ignoré si Playwright ou Chromium est absent.
 const test = require('node:test');
 const assert = require('node:assert');
-const { spawn } = require('node:child_process');
+const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
 let chromium = null; try { ({ chromium } = require('playwright')); } catch (e) { try { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); } catch (e2) { /* absent */ } }
 
@@ -10,8 +10,15 @@ let serveur; let nav; let dossier;
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 async function demarrer() {
   dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'boutika-e2e-'));
-  serveur = spawn(process.execPath, [path.join(__dirname, '..', 'dev', 'server.js')], { env: Object.assign({}, process.env, { BOUTIKA_PORT: String(PORT), BOUTIKA_DATA: dossier }), stdio: 'ignore' });
-  for (let i = 0; i < 60; i += 1) { try { const r = await fetch(BASE + '/api?ping=1'); if (r.ok) return; } catch (e) { /* pas prêt */ } await attendre(250); }
+  if (process.env.BOUTIKA_BACKEND === 'php') {
+    // Version PHP : site + API construits dans dist/php, base SQLite jetable, démonstration créée par bin/seed-demo.php
+    const racine = path.join(__dirname, '..'); execFileSync(process.execPath, [path.join(racine, 'dev', 'build.js')], { stdio: 'ignore' });
+    const cfg = path.join(dossier, 'config.php'); fs.writeFileSync(cfg, "<?php return ['dsn' => 'sqlite:" + path.join(dossier, 'e2e.sqlite') + "', 'mail_disabled' => true, 'timezone' => 'Africa/Algiers'];\n");
+    const env = Object.assign({}, process.env, { BOUTIKA_CONFIG: cfg });
+    execFileSync('php', [path.join(racine, 'dist', 'php', 'bin', 'seed-demo.php')], { env, stdio: 'ignore' });
+    serveur = spawn('php', ['-S', '127.0.0.1:' + PORT, '-t', path.join(racine, 'dist', 'php')], { env, stdio: 'ignore' });
+  } else serveur = spawn(process.execPath, [path.join(__dirname, '..', 'dev', 'server.js')], { env: Object.assign({}, process.env, { BOUTIKA_PORT: String(PORT), BOUTIKA_DATA: dossier }), stdio: 'ignore' });
+  for (let i = 0; i < 80; i += 1) { try { const r = await fetch(BASE + '/api' + (process.env.BOUTIKA_BACKEND === 'php' ? '.php' : '') + '?ping=1'); if (r.ok) return; } catch (e) { /* pas prêt */ } await attendre(250); }
   throw new Error('serveur non démarré');
 }
 async function connexion(ctx, code, email, mdp, lang) {
@@ -61,7 +68,7 @@ test('livraison : commande, préparation, envoi, livraison par le livreur avec e
   assert.match(await carte().innerText(), /En livraison/);
   const ctx2 = await nav.newContext({ viewport: { width: 390, height: 780 } }); const liv = await connexion(ctx2, 'BELLE', 'livreur@belle.dz', 'demo1234');
   assert.strictEqual(await liv.locator('.side .navlink').count(), 1, 'le livreur ne voit que ses livraisons');
-  await liv.waitForSelector('.order >> text=Lina Test'); await liv.getByRole('button', { name: /Livrée/ }).click(); await liv.getByRole('button', { name: 'Livrée' }).last().click();
+  const cl = liv.locator('.order', { hasText: 'Lina Test' }); await cl.waitFor(); await cl.getByRole('button', { name: /Livrée/ }).click(); await liv.getByRole('button', { name: 'Livrée' }).last().click();
   await liv.waitForTimeout(900); assert.match(await liv.locator('.kanban').innerText(), /Lina Test/);
   await page.getByRole('button', { name: /Actualiser|↻/ }).first().click().catch(() => {}); await page.reload(); await page.waitForSelector('.order');
   assert.match(await page.locator('.card', { hasText: 'Remise des fonds' }).innerText(), /Yacine/);
@@ -103,5 +110,14 @@ test('support : l\'éditeur entre dans une boutique, bandeau visible, retour à 
   await page.waitForSelector('.banner'); assert.match(await page.locator('.banner').innerText(), /Kiosque El Amel/); assert.match(await page.locator('.top').innerText(), /Kiosque El Amel/);
   assert.doesNotMatch(await page.locator('.side').innerText(), /Prospects/, 'en support, jamais les droits d\'éditeur');
   await page.getByRole('button', { name: /Retour à l.administration/ }).click(); await page.waitForSelector('.side >> text=Prospects'); assert.strictEqual(await page.locator('.banner').count(), 0);
+  assert.deepStrictEqual(page.__erreurs, []); await ctx.close();
+});
+
+test('aide : bouton ?, guides repliables avec captures dans la langue choisie', { skip }, async () => {
+  const ctx = await nav.newContext({ viewport: { width: 1360, height: 860 } }); const page = await connexion(ctx, 'BELLE', 'gerant@belle.dz', 'demo1234', 'en');
+  await page.locator('.helpbtn').click(); await page.waitForSelector('.aide'); assert.ok((await page.locator('.aide').count()) >= 10);
+  await page.locator('.aide-head').nth(4).click(); const img = page.locator('.aide-body:visible img').first(); await img.waitFor();
+  assert.match(await img.getAttribute('src'), /aide\/en\/20-caisse\.webp$/); await page.waitForTimeout(600); assert.ok(await img.evaluate((i) => i.naturalWidth > 100), 'la capture se charge');
+  assert.match(await page.locator('.aide-body:visible').innerText(), /Open Checkout/);
   assert.deepStrictEqual(page.__erreurs, []); await ctx.close();
 });

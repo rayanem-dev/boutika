@@ -1,0 +1,34 @@
+# Boutika — version PHP / MySQL
+
+Même application, même interface, même API que la version Apps Script : seul le serveur change (PHP 7.4+ et MySQL / MariaDB au lieu de Google Sheets). Utile si vous préférez un hébergement classique (o2switch, OVH, Hostinger, un VPS…) ou si une boutique dépasse ce que Google Sheets supporte confortablement.
+
+## Installer (10 minutes)
+
+1. **Construire le dossier à envoyer** : `node dev/build.js` produit `dist/php/` (le site + l'API). Sans Node : copiez le contenu de `web/` à la racine du site, puis `php/api.php`, `php/src/`, `php/bin/`, `php/sql/`, `php/.htaccess` et `php/config.sample.php`, et mettez dans `config.js` : `window.BOUTIKA = { api: 'api.php' };`.
+2. **Base de données** : créez une base MySQL / MariaDB vide en `utf8mb4` et un utilisateur ayant tous les droits dessus (cPanel : *Bases de données MySQL*).
+3. **Configuration** : copiez `config.sample.php` en `config.php` et renseignez la base, `install_key` (un secret de votre choix), éventuellement `mail_from` et `app_shell_url`.
+4. **Premier lancement** : ouvrez le site, écran **Première installation** : nom, e-mail, mot de passe, clé d'installation. Les tables sont créées automatiquement. C'est le compte suprême (code entreprise `ADMIN`).
+   En ligne de commande : `php bin/install.php editeur@exemple.dz "mot de passe" "Nom"`. Si vous préférez importer les tables vous-même : `sql/schema.mysql.sql` (préfixe `bk_`).
+5. **Boutiques clientes** : *Boutiques → Nouveau client* (comme dans la version Apps Script) ; le message de bienvenue part par e-mail (fonction `mail()` de PHP : vérifiez `mail_from`).
+
+Démonstration : `BOUTIKA_CONFIG=config.php php bin/seed-demo.php` crée l'éditeur et trois boutiques types (mêmes comptes que `npm start`).
+
+## Sécurité
+
+- `config.php`, `src/`, `bin/`, `sql/` ne doivent jamais être servis : le `.htaccess` fourni les protège sous Apache ; sous nginx ajoutez `location ~ ^/(src|bin|sql)/ { deny all; } location = /config.php { deny all; }`. Mieux : placez `config.php` hors du dossier public et indiquez-le avec la variable d'environnement `BOUTIKA_CONFIG`.
+- Mots de passe : empreinte bcrypt. Sessions en base (6 h). Blocage après 8 échecs de connexion (10 min). Chaque requête d'écriture s'exécute dans une transaction.
+- Une boutique = un `tenant_id` : toutes les requêtes sont limitées à la boutique de la session ; la suppression d'un client efface ses lignes.
+- Sauvegardes : exportez la base régulièrement (`mysqldump`, ou l'outil de sauvegarde de l'hébergeur).
+
+## Différences avec la version Apps Script
+
+| | Apps Script | PHP / MySQL |
+|---|---|---|
+| Données | un classeur Google Sheets par boutique | une base, colonne `tenant_id` |
+| Limites | ~quelques centaines de ventes/jour, 6 min par exécution | celles de votre hébergement |
+| Écritures | verrou de script | transaction + verrou MySQL |
+| E-mails | `MailApp` | `mail()` (`mail_from`) |
+| Clé d'installation | propriété de script `INSTALL_KEY` | `install_key` (`config.php`) |
+| Accès support / licences / prospects | identique | identique |
+
+Les deux serveurs sont vérifiés par **les mêmes tests** : `npm test` (Apps Script), `npm run test:php` (PHP + SQLite) et, avec une base MySQL, `BOUTIKA_DSN='mysql:host=…;dbname=…;charset=utf8mb4' BOUTIKA_DB_USER=… BOUTIKA_DB_PASS=… npm run test:php`.

@@ -1,12 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { creer } = require('./aide');
-const app = creer(); const { call, run, ok, fail } = app; const T = {};
+const dans = (n) => new Date(Date.now() + n * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Africa/Algiers' });
+const app = creer(); const { call, ok, fail } = app; const T = {};
 const prod = (nom) => ok(call(T.g, 'catalogue')).produits.find((p) => p.nom === nom);
 const stock = (nom) => prod(nom).stock;
 
 test('installation et modèle alimentation (poids, péremption)', () => {
-  run("Setup.install('g@b.dz', 'gerantpw12', 'Gérant')"); run("Params.set({ prestataire_nom: 'ÉPICERIE TEST' })");
+  app.install('g@b.dz', 'gerantpw12', 'Gérant'); app.setParams({ prestataire_nom: 'ÉPICERIE TEST' });
   T.g = ok(call(null, 'login', 'g@b.dz', 'gerantpw12', '')).token;
   fail(call(T.g, 'modeleAppliquer', 'inconnu'), /invalide/);
   const r = ok(call(T.g, 'modeleAppliquer', 'alimentation', true)); assert.ok(r.categories >= 8 && r.produits >= 10);
@@ -113,7 +114,7 @@ test('stock : inventaire, perte, alertes (rupture, bas, péremption), achats et 
   ok(call(T.g, 'stockAjuster', { produit_id: the.id, mode: 'perte', quantite: 2, note: 'cassé' })); assert.strictEqual(stock('Thé vert'), 18);
   const types = ok(call(T.g, 'mouvements', { produit_id: the.id })).map((m) => m.type); assert.ok(types.includes('inventaire') && types.includes('perte') && types.includes('ajustement'));
   const bas = prod('Baguette'); ok(call(T.g, 'stockAjuster', { produit_id: bas.id, mode: 'inventaire', quantite: 0 }));
-  const p2 = prod('Yaourt nature'); ok(call(T.g, 'produitSave', { id: p2.id, nom: p2.nom, prix_vente: p2.prix_vente, prix_achat: p2.prix_achat, peremption: '2026-10-25', seuil: 100 }));
+  const p2 = prod('Yaourt nature'); ok(call(T.g, 'produitSave', { id: p2.id, nom: p2.nom, prix_vente: p2.prix_vente, prix_achat: p2.prix_achat, peremption: dans(3), seuil: 100 }));
   const al = ok(call(T.g, 'alertes')); assert.ok(al.rupture.some((x) => x.nom === 'Baguette')); assert.ok(al.bas.some((x) => x.nom === 'Yaourt nature')); assert.ok(al.peremption.some((x) => x.nom === 'Yaourt nature' && x.jours === 3));
   const f = ok(call(T.g, 'fournisseurSave', { nom: 'Grossiste Sahel', tel: '0661' }));
   const a = ok(call(T.g, 'achatCreer', { fournisseur_id: f.id, paye: 1000, lignes: [{ produit_id: bas.id, qte: 100, pa: 10, peremption: '2026-11-01' }] }));

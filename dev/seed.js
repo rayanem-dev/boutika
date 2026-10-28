@@ -39,11 +39,28 @@ function seed(app) {
       }
       env.decalage = 0;
     }
+    // Clients à crédit et clients de passage
     ok(call(g, 'venteCreer', { lignes: [{ produit_id: prods[0].id, qte: 2 }], mode: 'credit', client_id: kl.id, acompte: 100 }));
-    ok(call(g, 'venteCreer', { type: 'livraison', lignes: [{ produit_id: prods[1].id, qte: 2 }, { produit_id: prods[2].id, qte: 1 }], nom: 'Amel Haddad', tel: '0550 98 76 54', adresse: '12 rue des Fleurs', wilaya: b.wilaya }));
-    ok(call(g, 'venteCreer', { type: 'livraison', lignes: [{ produit_id: prods[3].id, qte: 1 }], nom: 'Karim Saidi', tel: '0661 55 44 33', adresse: 'Cité 5 Juillet, bât. C', wilaya: 'Alger', deja_paye: true, mode: 'ccp' }));
+    const k2 = ok(call(g, 'clienteleSave', { nom: 'Samira Khelifi', tel: '0771 22 33 44', wilaya: b.wilaya })); ok(call(g, 'clienteleSave', { nom: 'Nacer Boudiaf', tel: '0661 98 76 54', wilaya: 'Alger' }));
+    ok(call(g, 'venteCreer', { lignes: [{ produit_id: prods[1].id, qte: 3 }, { produit_id: prods[2].id, qte: 1 }], mode: 'credit', client_id: k2.id, acompte: 0 }));
+    // Alertes : un produit en rupture, un en stock bas, deux bientôt périmés (si la péremption est activée)
+    ok(call(g, 'stockAjuster', { produit_id: prods[prods.length - 1].id, mode: 'inventaire', quantite: 0, note: 'Inventaire' })); ok(call(g, 'stockAjuster', { produit_id: prods[prods.length - 2].id, mode: 'inventaire', quantite: 3, note: 'Inventaire' }));
+    if (ok(call(g, 'me')).params.peremption_active === '1') [4, 5].forEach((i, n) => { const p = prods[i]; if (p) ok(call(g, 'produitSave', { id: p.id, nom: p.nom, code: p.code, categorie_id: p.categorie_id, unite: p.unite, prix_achat: p.prix_achat, prix_vente: p.prix_vente, seuil: p.seuil, marque: p.marque, variante: p.variante, peremption: new Date(Date.now() + (6 + n * 9) * 86400000).toISOString().slice(0, 10) })); });
+    // Livraisons à différents stades : nouvelle, préparée, en livraison, livrée (argent à remettre)
+    const livreur = ok(call(g, 'livreurs'))[0];
+    const cmd = (nom, tel, adresse, wil, produits, extra) => ok(call(g, 'venteCreer', Object.assign({ type: 'livraison', lignes: produits, nom, tel, adresse, wilaya: wil }, extra || {}))).vente;
+    cmd('Amel Haddad', '0550 98 76 54', '12 rue des Fleurs', b.wilaya, [{ produit_id: prods[1].id, qte: 2 }, { produit_id: prods[2].id, qte: 1 }]);
+    cmd('Karim Saidi', '0661 55 44 33', 'Cité 5 Juillet, bât. C', 'Alger', [{ produit_id: prods[3].id, qte: 1 }], { deja_paye: true, mode: 'ccp' });
+    const c3 = cmd('Lydia Merabet', '0770 12 12 12', '8 avenue de l’Indépendance', b.wilaya, [{ produit_id: prods[0].id, qte: 1 }, { produit_id: prods[4].id, qte: 1 }]); ok(call(g, 'livraisonStatut', c3.id, 'preparee'));
+    const c4 = cmd('Yanis Bouzid', '0555 77 88 99', 'Résidence Les Pins, B12', b.wilaya, [{ produit_id: prods[2].id, qte: 2 }]); ok(call(g, 'livraisonStatut', c4.id, 'en_livraison', { livreur_id: livreur.id }));
+    const c5 = cmd('Nadia Ferhat', '0661 33 22 11', '27 rue Larbi Ben M’hidi', b.wilaya, [{ produit_id: prods[1].id, qte: 1 }]); ok(call(g, 'livraisonStatut', c5.id, 'en_livraison', { livreur_id: livreur.id }));
+    const lv = ok(call(null, 'login', b.email.replace('gerant', 'livreur'), DEMO.mot_de_passe_boutiques, b.code)).token; ok(call(lv, 'livraisonStatut', c5.id, 'livree'));
+    ok(call(null, 'login', b.email.replace('gerant', 'vendeur'), DEMO.mot_de_passe_boutiques, b.code));
     ok(call(g, 'depenseSave', { categorie: 'Loyer', libelle: 'Loyer du local', montant: 12000 }));
   });
+  // Demandes d'essai reçues depuis la page d'accueil
+  ok(call(null, 'prospect', { societe: 'Parfumerie Nour', nom: 'Sara Meziane', email: 'sara@nour.dz', tel: '0555 44 33 22', message: '[Cosmétique] Parfumerie à Oran, deux vendeuses et un livreur.' }));
+  ok(call(null, 'prospect', { societe: 'Superette Rayan', nom: 'Yacine Hamdi', email: 'yacine@rayan.dz', tel: '0661 20 20 20', message: '[Alimentation] Épicerie de quartier à Blida, vente au poids.' }));
   env.mails.length = 0;
 }
 module.exports = { seed, DEMO, BOUTIQUES };

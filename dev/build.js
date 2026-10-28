@@ -1,6 +1,7 @@
 // Prépare les livrables dans dist/ :
 //   dist/appsscript/  les fichiers à pousser dans Apps Script (clasp push) : serveur/*.gs + appsscript.json + Index.html (page en un seul fichier)
 //   dist/site/        le site statique à publier (GitHub Pages) ; l'adresse de l'API vient de BOUTIKA_API (adresse « /exec » du déploiement)
+//   dist/php/         le site + l'API PHP / MySQL, à envoyer tel quel sur un hébergement PHP (voir php/README.md)
 // Usage : node dev/build.js           (BOUTIKA_API=https://script.google.com/macros/s/…/exec node dev/build.js pour le site)
 'use strict';
 const fs = require('node:fs'); const path = require('node:path');
@@ -30,4 +31,12 @@ const site = path.join(dist, 'site');
 const api = process.env.BOUTIKA_API || '';
 fs.writeFileSync(path.join(site, 'config.js'), `// Généré par dev/build.js : adresse de l'API (déploiement Apps Script « /exec »).\nwindow.BOUTIKA = { api: ${JSON.stringify(api)} };\n`);
 fs.writeFileSync(path.join(site, '.nojekyll'), '');
-console.log('dist/appsscript : ' + fs.readdirSync(as).length + ' fichiers · dist/site : API ' + (api || '(non définie : /api)'));
+// 3. Version PHP / MySQL : le site (config.js -> api.php) + l'API
+const ph = path.join(dist, 'php');
+(function copier(a, b, filtre) { fs.mkdirSync(b, { recursive: true }); fs.readdirSync(a).forEach((f) => { const s = path.join(a, f); const d = path.join(b, f); if (filtre && !filtre(s)) return; if (fs.statSync(s).isDirectory()) copier(s, d, filtre); else fs.copyFileSync(s, d); }); })(web, ph);
+fs.writeFileSync(path.join(ph, 'config.js'), "// Généré par dev/build.js : l'API PHP est dans le même dossier.\nwindow.BOUTIKA = { api: 'api.php' };\n");
+const phpSrc = path.join(racine, 'php');
+fs.copyFileSync(path.join(phpSrc, 'api.php'), path.join(ph, 'api.php')); fs.copyFileSync(path.join(phpSrc, '.htaccess'), path.join(ph, '.htaccess'));
+fs.copyFileSync(path.join(phpSrc, 'config.sample.php'), path.join(ph, 'config.sample.php')); fs.copyFileSync(path.join(phpSrc, 'README.md'), path.join(ph, 'LISEZ-MOI.md'));
+['src', 'bin', 'sql'].forEach((d) => (function copier(a, b) { fs.mkdirSync(b, { recursive: true }); fs.readdirSync(a).forEach((f) => { const s = path.join(a, f); if (fs.statSync(s).isDirectory()) copier(s, path.join(b, f)); else fs.copyFileSync(s, path.join(b, f)); }); })(path.join(phpSrc, d), path.join(ph, d)));
+console.log('dist/appsscript : ' + fs.readdirSync(as).length + ' fichiers · dist/php prêt · dist/site : API ' + (api || '(non définie : /api)'));

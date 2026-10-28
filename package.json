@@ -7,6 +7,9 @@
     "start": "node dev/server.js",
     "test": "node --test tests/*.test.js",
     "build": "node dev/build.js",
+    "test:php": "BOUTIKA_BACKEND=php node --test tests/boutique.test.js tests/multiboutiques.test.js",
+    "test:php:e2e": "BOUTIKA_BACKEND=php node --test tests/e2e.test.js",
+    "sync:php": "node dev/sync-php.js",
     "icons": "node dev/icons.js"
   },
   "license": "UNLICENSED"

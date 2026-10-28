@@ -46,3 +46,35 @@ test('les fichiers du serveur se chargent dans n\'importe quel ordre (Apps Scrip
   assert.strictEqual(ctx.rpc(null, 'appInfo', []).ok, true);
   assert.strictEqual(vm.runInContext('typeof doGet + typeof doPost + typeof rpc', ctx), 'functionfunctionfunction');
 });
+
+test('version PHP : même numéro, mêmes fonctions et mêmes droits que la version Apps Script, fichiers générés à jour', () => {
+  const php = fs.readFileSync(path.join(racine, 'php', 'src', 'Cfg.php'), 'utf8'); assert.strictEqual(/VERSION = '([\d.]+)'/.exec(php)[1], loadApp().run('CFG.VERSION'));
+  const { generer } = require('../dev/sync-php'); const g = generer();
+  assert.strictEqual(fs.readFileSync(path.join(racine, 'php', 'src', 'modeles.json'), 'utf8'), g.modeles, 'php/src/modeles.json périmé : node dev/sync-php.js');
+  assert.strictEqual(fs.readFileSync(path.join(racine, 'php', 'src', 'changelog.json'), 'utf8'), g.changelog, 'php/src/changelog.json périmé : node dev/sync-php.js');
+  const gs = fs.readFileSync(path.join(racine, 'serveur', 'Main.gs'), 'utf8'); const pm = fs.readFileSync(path.join(racine, 'php', 'src', 'Main.php'), 'utf8');
+  const roles = { 'STAFF_': 'S', 'VENTE_': 'V', 'TOUS_': 'T', "['admin']": 'A' }; const a = {}; const b = {};
+  for (const m of gs.matchAll(/^\s+(\w+): \{ roles: (STAFF_|VENTE_|TOUS_|\['admin'\]|\[[^\]]*\])(,\s*write: true)?/gm)) a[m[1]] = [roles[m[2]] || '?', !!m[3]];
+  for (const m of pm.matchAll(/^\s+'(\w+)' => \[\$([SVTA]),.*?(, true\])?,?$/gm)) b[m[1]] = [m[2], !!m[3]];
+  assert.deepStrictEqual(Object.keys(b).sort(), Object.keys(a).sort(), 'mêmes fonctions exposées');
+  Object.keys(a).filter((k) => k !== 'changelogMoi').forEach((k) => assert.deepStrictEqual(b[k], a[k], 'droits ou écriture différents : ' + k));
+});
+
+test('tous les messages d\'erreur de la version PHP sont traduits en anglais et en arabe', () => {
+  const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(racine, 'web', 'i18n.js'), 'utf8'), ctx); const dict = ctx.window.I18N; const manquants = [];
+  ['Agents', 'Auth', 'Catalogue', 'Stock', 'Ventes', 'Livraison', 'Clientele', 'Achats', 'Depenses', 'Rapports', 'Params', 'Main'].forEach((f) => {
+    const src = fs.readFileSync(path.join(racine, 'php', 'src', f + '.php'), 'utf8'); const re = /httpErr_\((?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g; let m;
+    while ((m = re.exec(src))) { const t = (m[1] !== undefined ? m[1].replace(/\\'/g, "'") : m[2].replace(/\\"/g, '"')); if (/\$/.test(t)) continue; ['en', 'ar'].forEach((l) => { if (!dict[l][t]) manquants.push(l + ' : ' + t); }); }
+  });
+  assert.deepStrictEqual(manquants, []);
+});
+
+test('aide intégrée : guides complets en trois langues, captures présentes, fichier généré à jour', () => {
+  const d = JSON.parse(fs.readFileSync(path.join(racine, 'kit', 'aide.json'), 'utf8')); const gen = require('../dev/gen-aide');
+  assert.strictEqual(fs.readFileSync(gen.OUT, 'utf8'), gen.contenu(d), 'web/aide-data.js périmé : node dev/gen-aide.js');
+  assert.deepStrictEqual(Object.keys(d.roles).sort(), ['admin', 'agent', 'livreur', 'owner']);
+  const manquantes = [];
+  Object.values(d.roles).forEach((topics) => topics.forEach((tp) => { assert.ok(tp.steps.length >= 3, 'trop peu d\'étapes : ' + tp.id); tp.img.forEach((n) => ['fr', 'ar', 'en'].forEach((l) => { if (!fs.existsSync(path.join(racine, 'web', 'aide', l, n + '.webp'))) manquantes.push(l + '/' + n); })); }));
+  assert.deepStrictEqual(manquantes, [], 'captures manquantes : node dev/kit-shots.js <langue> puis python3 -I kit/gen-aide-images.py');
+  const ids = Object.values(d.roles).flat().map((t) => t.id); assert.strictEqual(new Set(ids).size, ids.length, 'identifiants de sujets uniques');
+});

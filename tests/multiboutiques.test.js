@@ -1,18 +1,18 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { creer } = require('./aide');
-const app = creer(); const { call, run, env, ok, fail, get, b64 } = app; const T = {};
+const app = creer(); const { call, ok, fail, get, b64 } = app; const T = {};
 
 test('installation : clé obligatoire, un seul compte éditeur', () => {
   assert.strictEqual(ok(call(null, 'appInfo')).installe, false);
   fail(call(null, 'install', 'ed@t.fr', 'editeurpw1', 'Éditeur', 'x'), /INSTALL_KEY/);
-  env.props.INSTALL_KEY = 'secret-123';
+  app.setProp('INSTALL_KEY', 'secret-123');
   fail(call(null, 'install', 'ed@t.fr', 'editeurpw1', 'Éditeur', 'mauvaise'), /incorrecte/);
   fail(call(null, 'install', 'pas-un-mail', 'editeurpw1', 'Éditeur', 'secret-123'), /Email invalide/);
   ok(call(null, 'install', 'ed@t.fr', 'editeurpw1', 'Éditeur', 'secret-123'));
   fail(call(null, 'install', 'autre@t.fr', 'editeurpw1', 'Pirate', 'secret-123'), /déjà installée/);
   assert.strictEqual(ok(call(null, 'appInfo')).installe, true);
-  run("Params.set({ prestataire_nom: 'MA BOUTIQUE' })");
+  app.setParams({ prestataire_nom: 'MA BOUTIQUE' });
   fail(call(null, 'login', 'ed@t.fr', 'faux-mot-de-passe', 'ADMIN'), /incorrect/);
   T.owner = ok(call(null, 'login', 'ed@t.fr', 'editeurpw1', 'ADMIN')).token;
   assert.strictEqual(ok(call(T.owner, 'me')).owner, true);
@@ -21,7 +21,7 @@ test('installation : clé obligatoire, un seul compte éditeur', () => {
 test('blocage après trop d\'échecs de connexion', () => {
   for (let i = 0; i < 8; i += 1) call(null, 'login', 'ed@t.fr', 'mauvais' + i, 'ADMIN');
   fail(call(null, 'login', 'ed@t.fr', 'editeurpw1', 'ADMIN'), /Trop de tentatives/);
-  Object.keys(env.cache).forEach((k) => delete env.cache[k]);
+  app.clearLimits();
   T.owner = ok(call(null, 'login', 'ed@t.fr', 'editeurpw1', 'ADMIN')).token;
 });
 
@@ -66,7 +66,7 @@ test('seul l\'éditeur gère les boutiques ; suspension et licence', () => {
 });
 
 test('sondes publiques : ping, resolve, vitrine, demande d\'essai', () => {
-  assert.deepStrictEqual(get({ ping: '1' }), { ok: true, version: run('CFG.VERSION') });
+  assert.deepStrictEqual(get({ ping: '1' }), { ok: true, version: app.version() });
   assert.strictEqual(get({ resolve: 'beta' }).nom, 'KIOSQUE BETA'); assert.strictEqual(get({ resolve: 'inconnu' }).ok, false);
   assert.deepStrictEqual(get({ entreprises: '' }).entreprises, []);
   ok(call(T.owner, 'clientUpdate', 'BETA', { vitrine: true }));
@@ -74,13 +74,13 @@ test('sondes publiques : ping, resolve, vitrine, demande d\'essai', () => {
   assert.strictEqual(get({ prospect: b64({ societe: 'X', email: 'a@b.fr' }) }).ok, false);
   assert.strictEqual(get({ prospect: b64({ societe: 'Robot', email: 'r@r.fr', site: 'http://spam' }) }).ok, true);
   assert.strictEqual(ok(call(T.owner, 'prospects')).length, 0, 'champ piège : non enregistré');
-  ok(call(T.owner, 'editeurContactSave', { nom: 'Éditeur', email: 'contact@editeur.dz', tel: '0555' })); env.mails.length = 0;
+  ok(call(T.owner, 'editeurContactSave', { nom: 'Éditeur', email: 'contact@editeur.dz', tel: '0555' })); app.clearMails();
   assert.strictEqual(get({ prospect: b64({ societe: 'Cosmetix', nom: 'Sara', email: 'Sara@cosmetix.dz', tel: '0666', message: 'Parfumerie à Oran' }) }).ok, true);
   assert.strictEqual(get({ prospect: b64({ societe: 'Cosmetix', email: 'sara@cosmetix.dz', message: 'Mise à jour' }) }).ok, true);
-  const l = ok(call(T.owner, 'prospects')); assert.strictEqual(l.length, 1); assert.strictEqual(env.mails.length, 1);
+  const l = ok(call(T.owner, 'prospects')); assert.strictEqual(l.length, 1); assert.strictEqual(app.mails().length, 1);
   fail(call(T.alpha, 'prospects'), /éditeur|Réservé/i);
   const c = ok(call(T.owner, 'prospectConvertir', l[0].id, { code: 'COSMETIX', jours: 14, envoyer: true }));
-  assert.strictEqual(c.client.statut, 'essai'); assert.ok(env.mails.some((m) => m.to === 'sara@cosmetix.dz' && /Code entreprise : COSMETIX/.test(m.body)));
+  assert.strictEqual(c.client.statut, 'essai'); assert.ok(app.mails().some((m) => m.to === 'sara@cosmetix.dz' && /Code entreprise : COSMETIX/.test(m.body)));
 });
 
 test('accès support : connexion à la place d\'un utilisateur, journalisée, sans droits d\'éditeur', () => {

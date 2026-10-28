@@ -108,6 +108,11 @@
     ['✓ Tout est à jour', '✓ Everything is up to date', '✓ كل شيء محدّث'], ['Objet', 'Subject', 'الموضوع'], ['Copié ✓', 'Copied ✓', 'تم النسخ ✓'], ['Impossible de lire la version du site.', 'Unable to read the site version.', 'تعذّر قراءة إصدار الموقع.'],
     ['pce', 'pc', 'قطعة'], ['boîte', 'box', 'علبة'], ['Boissons', 'Drinks', 'مشروبات'],
     ['Définissez d\'abord la propriété de script INSTALL_KEY (Paramètres du projet Apps Script)', 'First set the script property INSTALL_KEY (Apps Script project settings)', 'عرّف أولاً خاصية السكربت INSTALL_KEY (إعدادات مشروع Apps Script)'],
+    ['Erreur du serveur', 'Server error', 'خطأ في الخادم'], ['Requête illisible', 'Unreadable request', 'طلب غير مقروء'],
+    ['Définissez d\'abord la clé d\'installation INSTALL_KEY (install_key dans config.php)', 'First set the installation key INSTALL_KEY (install_key in config.php)', 'عرّف أولاً مفتاح التثبيت INSTALL_KEY (install_key في config.php)'],
+    ['Aide', 'Help', 'مساعدة'], ['Aucun guide disponible', 'No guide available', 'لا يوجد دليل'],
+    ['Touchez un sujet pour afficher les étapes. Besoin d’un coup de main ? Contactez votre boutique ou l’éditeur.', 'Tap a topic to show the steps. Need a hand? Contact your shop or the publisher.', 'المس موضوعاً لعرض الخطوات. تحتاج مساعدة؟ تواصل مع متجرك أو مع الناشر.'],
+    ['Langue', 'Language', 'اللغة'], ['Préférences', 'Preferences', 'التفضيلات'], ['Mode clair', 'Light mode', 'المظهر الفاتح'], ['Mode sombre', 'Dark mode', 'المظهر الداكن'],
     // Messages du serveur
     ['Accès refusé', 'Access denied', 'الوصول مرفوض'], ['Accès refusé : ce profil n\'a pas ce droit', 'Access denied: this role does not have this right', 'الوصول مرفوض: هذه الصفة لا تملك هذا الحق'], ['Session expirée : reconnectez-vous', 'Session expired: sign in again', 'انتهت الجلسة: سجّل الدخول مجدداً'],
     ['E-mail ou mot de passe incorrect', 'Incorrect email or password', 'البريد أو كلمة المرور غير صحيحة'], ['Trop de tentatives : réessayez dans 10 minutes', 'Too many attempts: try again in 10 minutes', 'محاولات كثيرة: أعد المحاولة بعد 10 دقائق'], ['Compte désactivé', 'Account disabled', 'الحساب معطّل'],

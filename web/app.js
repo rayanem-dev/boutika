@@ -28,11 +28,11 @@ function routeOk(path) {
   if (!S.user) return false; var all = NAV.concat(OWNER_NAV.map(function (n) { return [n[0], n[1], n[2], ['admin']]; }));
   if (OWNER_NAV.some(function (n) { return n[0] === path; })) return S.owner;
   var n = all.filter(function (x) { return x[0] === path; })[0];
-  if (path === '/nouveautes' || path === '/charte') return true;
+  if (path === '/nouveautes' || path === '/charte' || path === '/aide') return true;
   if (path === '/apropos' && S.owner) return false;
   return !!n && n[3].indexOf(role()) >= 0;
 }
-function titleFor(path) { var n = NAV.concat(OWNER_NAV).filter(function (x) { return x[0] === path; })[0]; return n ? n[2] : path === '/nouveautes' ? 'Nouveautés' : 'Boutika'; }
+function titleFor(path) { var n = NAV.concat(OWNER_NAV).filter(function (x) { return x[0] === path; })[0]; return n ? n[2] : path === '/nouveautes' ? 'Nouveautés' : path === '/aide' ? 'Aide' : 'Boutika'; }
 function menuFor() {
   var items = NAV.filter(function (n) { return n[3].indexOf(role()) >= 0 && !(n[0] === '/apropos' && S.owner); });
   return S.owner ? items.concat(OWNER_NAV) : items;
@@ -53,7 +53,7 @@ function Shell(path) {
     S.owner ? [h('div', { class: 'navgroup' }, tr('Console éditeur')), OWNER_NAV.map(link)] : null);
   var ent = typeof entSelect === 'function' ? entSelect() : null;
   var install = S.installBtn || null;
-  var top = h('header', { class: 'top' }, h('img', { class: 'brand-m', src: 'logo.svg', alt: '' }), h('h1', null, title), ent, install,
+  var top = h('header', { class: 'top' }, h('img', { class: 'brand-m', src: 'logo.svg', alt: '' }), h('h1', null, title), ent, install, h('a', { class: 'helpbtn' + (path === '/aide' ? ' on' : ''), href: '#/aide', title: tr('Aide'), 'aria-label': tr('Aide'), onclick: navClick('/aide') }, '?'),
     h('button', { class: 'who ghost', type: 'button', 'aria-label': tr('Mon compte'), onclick: compteBox }, h('span', { class: 'nm muted' }, S.me.params.prestataire_nom || ''), h('span', { class: 'avatar' }, initials(S.user.nom))));
   var banner = S.back ? h('div', { class: 'banner' }, '🛟 ' + trf('Support : vous êtes dans l’espace de {nom}', { nom: S.back.societe }), h('button', { class: 'sm', type: 'button', onclick: function () { enterClient('', ''); } }, tr('Retour à l’administration'))) : null;
   var page = ROUTES[path] ? ROUTES[path]() : empty('🤔', 'Page introuvable');
@@ -67,8 +67,13 @@ function tabbar(items, path) {
 }
 function plusBox(items, path) {
   var m; var list = h('div', { class: 'list' }, items.map(function (n) { return h('a', { class: 'item click', href: '#' + n[0], style: 'text-decoration:none;color:inherit', onclick: function (ev) { ev.preventDefault(); m.close(); go(n[0]); } }, h('span', { class: 'ico' }, n[1]), h('div', { class: 'main' }, h('b', null, tr(n[2]))), badgeDot(n[4])); }),
+    h('a', { class: 'item click', href: '#/aide', style: 'text-decoration:none;color:inherit', onclick: function (ev) { ev.preventDefault(); m.close(); go('/aide'); } }, h('span', { class: 'ico' }, '❓'), h('div', { class: 'main' }, h('b', null, tr('Aide')))),
     h('button', { class: 'item click', type: 'button', style: 'text-align:start', onclick: function () { m.close(); compteBox(); } }, h('span', { class: 'ico' }, '👤'), h('div', { class: 'main' }, h('b', null, tr('Mon compte')))));
-  m = modal('Menu', list);
+  // Langue et thème (sur téléphone, les boutons flottants de basdepage sont masqués : ils gênaient la barre du bas)
+  var lang = h('select', { 'aria-label': tr('Langue') }, [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']].map(function (l) { return h('option', { value: l[0] }, l[1]); })); lang.value = S.lang;
+  lang.onchange = function () { BasDePage.langue(lang.value); m.close(); setLang(lang.value); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: lang.value }); };
+  var theme = h('button', { type: 'button', onclick: function () { BasDePage.theme(BasDePage.theme() === 'dark' ? 'light' : 'dark'); theme.textContent = BasDePage.theme() === 'dark' ? '☀️ ' + tr('Mode clair') : '🌙 ' + tr('Mode sombre'); } }, BasDePage.theme() === 'dark' ? '☀️ ' + tr('Mode clair') : '🌙 ' + tr('Mode sombre'));
+  m = modal('Menu', h('div', { class: 'stack' }, list, h('div', { class: 'card compact stack' }, h('b', null, tr('Préférences')), h('div', { class: 'row' }, field('Langue', lang), h('div', { class: 'auto', style: 'align-self:flex-end' }, theme)))));
 }
 function compteBox() {
   var m; var u = S.user; var a = h('input', { type: 'password', autocomplete: 'current-password' }); var b = h('input', { type: 'password', autocomplete: 'new-password' }); var box = msgBox(); var btn = h('button', { class: 'primary', type: 'submit' }, tr('Changer le mot de passe'));
@@ -130,7 +135,7 @@ function EssaiCard() {
   var bind = function (k, type2, ph) { var el = h('input', { type: type2 || 'text', placeholder: ph || '' }); el.oninput = function () { f[k] = el.value; }; return el; };
   var sel = h('select', null, h('option', { value: '' }, '—'), MODELES_PUB.map(function (m) { return h('option', { value: tr(m[1]) }, m[0] + ' ' + tr(m[1])); })); sel.onchange = function () { type = sel.value; };
   var msg = h('textarea', { placeholder: tr('Parlez-nous de votre commerce (facultatif)') }); msg.oninput = function () { f.message = msg.value; };
-  var trap = h('input', { name: 'site', tabindex: '-1', autocomplete: 'off', style: 'position:absolute;left:-9999px', 'aria-hidden': 'true' }); trap.oninput = function () { f.site = trap.value; };
+  var trap = h('input', { name: 'site', tabindex: '-1', autocomplete: 'off', style: 'position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;pointer-events:none', 'aria-hidden': 'true' }); trap.oninput = function () { f.site = trap.value; };
   return h('form', { class: 'card auth', onsubmit: function (e) {
     e.preventDefault(); var o = Object.assign({}, f, { message: (type ? '[' + type + '] ' : '') + f.message });
     act(btn, box, function () { return call('prospect', o); }).then(function (r) { if (r) { box.show('✓ ' + tr('Merci ! Nous vous recontactons très vite.'), true); e.target.reset(); } });

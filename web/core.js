@@ -25,6 +25,7 @@ function h(tag, attrs) {
   });
   (function add(list) { list.forEach(function (c) { if (c === null || c === undefined || c === false) return; if (Array.isArray(c)) add(c); else el.append(c.nodeType ? c : document.createTextNode(String(c))); }); })(Array.prototype.slice.call(arguments, 2));
   Object.keys(later).forEach(function (k) { el[k] = later[k]; });
+  if (tag === 'a' && /^tel:/.test(el.getAttribute('href') || '')) el.setAttribute('dir', 'ltr');   // les numéros restent lisibles dans les langues de droite à gauche
   return el;
 }
 function loading() { return h('div', { class: 'spin', role: 'status', 'aria-label': tr('Chargement') }); }

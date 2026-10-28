@@ -2,3 +2,8 @@ node_modules/
 dev/data/
 dist/
 *.log
+kit/captures/
+kit/.*.html
+php/config.php
+php/data/
+*.sqlite

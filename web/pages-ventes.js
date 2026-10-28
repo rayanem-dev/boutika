@@ -96,7 +96,7 @@ function CaissePage() {
       h('div', { class: 'cart-head' }, '🛒 ' + tr('Panier'), h('span', { class: 'badge' }, n), h('button', { class: 'ghost sm', type: 'button', style: 'margin-inline-start:auto', onclick: function () { if (n && !confirm(tr('Vider le panier ?'))) return; st.cart = []; st.remise = 0; st.recu = ''; st.client = null; drawCart(); } }, tr('Vider')), h('button', { class: 'ghost sm cartbtn2', type: 'button', onclick: function () { cartOpen = false; cartEl.classList.remove('open'); } }, '✕')),
       h('div', { class: 'cart-lines' }, lines), cartFoot(t));
     var b = document.getElementById('cartbtn'); if (b) b.replaceChildren(h('span', null, '🛒 ' + plural(n, 'article')), h('b', null, money(t.total)));
-    if (cartOpen) cartEl.classList.add('open');
+    cartEl.classList.toggle('open', cartOpen);
   }
   function cartFoot(t) {
     var foot = h('div', { class: 'cart-foot' }); var liv = S.me.params.livraison_active === '1';
@@ -235,7 +235,7 @@ function LivraisonsPage() {
         h('button', { class: 'sm', type: 'button', onclick: function () { askBox('Échec de livraison', 'Raison (client absent, adresse introuvable…)', '').then(function (n) { if (n !== null) step(v, 'echec', { note: n }); }); } }, tr('Échec')));
     }
     return h('div', { class: 'card order' }, h('div', { class: 'top2' }, h('div', null, h('b', null, v.client_nom || v.num), h('small', null, v.num + ' · ' + frDateTime(v.date))), h('span', { class: 'badge ' + (s ? s[1] : '') }, tr(s ? s[0] : v.statut))),
-      h('div', null, '📍 ' + v.adresse + ' — ' + v.wilaya), h('div', { class: 'bar' }, h('a', { class: 'btn sm', href: 'tel:' + v.tel.replace(/\s/g, '') }, '📞 ' + v.tel), h('a', { class: 'btn sm', href: maps(v), target: '_blank', rel: 'noopener' }, '🗺 ' + tr('Itinéraire'))),
+      h('div', { dir: 'auto' }, '📍 ' + v.adresse + ' — ' + v.wilaya), h('div', { class: 'bar' }, h('a', { class: 'btn sm', href: 'tel:' + v.tel.replace(/\s/g, '') }, '📞 ' + v.tel), h('a', { class: 'btn sm', href: maps(v), target: '_blank', rel: 'noopener' }, '🗺 ' + tr('Itinéraire'))),
       h('div', { class: 'bar' }, v.reste > 0 ? h('b', { style: 'color:var(--orange)' }, '💵 ' + trf('À encaisser : {v}', { v: money(v.reste) })) : h('span', { class: 'badge' }, '✓ ' + tr('Payé')), v.livreur_nom ? h('small', null, '🚚 ' + v.livreur_nom) : null), v.note ? h('small', null, v.note) : null, acts.length ? h('div', { class: 'acts' }, acts) : null);
   }
   function load() {
