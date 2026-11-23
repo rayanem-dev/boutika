@@ -13,3 +13,25 @@ Gestion universelle de commerce (kiosque, cosmétique, alimentation) : PWA + Goo
 - **Aide intégrée** : source unique `kit/aide.json` (triplets `[fr, ar, en]`, généré par `kit/aide-source.py`) → `node dev/gen-aide.js` (`web/aide-data.js`) + `python3 -I kit/gen-aide-images.py` (captures de `node dev/kit-shots.js fr|ar|en`). Un test vérifie qu'ils sont à jour.
 - **Kit commercial** (« kitcom ») : voir `kit/README.md` (manuel, présentation, e-mails, flyer, dépliant).
 - **Déploiement** : `./deploy.sh` / `deploy.ps1` ou workflow `.github/workflows/deploy.yml` (secrets `CLASPRC_JSON`, `BOUTIKA_SCRIPT_ID`, `BOUTIKA_DEPLOYMENT_ID`) ; version PHP : `dist/php` (voir `php/README.md`).
+
+## Migration vers jawladev.com : phase commerciale (à faire dans cette session)
+
+**Décisions du propriétaire (novembre 2026).** Tout le code reste sur GitHub, en dépôt **privé** (à la fin de la migration, le propriétaire passe lui-même chaque dépôt de public à privé : ne le fais pas). Plus aucun site n'est servi par GitHub Pages : tout est publié sur l'hébergement **jawladev.com** par FTPS depuis un workflow GitHub Actions, avec des secrets GitHub (Settings → Secrets and variables → Actions). La vitrine commerciale est `https://jawladev.com/` (dépôt `rayanem-dev/JawlaDev`, traité dans une autre session : ne pas y toucher d'ici). Adresse de chaque application : `https://<nom>.jawladev.com/` (un sous-domaine par application).
+
+**Contrat avec la vitrine** (à respecter pour que la vitrine puisse afficher et ouvrir cette appli) :
+1. Le site répond en HTTPS sur son adresse `https://<nom>.jawladev.com/`.
+2. À la racine du site publié : `version.json` (`{"version":"…"}`, toujours égal à la version courante) et `icon-512.png`.
+3. `.htaccess` à la racine : HTTPS obligatoire, `Cache-Control: no-cache` sur `index.html`, `sw.js`, `version.json` et `manifest.json`, et `Access-Control-Allow-Origin: https://jawladev.com` sur `version.json` (sinon la vitrine ne peut pas lire la version). Modèle : `rayanem-dev/lib` → `hebergement/`.
+4. **Aucune adresse `github.io` ni `raw.githubusercontent.com`** dans l'application, les e-mails, le kit commercial (manuel, présentation, flyers, QR codes) ni les liens du pied de page (le mot « JawlaDev » du copyright mène à `https://jawladev.com/` : recopier la brique `basdepage` à jour depuis `rayanem-dev/lib`, elle est déjà corrigée).
+5. Une **démonstration en un clic** comme Sijil (identifiant `demo`, mot de passe `demo`, données fictives relatives à la date du jour, remise à zéro chaque nuit) et une page publique « essai gratuit » ; aucune donnée réelle dans la démo.
+6. Un **parcours de test complet** (tous les écrans de tous les profils, FR / AR / EN, clair / sombre, mobile, zéro erreur JavaScript, zéro appel refusé), à rejouer après chaque correction.
+7. Quand tout est vérifié : annoncer au propriétaire « prête pour la vitrine » avec l'adresse, la version et les captures. La vitrine ne bascule une appli en ligne qu'après cette annonce et une vérification de l'adresse.
+
+**Ensuite (affinage)** : traductions (FR / AR / EN complètes, relues), kit commercial à jour (manuel, présentation, e-mails, flyer, dépliant, avec les adresses définitives et le QR code vers l'adresse `.jawladev.com`), kit réseaux sociaux si le propriétaire le demande.
+
+### Spécifique à Boutika
+- Pas encore en ligne sur la vitrine (tuile grisée « Bientôt en ligne »). Adresse cible : `https://boutika.jawladev.com/`.
+- `.github/workflows/site.yml` publie sur GitHub Pages : **le remplacer** par un workflow FTPS (modèle `rayanem-dev/lib` → `hebergement/`) qui envoie `web/` à la racine du sous-domaine ; supprimer `site.yml` quand le nouveau fonctionne. Prévoir aussi le déploiement PHP / MySQL (`php/`, comme Pompa et Siraj : workflow manuel `deploy-php.yml`) si la version hébergée sur jawladev.com utilise MySQL au lieu d'Apps Script : trancher avec le propriétaire avant de coder.
+- Remplacer `rayanem-dev.github.io/boutika/` : `kit/lib.js` (`SITE`), `kit/gen-presentation.py`, `kit/emails/*`, images des e-mails (`mail/`, `icons/`) ; régénérer tout le kit.
+- `web/version.json` doit se retrouver à la racine du site publié ; ajouter `icon-512.png` à la racine (copie de `web/icons/`).
+- Démo en un clic (`demo` / `demo`) à créer comme Sijil (`Demo.gs` + remise à zéro nocturne), puis parcours de test complet (`npm test`, `node dev/capture.js`).
