@@ -13,6 +13,14 @@ Même application, même interface, même API que la version Apps Script : seul 
 
 Démonstration : `BOUTIKA_CONFIG=config.php php bin/seed-demo.php` crée l'éditeur et trois boutiques types (mêmes comptes que `npm start`).
 
+## Publication sur jawladev.com (https://boutika.jawladev.com/)
+
+- **Envoi automatique** : `.github/workflows/deploy-php.yml` construit `dist/php` et l'envoie par FTPS à chaque mise à jour de `main` (ou à la main : Actions → *Publier Boutika (PHP / FTPS)*). Réglages GitHub : secrets `FTP_USERNAME`, `FTP_PASSWORD` et variable `FTP_DIR` (dossier du sous-domaine, obligatoire). `config.php` et `data/` ne sont jamais touchés.
+- **Envoi manuel** : `node dev/build.js` produit aussi `dist/Boutika-php.zip` (à décompresser dans le dossier du sous-domaine).
+- **Première fois** : créer la base MySQL, copier `config.sample.php` en `config.php` (sur le serveur), ouvrir le site → *Première installation*.
+- **Démonstration en un clic** : bouton « Essayer la démo » (identifiant `demo`, mot de passe `demo` ; `demo-vendeur` et `demo-livreur` pour les autres profils). La boutique `DEMO` est recréée avec des données du jour dès qu'elle date de la veille ; pour la remettre à zéro chaque nuit : tâche cron `0 3 * * * php /chemin/bin/demo-reset.php`. Aucune donnée réelle, aucun e-mail envoyé.
+- Contrat avec la vitrine : `version.json` et `icon-512.png` à la racine (CORS `https://jawladev.com` posé par `.htaccess`).
+
 ## Sécurité
 
 - `config.php`, `src/`, `bin/`, `sql/` ne doivent jamais être servis : le `.htaccess` fourni les protège sous Apache ; sous nginx ajoutez `location ~ ^/(src|bin|sql)/ { deny all; } location = /config.php { deny all; }`. Mieux : placez `config.php` hors du dossier public et indiquez-le avec la variable d'environnement `BOUTIKA_CONFIG`.

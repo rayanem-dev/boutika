@@ -1,0 +1,78 @@
+# Publie la version PHP / MySQL de Boutika sur https://boutika.jawladev.com/ par FTPS (remplace l'ancien GitHub Pages).
+#
+# Réglages dans GitHub → Settings → Secrets and variables → Actions (jamais dans le dépôt) :
+#   Secrets   : FTP_USERNAME, FTP_PASSWORD   (compte FTP du sous-domaine boutika.jawladev.com)
+#   Variables : FTP_DIR (OBLIGATOIRE, ex. « boutika.jawladev.com/ » : dossier web du sous-domaine ; aucune valeur par défaut,
+#               pour ne jamais écraser un autre site)
+# L'envoi ne touche JAMAIS config.php ni data/ ; la première fois, créer config.php sur le serveur (modèle : config.sample.php, voir php/README.md).
+# Lancement : à chaque mise à jour de main (site, serveur PHP, aide) ou à la main (Actions → « Publier Boutika (PHP / FTPS) » → Run workflow).
+name: Publier Boutika (PHP / FTPS)
+
+on:
+  push:
+    branches: [main]
+    paths: ['php/**', 'web/**', 'dev/build.js', '.github/workflows/deploy-php.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8
+        env: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: boutika }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2', extensions: pdo_mysql, tools: none }
+      - name: Tests (serveur Apps Script / mock, puis PHP + MySQL)
+        run: |
+          npm test
+          BOUTIKA_DSN='mysql:host=127.0.0.1;dbname=boutika;charset=utf8mb4' BOUTIKA_DB_USER=root BOUTIKA_DB_PASS=root npm run test:php
+
+  deploy:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le dossier de destination
+        env:
+          FTP_DIR: ${{ vars.FTP_DIR }}
+        run: |
+          if [ -z "$FTP_DIR" ]; then echo "::error::La variable FTP_DIR est vide : indiquer le dossier du sous-domaine boutika.jawladev.com"; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Construire dist/php
+        run: |
+          node dev/build.js
+          for f in $(find dist/php -name '*.php'); do php -l "$f" > /dev/null || { echo "::error::Erreur de syntaxe PHP : $f"; exit 1; }; done
+          test -f dist/php/version.json && test -f dist/php/icon-512.png && test -f dist/php/.htaccess
+      - name: Envoyer sur l'hébergement
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ftps2.fi.cloudlogin.co
+          protocol: ftps   # TLS explicite, port 21 ; si le serveur exige le TLS implicite : ftps-legacy
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/php/
+          server-dir: ${{ vars.FTP_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            config.php
+            data/**
+      - name: Suite
+        run: |
+          echo "### Boutika envoyé sur https://boutika.jawladev.com/" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Première fois : créer \`config.php\` sur le serveur, ouvrir le site (Première installation), puis programmer \`php bin/demo-reset.php\` chaque nuit (cron)." >> "$GITHUB_STEP_SUMMARY"

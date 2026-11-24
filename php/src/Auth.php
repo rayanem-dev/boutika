@@ -7,6 +7,7 @@ class Auth
 {
     public static function login($email, $password, $code)
     {
+        if (Demo::estDemo($email, $password)) return Demo::connexion($email);
         Tenants::use_($code);
         $email = email_($email);
         $key = 'LF_' . (Store::tenantCode() ?: 'MAIN') . '_' . $email; $n = Rate::count($key);

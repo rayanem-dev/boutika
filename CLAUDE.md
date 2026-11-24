@@ -12,7 +12,7 @@ Gestion universelle de commerce (kiosque, cosmétique, alimentation) : PWA + Goo
 - **Deux serveurs, un seul site** : `php/` (PDO MySQL/MariaDB, SQLite en test) reflète `serveur/*.gs` (`Main::handlers()` = `HANDLERS`). Toute évolution serveur se fait des deux côtés ; `node dev/sync-php.js` régénère `php/src/modeles.json` et `changelog.json`. Un message d'erreur serveur doit aussi exister dans le PHP et dans `web/i18n.js`. Tests : `npm test` (Apps Script/mock) puis `npm run test:php` et `npm run test:php:e2e` (`BOUTIKA_DSN` pour MySQL).
 - **Aide intégrée** : source unique `kit/aide.json` (triplets `[fr, ar, en]`, généré par `kit/aide-source.py`) → `node dev/gen-aide.js` (`web/aide-data.js`) + `python3 -I kit/gen-aide-images.py` (captures de `node dev/kit-shots.js fr|ar|en`). Un test vérifie qu'ils sont à jour.
 - **Kit commercial** (« kitcom ») : voir `kit/README.md` (manuel, présentation, e-mails, flyer, dépliant).
-- **Déploiement** : `./deploy.sh` / `deploy.ps1` ou workflow `.github/workflows/deploy.yml` (secrets `CLASPRC_JSON`, `BOUTIKA_SCRIPT_ID`, `BOUTIKA_DEPLOYMENT_ID`) ; version PHP : `dist/php` (voir `php/README.md`).
+- **Déploiement** : `./deploy.sh` / `deploy.ps1` ou workflow `.github/workflows/deploy.yml` (secrets `CLASPRC_JSON`, `BOUTIKA_SCRIPT_ID`, `BOUTIKA_DEPLOYMENT_ID`) ; version PHP : `dist/php` (voir `php/README.md`). **Publication** : `https://boutika.jawladev.com/` par FTPS (`.github/workflows/deploy-php.yml`, secrets `FTP_USERNAME` / `FTP_PASSWORD`, variable `FTP_DIR`) ; plus de GitHub Pages. Démo en un clic `demo` / `demo` = `php/src/Demo.php` (PHP seulement ; remise à zéro `php bin/demo-reset.php`).
 
 ## Migration vers jawladev.com : phase commerciale (à faire dans cette session)
 

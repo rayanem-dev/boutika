@@ -2,7 +2,7 @@
 
 Signature : **Rayane Redha Madani — Rayane M. — 0670779792 — rayanem@gmail.com**
 Pièces jointes conseillées : la présentation (`Boutika-presentation-fr.pptx`, `-ar.pptx` ou `-en.pptx`), le manuel PDF (fr / ar / en) et le flyer (`Boutika-flyer.pdf`).
-Lien d'essai gratuit : https://rayanem-dev.github.io/boutika/
+Lien d'essai gratuit : https://boutika.jawladev.com/
 
 Les e-mails prêts à envoyer (mise en page, images, boutons) sont dans `kit/emails/index.html`. Voici le texte brut et les messages courts.
 
@@ -33,7 +33,7 @@ Rien à acheter : Boutika s'ouvre dans le navigateur et se met en route en une j
 
 Je vous propose une démonstration de 15 minutes sur vos produits et vos tarifs, puis un essai gratuit avec vos vraies données.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 Quand êtes-vous disponible cette semaine ?
 
@@ -67,7 +67,7 @@ Elle fonctionne sur ordinateur et téléphone, sans matériel à acheter.
 
 La démonstration dure 15 minutes. L'essai est gratuit et sans engagement.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 Quel jour vous conviendrait ?
 
@@ -93,7 +93,7 @@ Je peux préparer une boutique d'essai avec vos produits en 15 minutes, pour que
 
 Dites-moi quand vous voulez la voir : je me rends disponible.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 
 
@@ -129,7 +129,7 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 
 أقترح عليكم عرضاً مدته 15 دقيقة على منتجاتكم وتعريفاتكم، ثم تجربة مجانية ببياناتكم الحقيقية.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 متى تكونون متفرغين هذا الأسبوع؟
 
@@ -163,7 +163,7 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 
 مدة العرض 15 دقيقة، والتجربة مجانية ودون التزام.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 ما اليوم المناسب لك؟
 
@@ -189,7 +189,7 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 
 أخبرني متى تودّ الاطلاع عليه، وأنا رهن إشارتك.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 
 
@@ -225,7 +225,7 @@ Nothing to buy: Boutika opens in the browser and is up and running in one day.
 
 I'd like to offer a 15-minute demo on your own products and prices, then a free trial with your real data.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 When are you available this week?
 
@@ -259,7 +259,7 @@ It works on computer and phone, with no hardware to buy.
 
 The demo takes 15 minutes. The trial is free, with no commitment.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 Which day suits you?
 
@@ -285,7 +285,7 @@ I can set up a trial shop with your products in 15 minutes, so you see the check
 
 Tell me when you would like to see it: I'll make myself available.
 
-→ https://rayanem-dev.github.io/boutika/
+→ https://boutika.jawladev.com/
 
 
 
@@ -300,16 +300,16 @@ Rayane Redha Madani — Rayane M. — publisher of Boutika
 
 **WhatsApp (français)**
 
-Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://rayanem-dev.github.io/boutika/ — je peux vous la montrer en 15 minutes ?
+Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://boutika.jawladev.com/ — je peux vous la montrer en 15 minutes ?
 
 **WhatsApp (عربي)**
 
-السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://rayanem-dev.github.io/boutika/ — هل أعرضه عليك في 15 دقيقة؟
+السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://boutika.jawladev.com/ — هل أعرضه عليك في 15 دقيقة؟
 
 **WhatsApp (English)**
 
-Hello [First name], I'm Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://rayanem-dev.github.io/boutika/ — can I show it to you in 15 minutes?
+Hello [First name], I'm Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://boutika.jawladev.com/ — can I show it to you in 15 minutes?
 
 **SMS**
 
-Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Essai gratuit : https://rayanem-dev.github.io/boutika/ — Rayane 0670779792
+Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Essai gratuit : https://boutika.jawladev.com/ — Rayane 0670779792

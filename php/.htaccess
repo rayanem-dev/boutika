@@ -1,5 +1,9 @@
 # Boutika (Apache) : l'API est api.php ; le reste du code et la configuration ne sont jamais servis.
 Options -Indexes
+# HTTPS obligatoire (contrat avec la vitrine jawladev.com).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 <FilesMatch "^(config\.php|config\.sample\.php|.*\.sqlite|.*\.sql|.*\.jsonl)$">
   Require all denied
 </FilesMatch>
@@ -7,5 +11,13 @@ RedirectMatch 403 ^/?(.*/)?(src|bin|data)/
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "same-origin"
+  # Toujours relire la page, le service worker, le manifeste et la version.
+  <FilesMatch "^(index\.html|sw\.js|version\.json|manifest\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # La vitrine https://jawladev.com lit la version et l'icône : cette seule origine est autorisée.
+  <FilesMatch "^(version\.json|icon-512\.png)$">
+    Header set Access-Control-Allow-Origin "https://jawladev.com"
+  </FilesMatch>
 </IfModule>
 AddType application/manifest+json .webmanifest

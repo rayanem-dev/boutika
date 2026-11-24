@@ -127,7 +127,10 @@ function LoginCard() {
       saveSession(r.token); S.back = null; boot();
     });
   } }, h('h2', null, '👋 ' + tr('Connexion')), multi ? field('Code entreprise', code) : null, nom, field('E-mail', mail), field('Mot de passe', pw), box, btn,
-    multi ? h('p', { class: 'muted', style: 'margin-top:10px;font-size:.82rem' }, tr('Éditeur : code ADMIN.')) : null);
+    multi ? h('p', { class: 'muted', style: 'margin-top:10px;font-size:.82rem' }, tr('Éditeur : code ADMIN.')) : null,
+    S.info.demo ? h('button', { class: 'orange big', type: 'button', style: 'margin-top:10px;width:100%', title: tr('Identifiant et mot de passe : demo'), onclick: function () {
+      act(btn, box, function () { return call('login', 'demo', 'demo', ''); }).then(function (r) { if (r) { saveSession(r.token); S.back = null; boot(); } });
+    } }, '▶ ' + tr('Essayer la démo')) : null);
 }
 function EssaiCard() {
   var f = { societe: '', nom: '', email: '', tel: '', message: '', site: '' }; var type = '';
@@ -151,7 +154,7 @@ function devineLangue() { var l = String(navigator.language || 'fr').slice(0, 2)
 function montePied() {
   if (S.footerMounted || !S.info) return; S.footerMounted = true;
   BasDePage.monter({ cible: '#pied', nom: 'Boutika', version: S.info.version, versionLien: '#/nouveautes', comparer: { urlSite: (S.info.shell || '') + 'version.json' }, copyright: S.info.copyright || '© 2026 JawlaDev — Tous droits réservés',
-    copyrightLien: { texte: 'JawlaDev', href: 'https://rayanem-dev.github.io/JawlaDev/' }, liens: [{ label: 'Confidentialité', href: '#/charte' }], actualiser: function () { S.verCheck = null; boot(); },
+    copyrightLien: { texte: 'JawlaDev', href: 'https://jawladev.com/' }, liens: [{ label: 'Confidentialité', href: '#/charte' }], actualiser: function () { S.verCheck = null; boot(); },
     langues: [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']], langue: devineLangue(), surLangue: function (c) { setLang(c); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: c }); }, cle: 'boutika', t: tr });
   S.lang = BasDePage.langue(); document.documentElement.lang = S.lang; BasDePage.maj({});
   S.installBtn = BoutonInstaller.monter({ langue: S.lang, serviceWorker: 'sw.js', t: tr, cible: h('span') });

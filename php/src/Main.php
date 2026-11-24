@@ -33,7 +33,7 @@ class Main
     {
         return [
             'appInfo' => function ($a) {
-                $info = ['installe' => Setup::installed(), 'version' => Cfg::VERSION, 'shell' => Cfg::shellUrl(), 'copyright' => Cfg::COPYRIGHT, 'nom' => Cfg::NOM, 'multi' => false, 'prestataire' => ''];
+                $info = ['installe' => Setup::installed(), 'version' => Cfg::VERSION, 'shell' => Cfg::shellUrl(), 'copyright' => Cfg::COPYRIGHT, 'nom' => Cfg::NOM, 'multi' => false, 'prestataire' => '', 'demo' => true];
                 if (!$info['installe']) return $info;
                 $info['multi'] = Tenants::multi(); $code = arg_($a, 0);
                 if (!$info['multi'] || $code) { Tenants::use_($code); $info['prestataire'] = Params::get()['prestataire_nom']; }

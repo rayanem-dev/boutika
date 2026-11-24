@@ -5,7 +5,7 @@ Usage : python3 -I kit/gen-emails.py"""
 import html, os
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, 'emails'); os.makedirs(OUT, exist_ok=True)
-SITE = 'https://rayanem-dev.github.io/boutika/'; TEL = '0670779792'; MAIL = 'rayanem@gmail.com'
+SITE = 'https://boutika.jawladev.com/'; TEL = '0670779792'; MAIL = 'rayanem@gmail.com'
 GREEN, DEEP, ORANGE, CREAM = '#3F7D1E', '#24470F', '#F28C28', '#F5F7F0'
 e = html.escape
 # images des e-mails (publiées avec le site : web/mail/)

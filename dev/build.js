@@ -31,10 +31,11 @@ const site = path.join(dist, 'site');
 (function copier(a, b) { fs.mkdirSync(b, { recursive: true }); fs.readdirSync(a).forEach((f) => { const s = path.join(a, f); const d = path.join(b, f); if (fs.statSync(s).isDirectory()) copier(s, d); else fs.copyFileSync(s, d); }); })(web, site);
 const api = process.env.BOUTIKA_API || '';
 fs.writeFileSync(path.join(site, 'config.js'), `// Généré par dev/build.js : adresse de l'API (déploiement Apps Script « /exec »).\nwindow.BOUTIKA = { api: ${JSON.stringify(api)} };\n`);
-fs.writeFileSync(path.join(site, '.nojekyll'), '');
+fs.copyFileSync(path.join(web, 'icons', 'icon-512.png'), path.join(site, 'icon-512.png'));
 // 3. Version PHP / MySQL : le site (config.js -> api.php) + l'API
 const ph = path.join(dist, 'php');
 (function copier(a, b, filtre) { fs.mkdirSync(b, { recursive: true }); fs.readdirSync(a).forEach((f) => { const s = path.join(a, f); const d = path.join(b, f); if (filtre && !filtre(s)) return; if (fs.statSync(s).isDirectory()) copier(s, d, filtre); else fs.copyFileSync(s, d); }); })(web, ph);
+fs.copyFileSync(path.join(web, 'icons', 'icon-512.png'), path.join(ph, 'icon-512.png'));
 fs.writeFileSync(path.join(ph, 'config.js'), "// Généré par dev/build.js : l'API PHP est dans le même dossier.\nwindow.BOUTIKA = { api: 'api.php' };\n");
 const phpSrc = path.join(racine, 'php');
 fs.copyFileSync(path.join(phpSrc, 'api.php'), path.join(ph, 'api.php')); fs.copyFileSync(path.join(phpSrc, '.htaccess'), path.join(ph, '.htaccess'));
@@ -80,4 +81,5 @@ Remarque : l'installation comme application (PWA) et l'envoi réel d'e-mails dem
 en local, les messages ne sont pas envoyés. Pour une vraie mise en service : version Apps Script ou PHP / MySQL (voir README.md).
 `);
 try { require('node:child_process').execFileSync('zip', ['-qr', path.join(dist, 'Boutika-local.zip'), 'local'], { cwd: dist }); } catch (e) { console.log('(zip absent : dist/local reste utilisable tel quel)'); }
+try { require('node:child_process').execFileSync('zip', ['-qr', path.join(dist, 'Boutika-php.zip'), '.'], { cwd: ph }); } catch (e) { console.log('(zip absent : dist/php reste utilisable tel quel)'); }
 console.log('dist/local prêt · dist/appsscript : ' + fs.readdirSync(as).length + ' fichiers · dist/php prêt · dist/site : API ' + (api || '(non définie : /api)'));

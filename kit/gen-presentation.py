@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 GREEN, DEEP, ORANGE, CREAM, INK, MUTED, WHITE = (RGBColor.from_string(x) for x in ('3F7D1E', '24470F', 'F28C28', 'F5F7F0', '1B2A1E', '67776A', 'FFFFFF'))
 PALE = RGBColor.from_string('DCEBCB'); SOFT = RGBColor.from_string('A6C98A'); LINE = RGBColor.from_string('DDE5D2')
 W, H = 13.333, 7.5
-SITE = 'rayanem-dev.github.io/boutika'
+SITE = 'boutika.jawladev.com'
 
 
 def build(lang):

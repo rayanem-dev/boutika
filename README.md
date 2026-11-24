@@ -50,7 +50,7 @@ Après chaque modification du serveur : *Déployer → Gérer les déploiements 
 
 `node dev/build.js` produit `dist/local/` et `dist/Boutika-local.zip` : un dossier autonome (Node 18+), avec démonstration, à lancer par double-clic sur `start.bat` (Windows) ou `start.command` / `start.sh` (Mac, Linux) ; il s'ouvre sur http://localhost:8787, sans Google ni hébergeur. Détails dans `LISEZ-MOI.txt`.
 
-### Version PHP / MySQL
+### Version PHP / MySQL (publiée sur boutika.jawladev.com)
 
 Même site, même interface, même logique, pour un hébergement classique : `node dev/build.js` produit `dist/php/` à envoyer tel quel (voir `php/README.md` : `config.php`, `php bin/install.php`). Tests : `npm run test:php` (SQLite, ou MySQL avec `BOUTIKA_DSN`) et `npm run test:php:e2e`.
 
