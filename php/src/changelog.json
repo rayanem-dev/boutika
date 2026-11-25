@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.2.1",
+  "date": "2026-11-25",
+  "titre": "Correctif d'affichage",
+  "points": [
+   "L'application s'affiche correctement sur l'hébergement jawladev.com (page blanche corrigée)."
+  ]
+ },
+ {
   "v": "1.2.0",
   "date": "2026-11-24",
   "titre": "Démonstration en un clic et publication sur jawladev.com",

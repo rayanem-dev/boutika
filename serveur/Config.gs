@@ -3,7 +3,7 @@
  * L'adresse publique du site (GitHub Pages, ou vide si la page est servie par Apps Script) vient de la propriété de script APP_SHELL_URL.
  */
 var CFG = {
-  VERSION: '1.2.0',
+  VERSION: '1.2.1',
   NOM: 'Boutika',
   EDITEUR: 'Boutika',
   COPYRIGHT: '© 2026 JawlaDev — Tous droits réservés',

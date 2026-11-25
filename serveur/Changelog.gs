@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.1', date: '2026-11-25', titre: 'Correctif d\'affichage', points: [
+    'L\'application s\'affiche correctement sur l\'hébergement jawladev.com (page blanche corrigée).'
+  ] },
   { v: '1.2.0', date: '2026-11-24', titre: 'Démonstration en un clic et publication sur jawladev.com', points: [
     'Essayez Boutika tout de suite : bouton « Essayer la démo » (identifiant et mot de passe : demo), avec des données fictives du jour.',
     '# Boutika est publiée sur boutika.jawladev.com : la version PHP / MySQL se met à jour automatiquement.',
