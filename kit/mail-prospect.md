@@ -300,16 +300,16 @@ Rayane Redha Madani — Rayane M. — publisher of Boutika
 
 **WhatsApp (français)**
 
-Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://boutika.jawladev.com/ — je peux vous la montrer en 15 minutes ?
+Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://boutika.jawladev.com/ — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?
 
 **WhatsApp (عربي)**
 
-السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://boutika.jawladev.com/ — هل أعرضه عليك في 15 دقيقة؟
+السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://boutika.jawladev.com/ — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟
 
 **WhatsApp (English)**
 
-Hello [First name], I'm Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://boutika.jawladev.com/ — can I show it to you in 15 minutes?
+Hello [First name], I'm Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://boutika.jawladev.com/ — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?
 
 **SMS**
 
-Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Essai gratuit : https://boutika.jawladev.com/ — Rayane 0670779792
+Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : https://boutika.jawladev.com/ (demo / demo) — Rayane 0670779792

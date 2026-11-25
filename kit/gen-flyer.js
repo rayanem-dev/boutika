@@ -8,13 +8,13 @@ const qr = qrSvg(SITE, B.deep);
 const T = {
   fr: { dir: 'ltr', tag: 'La gestion de votre commerce, simple et belle', h: 'Fini le cahier, les ruptures surprises et l\'argent des livreurs qu\'on oublie.',
     pts: [['Caisse tactile avec scan', 'espèces, carte, CCP ou crédit, ticket imprimable'], ['Stock et péremption surveillés', 'alertes avant la rupture ou la perte'], ['Livraison avec paiement à la livraison', 'tarifs par wilaya, remise des fonds suivie'], ['Crédits clients', 'fiche, versements, rappel WhatsApp'], ['Bénéfice du jour en un coup d\'œil', 'ventes, dépenses, meilleurs produits'], ['Kiosque · cosmétique · alimentation', 'français, العربية, English — installable sur téléphone']],
-    cta: 'Essai gratuit', cta2: 'sans engagement — démonstration de 15 minutes', scan: 'Scannez pour demander votre essai', who: SIGN.nom, alias: 'Rayane M. — éditeur de Boutika', img: 'm-20-caisse' },
+    cta: 'Essai gratuit', cta2: 'sans engagement — démonstration de 15 minutes', scan: 'Scannez pour essayer la démo', who: SIGN.nom, alias: 'Rayane M. — éditeur de Boutika', img: 'm-20-caisse' },
   ar: { dir: 'rtl', tag: 'تسيير متجرك ببساطة وجمال', h: 'وداعاً للدفتر، ومفاجآت النفاد، وأموال الموصّلين المنسية.',
     pts: [['صندوق باللمس مع المسح', 'نقداً أو بطاقة أو CCP أو دَين، ووصل قابل للطباعة'], ['مخزون وصلاحية تحت المراقبة', 'تنبيهات قبل النفاد أو الخسارة'], ['توصيل مع الدفع عند الاستلام', 'تعريفات لكل ولاية ومتابعة تسليم الأموال'], ['ديون الزبائن', 'ملف ودفعات وتذكير واتساب'], ['ربح اليوم بنظرة واحدة', 'المبيعات والمصاريف وأفضل المنتجات'], ['كشك · تجميل · مواد غذائية', 'العربية، Français، English — قابل للتثبيت على الهاتف']],
-    cta: 'تجربة مجانية', cta2: 'دون التزام — عرض مدته 15 دقيقة', scan: 'امسحوا الرمز لطلب تجربتكم', who: 'رايان رضا مداني', alias: 'ناشر بوتيكا — Rayane M.', img: 'm-20-caisse' },
+    cta: 'تجربة مجانية', cta2: 'دون التزام — عرض مدته 15 دقيقة', scan: 'امسحوا الرمز لتجربة العرض', who: 'رايان رضا مداني', alias: 'ناشر بوتيكا — Rayane M.', img: 'm-20-caisse' },
   en: { dir: 'ltr', tag: 'Run your shop simply and beautifully', h: 'No more notebooks, surprise stock-outs or forgotten driver cash.',
     pts: [['Touch checkout with scanning', 'cash, card, CCP or credit, printable receipt'], ['Stock and expiry watched', 'alerts before the stock-out or the loss'], ['Delivery with cash on delivery', 'fees per wilaya, tracked cash handover'], ['Customer credit', 'file, payments, WhatsApp reminder'], ['Today\'s profit at a glance', 'sales, expenses, best-selling products'], ['Kiosk · cosmetics · food', 'English, Français, العربية — installable on phones']],
-    cta: 'Free trial', cta2: 'no commitment — 15-minute demo', scan: 'Scan to request your trial', who: SIGN.nom, alias: 'Rayane M. — publisher of Boutika', img: 'm-20-caisse' }
+    cta: 'Free trial', cta2: 'no commitment — 15-minute demo', scan: 'Scan to try the demo', who: SIGN.nom, alias: 'Rayane M. — publisher of Boutika', img: 'm-20-caisse' }
 };
 const img = (l, n) => file(__dirname, 'captures', l, n + '.png'); const logo = file(ROOT, 'web', 'icons', 'icon-512.png');
 function page(l) {
@@ -24,7 +24,7 @@ function page(l) {
 <div class="mid"><div class="txt"><h1>${bidi(t.h, rtl)}</h1><ul>${t.pts.map((p) => `<li><i>✓</i><span><b>${bidi(p[0], rtl)}</b><br>${bidi(p[1], rtl)}</span></li>`).join('')}</ul></div>
 <div class="ph"><img src="${img(l, t.img)}"></div></div>
 <footer><div class="cta"><div class="c1">${esc(t.cta)}</div><div class="c2">${esc(t.cta2)}</div><div class="who"><b>${esc(t.who)}</b><br>${bidi(t.alias, rtl)}</div><div class="ct" dir="ltr">☎ ${SIGN.tel} &nbsp;·&nbsp; ✉ ${SIGN.mail}</div></div>
-<div class="qr">${qr}<div>${esc(t.scan)}</div><small dir="ltr">${SITE.replace('https://', '')}</small></div></footer></section>`;
+<div class="qr">${qr}<div>${esc(t.scan)}</div><small dir="ltr"><b>demo / demo</b> · ${SITE.replace('https://', '')}</small></div></footer></section>`;
 }
 const css = `${fontsCss()}@page{size:148mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;color:${B.ink}}
 .pg{width:148mm;height:210mm;position:relative;overflow:hidden;background:${B.cream};page-break-after:always;display:flex;flex-direction:column}

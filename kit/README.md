@@ -15,3 +15,5 @@ Signature : Rayane Redha Madani — Rayane M. — 0670779792 — rayanem@gmail.c
 - Les images des e-mails (`web/mail/`, `web/icons/`) sont servies par le site publié : publier le site avant l'envoi.
 - Polices Cairo / Inter embarquées dans `kit/fonts/` (licences OFL fournies).
 - Ordre conseillé après une évolution de l'interface : captures → images d'aide → manuel → présentation → e-mails → flyer / dépliant.
+
+- **Démo en un clic** (25/11/2026) : identifiant `demo`, mot de passe `demo` sur `https://boutika.jawladev.com/`, rappelée dans les e-mails, les messages courts, le flyer, le dépliant et la présentation. Application en ligne seulement (Apps Script n'est plus développé).

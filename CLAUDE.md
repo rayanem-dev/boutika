@@ -2,6 +2,7 @@
 
 Gestion universelle de commerce (kiosque, cosmétique, alimentation) : PWA + Google Apps Script. Voir `README.md`.
 
+- **Apps Script gelé (décision du propriétaire, 25/11/2026)** : on ne code plus rien pour Apps Script (`serveur/*.gs`, `deploy.*`, `deploy.yml`). Seuls comptent la version **PHP / MySQL du dépôt** (`php/`) et le site en ligne `https://boutika.jawladev.com/`. Toute évolution se fait dans `php/` et `web/` ; ne pas dupliquer côté `.gs` (les tests du mock restent verts tels quels). Le kit commercial ne parle plus d'Apps Script.
 - **Langue** : répondre et écrire les commits en français.
 - **Briques de la bibliothèque `lib`** (dépôt privé `rayanem-dev/lib`) : ne pas les recoder, les copier avec `sh dev/sync-lib.sh /chemin/vers/lib` (basdepage, boutoninstaller, blocversion, comptespreme). Ne pas retoucher `serveur/Tenants.gs`, `serveur/Prospects.gs`, `web/lib/*` à la main ; ne jamais retirer `requireOwner`. Le design de `basdepage` est validé : ne pas le modifier.
 - **Serveur** (`serveur/*.gs`) : s'exécute à l'identique dans Apps Script et dans Node (`dev/mock.js`). Toute valeur écrite dans Sheets est un texte ; nombres via `num_()`. Toute fonction exposée est déclarée dans `HANDLERS` (`roles`, `write`). Un nouveau message d'erreur doit être traduit dans `web/i18n.js` (un test le vérifie).

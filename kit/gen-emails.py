@@ -84,12 +84,14 @@ MAILS['relance-en'] = dict(lang='en', subject='Re: Boutika — demo for [Shop na
   intro=['I\'m following up. The presentation and the flyer are attached; the manual shows the full journey, from the first sale to the driver\'s cash handover.', 'I can set up a trial shop with your products in 15 minutes, so you see the checkout, stock and delivery with your own data.'],
   bullets=[], outro=[], offer_title='Free trial, no commitment', offer='Tell me when you would like to see it: I\'ll make myself available.', cta='Request my free trial', ask='', bye='Kind regards,', name='Rayane Redha Madani', alias='Rayane M. — publisher of Boutika', img=None)
 
+DEMO_TXT = {'fr': ('Ou essayez tout de suite :', 'démo en un clic, identifiant demo · mot de passe demo.'), 'ar': ('أو جرّبوا فوراً:', 'عرض تجريبي بنقرة واحدة، المعرّف demo · كلمة المرور demo.'), 'en': ('Or try it right now:', 'one-click demo, username demo · password demo.')}
+
 # messages courts (WhatsApp / SMS)
 SHORT = {
-  'fr': 'Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : ' + SITE + ' — je peux vous la montrer en 15 minutes ?',
-  'ar': 'السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: ' + SITE + ' — هل أعرضه عليك في 15 دقيقة؟',
-  'en': 'Hello [First name], I\'m Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today\'s profit. Free trial, no commitment: ' + SITE + ' — can I show it to you in 15 minutes?',
-  'sms': 'Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Essai gratuit : ' + SITE + ' — Rayane 0670779792'}
+  'fr': 'Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : ' + SITE + ' — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?',
+  'ar': 'السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: ' + SITE + ' — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟',
+  'en': 'Hello [First name], I\'m Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today\'s profit. Free trial, no commitment: ' + SITE + ' — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?',
+  'sms': 'Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : ' + SITE + ' (demo / demo) — Rayane 0670779792'}
 
 
 def render(m):
@@ -120,7 +122,8 @@ def render(m):
  <div style="font-size:19px;font-weight:bold;color:{DEEP};margin-bottom:8px">{e(m['offer_title'])}</div>
  <div style="font-size:15px;line-height:1.6;color:#4a5a4d;margin-bottom:16px">{e(m['offer'])}</div>
  <a href="{SITE}" style="display:inline-block;background:{ORANGE};color:#2A1600;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 28px;border-radius:26px">{e(m['cta'])}</a>
- <div style="font-size:13px;color:#67776A;margin-top:12px">{SITE.replace('https://', '')}</div></td></tr></table></td></tr>
+ <div style="font-size:14px;color:#1B2A1E;margin-top:14px"><b>{e(DEMO_TXT[m['lang']][0])}</b> {e(DEMO_TXT[m['lang']][1])}</div>
+ <div style="font-size:13px;color:#67776A;margin-top:8px">{SITE.replace('https://', '')}</div></td></tr></table></td></tr>
 <tr><td style="padding:18px 32px 8px;text-align:{al}">{ask}<p style="margin:0 0 4px;font-size:16px;color:#1B2A1E;text-align:{al}">{e(m['bye'])}</p></td></tr>
 <tr><td style="padding:4px 32px 28px;text-align:{al}"><div style="font-size:17px;font-weight:bold;color:{DEEP}">{e(m['name'])}</div><div style="font-size:14.5px;color:#4a5a4d;margin:2px 0 6px">{e(m['alias'])}</div>
  <div style="font-size:15px;color:#1B2A1E" dir="ltr">&#128222; <a href="tel:{TEL}" style="color:{GREEN};text-decoration:none">{TEL}</a> &nbsp;·&nbsp; &#9993; <a href="mailto:{MAIL}" style="color:{GREEN};text-decoration:none">{MAIL}</a></div></td></tr>
