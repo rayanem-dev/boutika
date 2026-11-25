@@ -1,9 +1,5 @@
 # Boutika (Apache) : l'API est api.php ; le reste du code et la configuration ne sont jamais servis.
 Options -Indexes
-# HTTPS obligatoire (contrat avec la vitrine jawladev.com).
-RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 <FilesMatch "^(config\.php|config\.sample\.php|.*\.sqlite|.*\.sql|.*\.jsonl)$">
   Require all denied
 </FilesMatch>
