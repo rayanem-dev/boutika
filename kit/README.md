@@ -1,6 +1,6 @@
 # Kit commercial Boutika (« kitcom »)
 
-Signature : Rayane Redha Madani — Rayane M. — 0670779792 — rayanem@gmail.com
+Signature : JawlaDev — boutika@jawladev.com — https://jawladev.com/#contact/boutika (aucun téléphone, aucune adresse personnelle, aucune adresse github.io ; pied de page « © 2026 JawlaDev — Tous droits réservés », lien https://jawladev.com/)
 
 | # | Livrable | Fichiers | Commande |
 |---|----------|----------|----------|

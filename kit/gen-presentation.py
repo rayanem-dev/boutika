@@ -57,7 +57,7 @@ def build(lang):
 
     def footer(slide, n, dark=False):
         c = SOFT if dark else MUTED
-        text(slide, 0.7, 7.05, 6, 0.3, 'Boutika', size=11, color=c, fixed=True, align=PP_ALIGN.LEFT); text(slide, W - 1.7, 7.05, 1.0, 0.3, str(n), size=11, color=c, align=PP_ALIGN.RIGHT, fixed=True)
+        text(slide, 0.7, 7.05, 9, 0.3, 'Boutika · © 2026 JawlaDev — ' + L('Tous droits réservés', 'جميع الحقوق محفوظة', 'All rights reserved') + ' · jawladev.com', size=11, color=c, fixed=True, align=PP_ALIGN.LEFT); text(slide, W - 1.7, 7.05, 1.0, 0.3, str(n), size=11, color=c, align=PP_ALIGN.RIGHT, fixed=True)
 
     def notes(slide, s): slide.notes_slide.notes_text_frame.text = s
 
@@ -125,7 +125,7 @@ def build(lang):
     # 7 — crédit & achats
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, WHITE); title(s, L('Clients à crédit et fournisseurs maîtrisés', 'ديون الزبائن والموردون تحت السيطرة', 'Customer credit and suppliers under control'))
     pic(s, '61-client-fiche', 0.7, 1.6, w=5.9); pic(s, '56-achat-form', 6.9, 1.6, w=5.9)
-    text(s, 0.7, 5.5, 5.9, 1.4, [L('Fiche client : achats, solde dû, versements', 'ملف الزبون: المشتريات والرصيد والدفعات', 'Customer file: purchases, balance due, payments'), L('Rappel WhatsApp en un geste', 'تذكير واتساب بلمسة', 'WhatsApp reminder in one tap')], size=16, color=INK)
+    text(s, 0.7, 5.5, 5.9, 1.4, [L('Fiche client : achats, solde dû, versements', 'ملف الزبون: المشتريات والرصيد والدفعات', 'Customer file: purchases, balance due, payments'), L('Rappel au client en un geste', 'تذكير الزبون بلمسة', 'Customer reminder in one tap')], size=16, color=INK)
     text(s, 6.9, 5.5, 5.9, 1.4, [L('Achat : stock et prix d\'achat mis à jour', 'الشراء: يُحدَّث المخزون وسعر الشراء', 'Purchase: stock and cost updated'), L('Dettes fournisseurs visibles et réglables', 'ديون الموردين ظاهرة وقابلة للتسديد', 'Supplier debts visible and payable')], size=16, color=INK)
     footer(s, n)
 
@@ -188,13 +188,13 @@ def build(lang):
     # 15 — contact
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, DEEP)
     text(s, 0.9, 1.7, 11.5, 1.2, L('Essayez Boutika dans votre commerce', 'جرّبوا بوتيكا في متجركم', 'Try Boutika in your shop'), size=44, bold=True, color=ORANGE, font=HEAD)
-    text(s, 0.9, 3.1, 11.5, 0.6, L('Page d\'accueil et demande d\'essai : ' + SITE, 'الصفحة الرئيسية وطلب التجربة: ' + SITE, 'Home page and trial request: ' + SITE), size=22, color=WHITE)
-    text(s, 0.9, 4.0, 11.5, 0.6, L('Rayane Redha Madani — Rayane M., éditeur de Boutika', 'رايان رضا مداني — Rayane M.، ناشر بوتيكا', 'Rayane Redha Madani — Rayane M., publisher of Boutika'), size=20, color=PALE)
-    text(s, 0.9, 4.7, 11.5, 0.6, '0670779792  ·  rayanem@gmail.com', size=22, color=WHITE, align=PP_ALIGN.RIGHT if ar else PP_ALIGN.LEFT)
+    text(s, 0.9, 3.1, 11.5, 0.6, L('Essai immédiat : ' + SITE + ' (demo / demo)', 'تجربة فورية: ' + SITE + ' (demo / demo)', 'Instant trial: ' + SITE + ' (demo / demo)'), size=22, color=WHITE)
+    text(s, 0.9, 4.0, 11.5, 0.6, L('JawlaDev — éditeur de Boutika', 'JawlaDev — ناشر بوتيكا', 'JawlaDev — publisher of Boutika'), size=20, color=PALE)
+    text(s, 0.9, 4.7, 11.5, 0.6, 'boutika@jawladev.com  ·  jawladev.com/#contact/boutika', size=22, color=WHITE, align=PP_ALIGN.RIGHT if ar else PP_ALIGN.LEFT)
     text(s, 0.9, 5.7, 11.5, 0.6, L('Boutika — votre commerce, simple et beau', 'بوتيكا — متجرك ببساطة وجمال', 'Boutika — your shop, simple and beautiful'), size=22, color=ORANGE)
     footer(s, n, dark=True)
     notes(s, L('Proposer une démonstration en direct, puis ouvrir la demande d\'essai avec le commerçant.', 'اقتراح عرض مباشر ثم فتح طلب التجربة مع التاجر.', 'Offer a live demo, then open the trial request with the shop owner.'))
-    out = os.path.join(HERE, 'Boutika-presentation-' + lang + '.pptx'); prs.save(out); print(out, n, 'diapositives')
+    out = os.path.join(HERE, 'Boutika-presentation-' + lang + '.pptx'); prs.core_properties.author = 'JawlaDev'; prs.core_properties.last_modified_by = 'JawlaDev'; prs.core_properties.title = 'Boutika'; prs.core_properties.comments = 'https://boutika.jawladev.com/'; prs.save(out); print(out, n, 'diapositives')
 
 
 for l in (sys.argv[1:] or ['fr', 'ar', 'en']): build(l)

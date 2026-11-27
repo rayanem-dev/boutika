@@ -4,7 +4,7 @@ const path = require('node:path'); const fs = require('node:fs'); const { execFi
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://boutika.jawladev.com/';            // page publique : demande d'essai gratuit
 const B = { green: '#3F7D1E', deep: '#24470F', orange: '#F28C28', cream: '#F5F7F0', ink: '#1B2A1E', muted: '#67776A', pale: '#DCEBCB', line: '#DDE5D2', soft: '#A6C98A' };
-const SIGN = { nom: 'Rayane Redha Madani', alias: 'Rayane M.', tel: '0670779792', mail: 'rayanem@gmail.com' };
+const SIGN = { nom: 'JawlaDev', mail: 'boutika@jawladev.com', form: 'https://jawladev.com/#contact/boutika' };
 const VERSION = /VERSION: '([\d.]+)'/.exec(fs.readFileSync(path.join(ROOT, 'serveur', 'Config.gs'), 'utf8'))[1];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Texte sûr pour du HTML ; en arabe, chaque suite de caractères latins est isolée (<bdi dir=ltr>) pour garder son ordre de lecture. */
@@ -19,6 +19,6 @@ function fontsCss() {
   return inter + cairo + "body{font-family:'BkInter','BkCairo','DejaVu Sans',sans-serif}[dir=rtl],[dir=rtl] *{font-family:'BkCairo','BkInter','DejaVu Sans',sans-serif}";
 }
 function qrSvg(url, dark) {
-  return execFileSync('python3', ['-I', '-c', `import segno,io;b=io.BytesIO();segno.make(${JSON.stringify(url)},error='m').save(b,kind='svg',scale=8,border=1,dark=${JSON.stringify(dark || B.deep)},light='#ffffff',xmldecl=False,svgns=True);print(b.getvalue().decode())`]).toString();
+  return execFileSync('python3', ['-I', '-c', `import segno,io;b=io.BytesIO();segno.make(${JSON.stringify(url)},error='m').save(b,kind='svg',scale=8,border=2,omitsize=True,dark=${JSON.stringify(dark || B.deep)},light='#ffffff',xmldecl=False,svgns=True);print(b.getvalue().decode())`]).toString();
 }
 module.exports = { ROOT, SITE, B, SIGN, VERSION, esc, bidi, file, fontsCss, qrSvg };

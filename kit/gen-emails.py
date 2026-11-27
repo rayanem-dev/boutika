@@ -1,11 +1,11 @@
-"""Kit commercial : e-mails vendeur en HTML (prêts à envoyer) -> kit/emails/*.html + index.html, et messages courts WhatsApp / SMS -> kit/mail-prospect.md.
-Mode d'emploi : ouvrir le fichier dans Chrome, Ctrl+A, Ctrl+C, puis coller dans un nouveau message Gmail / Outlook ; l'objet se copie depuis index.html.
+"""Kit commercial : e-mails vendeur en HTML (prêts à envoyer) -> kit/emails/*.html + index.html, et messages courts (réseaux, SMS) -> kit/mail-prospect.md.
+Mode d'emploi : ouvrir le fichier dans Chrome, Ctrl+A, Ctrl+C, puis coller dans un nouveau message de votre messagerie ; l'objet se copie depuis index.html.
 Images hébergées sur le site public (web/mail/ + web/icons/, publiés avec le site).
 Usage : python3 -I kit/gen-emails.py"""
 import html, os
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, 'emails'); os.makedirs(OUT, exist_ok=True)
-SITE = 'https://boutika.jawladev.com/'; TEL = '0670779792'; MAIL = 'rayanem@gmail.com'
+SITE = 'https://boutika.jawladev.com/'; MAIL = 'boutika@jawladev.com'; FORM = 'https://jawladev.com/#contact/boutika'
 GREEN, DEEP, ORANGE, CREAM = '#3F7D1E', '#24470F', '#F28C28', '#F5F7F0'
 e = html.escape
 # images des e-mails (publiées avec le site : web/mail/)
@@ -23,75 +23,75 @@ MAILS['premier-contact-fr'] = dict(lang='fr', subject='Votre commerce géré dep
   bullets=[('Une caisse tactile', ': scan du code-barres (lecteur ou caméra du téléphone), vente au poids, espèces, carte, CCP ou crédit, ticket imprimable.'),
            ('Un stock qui prévient', ': ruptures, stock bas et dates de péremption proches, inventaire en quelques minutes.'),
            ('La livraison maîtrisée', ': tarifs par wilaya, livreurs, paiement à la livraison et remise des fonds suivie.'),
-           ('Le crédit sous contrôle', ': fiche client, versements, rappel WhatsApp en un geste.'),
+           ('Le crédit sous contrôle', ': fiche client, versements, rappel au client en un geste.'),
            ('Des chiffres clairs', ': ventes, bénéfice, dépenses, meilleurs produits, jour après jour.'),
            ('Un modèle pour votre commerce', ': kiosque, cosmétique, alimentation ou commerce général, prêt à l\'emploi.'),
            ('Des droits par profil', ': gérant, responsable, vendeur, livreur — chacun voit ce qui le concerne.'),
            ('Français, arabe et anglais', ', mode clair ou sombre, installable sur le téléphone comme une application.')],
   outro=['Rien à acheter : Boutika s\'ouvre dans le navigateur et se met en route en une journée.'],
   offer_title='Essayez gratuitement, sans engagement', offer='Je vous propose une démonstration de 15 minutes sur vos produits et vos tarifs, puis un essai gratuit avec vos vraies données.',
-  cta='Demander mon essai gratuit', ask='Quand êtes-vous disponible cette semaine ?', bye='Cordialement,', name='Rayane Redha Madani', alias='Rayane M. — éditeur de Boutika', img='accueil-fr.jpg')
+  cta='Demander mon essai gratuit', ask='Quand êtes-vous disponible cette semaine ?', bye='Cordialement,', name='JawlaDev', alias='L\'équipe Boutika', img='accueil-fr.jpg')
 MAILS['direction-fr'] = dict(lang='fr', subject='Plus de cahiers ni de ventes perdues : l\'essai gratuit de Boutika pour [Nom du commerce]', hello='Bonjour [Prénom],',
   title='La vue d\'ensemble de votre commerce, chaque jour',
   intro=['Quand on a plusieurs vendeurs, un livreur et des clients à crédit, le gérant n\'a la vue d\'ensemble qu\'à la fin du mois — quand il est trop tard pour corriger.', 'Boutika vous la donne chaque jour :'],
   bullets=[('Le bénéfice réel', ': ventes, coût des produits, dépenses et résultat, sans calcul à la main.'), ('Les ruptures et les périmés', 'signalés sur l\'accueil, avant la perte.'),
-           ('L\'argent des livreurs', ': qui a livré, qui doit combien, remise des fonds confirmée.'), ('Les crédits clients', ': qui doit quoi, depuis quand, avec rappel WhatsApp.'),
+           ('L\'argent des livreurs', ': qui a livré, qui doit combien, remise des fonds confirmée.'), ('Les crédits clients', ': qui doit quoi, depuis quand, avec rappel au client.'),
            ('Des vendeurs encadrés', ': ils encaissent sans voir vos prix d\'achat ni vos marges ; seules les annulations passent par un responsable.'), ('Vos données chez vous', ': export CSV et sauvegarde à tout moment.')],
   outro=['Elle fonctionne sur ordinateur et téléphone, sans matériel à acheter.'],
   offer_title='Puis-je vous la montrer sur votre commerce ?', offer='La démonstration dure 15 minutes. L\'essai est gratuit et sans engagement.',
-  cta='Demander mon essai gratuit', ask='Quel jour vous conviendrait ?', bye='Bien cordialement,', name='Rayane Redha Madani', alias='Rayane M. — éditeur de Boutika', img='accueil-fr.jpg')
+  cta='Demander mon essai gratuit', ask='Quel jour vous conviendrait ?', bye='Bien cordialement,', name='JawlaDev', alias='L\'équipe Boutika', img='accueil-fr.jpg')
 MAILS['relance-fr'] = dict(lang='fr', subject='Re : Boutika — démonstration pour [Nom du commerce]', hello='Bonjour [Prénom],', title='Une démonstration à l\'heure qui vous convient',
   intro=['Je me permets de revenir vers vous. Vous trouverez en pièces jointes la présentation et le flyer ; le manuel montre le parcours complet, de la première vente à la remise des fonds du livreur.',
          'Je peux préparer une boutique d\'essai avec vos produits en 15 minutes, pour que vous voyiez la caisse, le stock et la livraison avec vos propres données.'],
   bullets=[], outro=[], offer_title='Essai gratuit, sans engagement', offer='Dites-moi quand vous voulez la voir : je me rends disponible.',
-  cta='Demander mon essai gratuit', ask='', bye='Bien cordialement,', name='Rayane Redha Madani', alias='Rayane M. — éditeur de Boutika', img=None)
+  cta='Demander mon essai gratuit', ask='', bye='Bien cordialement,', name='JawlaDev', alias='L\'équipe Boutika', img=None)
 MAILS['premier-contact-ar'] = dict(lang='ar', subject='متجرك في أداة واحدة — تجربة مجانية لبوتيكا', hello='السلام عليكم [الاسم]،',
   title='متجرك، مُدار من أداة واحدة',
   intro=['تسيير متجر يعني غالباً دفتر مبيعات، ومخزوناً «في الرأس»، وديوناً يصعب تتبعها، وموصّلين تُتابَع أموالهم بالهاتف — ولا أحد يقول كم ربحتَ فعلاً اليوم.', 'يجمع «بوتيكا» كل شيء، من الصندوق إلى ربح الشهر:'],
   bullets=[('صندوق باللمس', ': مسح الباركود (بقارئ أو بكاميرا الهاتف)، بيع بالوزن، نقداً أو بطاقة أو CCP أو بالدَّين، ووصل قابل للطباعة.'),
            ('مخزون ينبّهك', ': نفاد، مخزون منخفض، تواريخ صلاحية قريبة، وجرد في دقائق.'), ('توصيل مضبوط', ': تعريفات لكل ولاية، موصّلون، دفع عند الاستلام ومتابعة تسليم الأموال.'),
-           ('الديون تحت السيطرة', ': ملف الزبون والدفعات وتذكير واتساب بلمسة.'), ('أرقام واضحة', ': المبيعات والربح والمصاريف وأفضل المنتجات يوماً بعد يوم.'),
+           ('الديون تحت السيطرة', ': ملف الزبون والدفعات وتذكير الزبون بلمسة.'), ('أرقام واضحة', ': المبيعات والربح والمصاريف وأفضل المنتجات يوماً بعد يوم.'),
            ('نموذج لتجارتك', ': كشك أو مستحضرات تجميل أو مواد غذائية أو تجارة عامة، جاهز للاستعمال.'), ('صلاحيات حسب الصفة', ': مسيّر ومسؤول وبائع وموصّل — يرى كل واحد ما يخصّه.'),
            ('العربية والفرنسية والإنجليزية', '، بمظهر فاتح أو داكن، وقابل للتثبيت على الهاتف كتطبيق.')],
   outro=['لا شيء للشراء: يُفتح «بوتيكا» في المتصفح ويبدأ العمل به في يوم واحد.'],
   offer_title='جرّبوه مجاناً ودون أي التزام', offer='أقترح عليكم عرضاً مدته 15 دقيقة على منتجاتكم وتعريفاتكم، ثم تجربة مجانية ببياناتكم الحقيقية.',
-  cta='اطلب تجربتي المجانية', ask='متى تكونون متفرغين هذا الأسبوع؟', bye='مع خالص التحية،', name='رايان رضا مداني', alias='ناشر بوتيكا — Rayane M.', img='accueil-ar.jpg')
+  cta='اطلب تجربتي المجانية', ask='متى تكونون متفرغين هذا الأسبوع؟', bye='مع خالص التحية،', name='JawlaDev', alias='فريق بوتيكا', img='accueil-ar.jpg')
 MAILS['direction-ar'] = dict(lang='ar', subject='لا دفاتر ولا مبيعات ضائعة بعد اليوم: تجربة بوتيكا المجانية لـ[اسم المتجر]', hello='السلام عليكم [الاسم]،',
   title='نظرة شاملة على متجرك كل يوم',
   intro=['عندما يكون لديك عدة بائعين وموصّل وزبائن بالدَّين، لا يملك المسيّر النظرة الشاملة إلا في نهاية الشهر — حين يفوت وقت التصحيح.', 'يمنحك «بوتيكا» هذه النظرة كل يوم:'],
   bullets=[('الربح الحقيقي', ': المبيعات وتكلفة المنتجات والمصاريف والنتيجة، دون حساب يدوي.'), ('النفاد والمنتهي الصلاحية', 'يظهران في الصفحة الرئيسية قبل وقوع الخسارة.'),
-           ('أموال الموصّلين', ': من وصّل، وكم على كل واحد، وتأكيد تسليم الأموال.'), ('ديون الزبائن', ': من عليه كم ومنذ متى، مع تذكير واتساب.'),
+           ('أموال الموصّلين', ': من وصّل، وكم على كل واحد، وتأكيد تسليم الأموال.'), ('ديون الزبائن', ': من عليه كم ومنذ متى، مع تذكير الزبون.'),
            ('بائعون مؤطَّرون', ': يحصّلون دون رؤية أسعار الشراء ولا الهوامش؛ وتمر الإلغاءات عبر المسؤول فقط.'), ('بياناتك عندك', ': تصدير CSV ونسخة احتياطية في أي وقت.')],
   outro=['يعمل على الحاسوب والهاتف دون شراء أي عتاد.'], offer_title='هل أعرضه عليك على متجرك؟', offer='مدة العرض 15 دقيقة، والتجربة مجانية ودون التزام.',
-  cta='اطلب تجربتي المجانية', ask='ما اليوم المناسب لك؟', bye='مع خالص التحية،', name='رايان رضا مداني', alias='ناشر بوتيكا — Rayane M.', img='accueil-ar.jpg')
+  cta='اطلب تجربتي المجانية', ask='ما اليوم المناسب لك؟', bye='مع خالص التحية،', name='JawlaDev', alias='فريق بوتيكا', img='accueil-ar.jpg')
 MAILS['relance-ar'] = dict(lang='ar', subject='Re : بوتيكا — عرض تجريبي لـ[اسم المتجر]', hello='السلام عليكم [الاسم]،', title='عرض في الوقت الذي يناسبك',
   intro=['أعود إليك بخصوص «بوتيكا». أرفقت العرض التقديمي والنشرة الإعلانية، ويوضح الدليل المسار الكامل من أول عملية بيع إلى تسليم أموال الموصّل.', 'يمكنني تجهيز متجر تجريبي بمنتجاتك في 15 دقيقة لتشاهد الصندوق والمخزون والتوصيل ببياناتك أنت.'],
-  bullets=[], outro=[], offer_title='تجربة مجانية دون التزام', offer='أخبرني متى تودّ الاطلاع عليه، وأنا رهن إشارتك.', cta='اطلب تجربتي المجانية', ask='', bye='مع خالص التحية،', name='رايان رضا مداني', alias='ناشر بوتيكا — Rayane M.', img=None)
+  bullets=[], outro=[], offer_title='تجربة مجانية دون التزام', offer='أخبرني متى تودّ الاطلاع عليه، وأنا رهن إشارتك.', cta='اطلب تجربتي المجانية', ask='', bye='مع خالص التحية،', name='JawlaDev', alias='فريق بوتيكا', img=None)
 MAILS['premier-contact-en'] = dict(lang='en', subject='Your shop run from a single tool — try Boutika for free', hello='Hello [First name],', title='Your shop, run from a single tool',
   intro=['Running a shop often means a sales notebook, stock “in your head”, credit you struggle to track, drivers whose cash you follow by phone — and nobody to tell you how much you really made today.', 'Boutika brings it all together, from the checkout to the month\'s profit:'],
   bullets=[('A touch checkout', ': barcode scanning (reader or phone camera), sale by weight, cash, card, CCP or credit, printable receipt.'), ('Stock that warns you', ': out-of-stock items, low stock and expiry dates coming up, inventory in minutes.'),
-           ('Delivery under control', ': fees per wilaya, drivers, cash on delivery and tracked cash handover.'), ('Credit under control', ': customer file, payments, WhatsApp reminder in one tap.'),
+           ('Delivery under control', ': fees per wilaya, drivers, cash on delivery and tracked cash handover.'), ('Credit under control', ': customer file, payments, reminder in one tap.'),
            ('Clear figures', ': sales, profit, expenses, best-selling products, day after day.'), ('A template for your business', ': kiosk, cosmetics, food & grocery or general store, ready to use.'),
            ('Rights per role', ': manager, supervisor, seller, driver — everyone sees what concerns them.'), ('French, Arabic and English', ', light or dark mode, installable on the phone like an app.')],
   outro=['Nothing to buy: Boutika opens in the browser and is up and running in one day.'], offer_title='Try it free, no commitment', offer='I\'d like to offer a 15-minute demo on your own products and prices, then a free trial with your real data.',
-  cta='Request my free trial', ask='When are you available this week?', bye='Best regards,', name='Rayane Redha Madani', alias='Rayane M. — publisher of Boutika', img='accueil-en.jpg')
+  cta='Request my free trial', ask='When are you available this week?', bye='Best regards,', name='JawlaDev', alias='The Boutika team', img='accueil-en.jpg')
 MAILS['direction-en'] = dict(lang='en', subject='No more notebooks or lost sales: try Boutika for free for [Shop name]', hello='Hello [First name],', title='The big picture of your shop, every day',
   intro=['With several sellers, a driver and customers on credit, the manager only gets the big picture at the end of the month — when it is too late to fix things.', 'Boutika gives it to you every day:'],
   bullets=[('Real profit', ': sales, cost of goods, expenses and result, with no hand calculation.'), ('Stock-outs and expired goods', 'flagged on the home page, before the loss.'), ('Drivers\' cash', ': who delivered, who owes how much, cash handover confirmed.'),
-           ('Customer credit', ': who owes what, since when, with a WhatsApp reminder.'), ('Supervised sellers', ': they ring up sales without seeing your purchase prices or margins; only cancellations go through a supervisor.'), ('Your data stays yours', ': CSV export and backup at any time.')],
-  outro=['It works on computer and phone, with no hardware to buy.'], offer_title='May I show it on your own shop?', offer='The demo takes 15 minutes. The trial is free, with no commitment.', cta='Request my free trial', ask='Which day suits you?', bye='Kind regards,', name='Rayane Redha Madani', alias='Rayane M. — publisher of Boutika', img='accueil-en.jpg')
+           ('Customer credit', ': who owes what, since when, with a reminder.'), ('Supervised sellers', ': they ring up sales without seeing your purchase prices or margins; only cancellations go through a supervisor.'), ('Your data stays yours', ': CSV export and backup at any time.')],
+  outro=['It works on computer and phone, with no hardware to buy.'], offer_title='May I show it on your own shop?', offer='The demo takes 15 minutes. The trial is free, with no commitment.', cta='Request my free trial', ask='Which day suits you?', bye='Kind regards,', name='JawlaDev', alias='The Boutika team', img='accueil-en.jpg')
 MAILS['relance-en'] = dict(lang='en', subject='Re: Boutika — demo for [Shop name]', hello='Hello [First name],', title='A demo at a time that suits you',
   intro=['I\'m following up. The presentation and the flyer are attached; the manual shows the full journey, from the first sale to the driver\'s cash handover.', 'I can set up a trial shop with your products in 15 minutes, so you see the checkout, stock and delivery with your own data.'],
-  bullets=[], outro=[], offer_title='Free trial, no commitment', offer='Tell me when you would like to see it: I\'ll make myself available.', cta='Request my free trial', ask='', bye='Kind regards,', name='Rayane Redha Madani', alias='Rayane M. — publisher of Boutika', img=None)
+  bullets=[], outro=[], offer_title='Free trial, no commitment', offer='Tell me when you would like to see it: I\'ll make myself available.', cta='Request my free trial', ask='', bye='Kind regards,', name='JawlaDev', alias='The Boutika team', img=None)
 
 DEMO_TXT = {'fr': ('Ou essayez tout de suite :', 'démo en un clic, identifiant demo · mot de passe demo.'), 'ar': ('أو جرّبوا فوراً:', 'عرض تجريبي بنقرة واحدة، المعرّف demo · كلمة المرور demo.'), 'en': ('Or try it right now:', 'one-click demo, username demo · password demo.')}
 
-# messages courts (WhatsApp / SMS)
+# messages courts (réseaux, SMS)
 SHORT = {
-  'fr': 'Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : ' + SITE + ' — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?',
-  'ar': 'السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: ' + SITE + ' — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟',
-  'en': 'Hello [First name], I\'m Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today\'s profit. Free trial, no commitment: ' + SITE + ' — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?',
-  'sms': 'Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : ' + SITE + ' (demo / demo) — Rayane 0670779792'}
+  'fr': 'Bonjour [Prénom], Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : ' + SITE + ' — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?',
+  'ar': 'السلام عليكم [الاسم]، «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: ' + SITE + ' — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟',
+  'en': 'Hello [First name], Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today\'s profit. Free trial, no commitment: ' + SITE + ' — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?',
+  'sms': 'Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : ' + SITE + ' (demo / demo) — JawlaDev · boutika@jawladev.com'}
 
 
 def render(m):
@@ -126,8 +126,8 @@ def render(m):
  <div style="font-size:13px;color:#67776A;margin-top:8px">{SITE.replace('https://', '')}</div></td></tr></table></td></tr>
 <tr><td style="padding:18px 32px 8px;text-align:{al}">{ask}<p style="margin:0 0 4px;font-size:16px;color:#1B2A1E;text-align:{al}">{e(m['bye'])}</p></td></tr>
 <tr><td style="padding:4px 32px 28px;text-align:{al}"><div style="font-size:17px;font-weight:bold;color:{DEEP}">{e(m['name'])}</div><div style="font-size:14.5px;color:#4a5a4d;margin:2px 0 6px">{e(m['alias'])}</div>
- <div style="font-size:15px;color:#1B2A1E" dir="ltr">&#128222; <a href="tel:{TEL}" style="color:{GREEN};text-decoration:none">{TEL}</a> &nbsp;·&nbsp; &#9993; <a href="mailto:{MAIL}" style="color:{GREEN};text-decoration:none">{MAIL}</a></div></td></tr>
-<tr><td align="center" style="background:{DEEP};border-radius:0 0 14px 14px;padding:14px 20px;font-size:12px;color:#A6C98A" dir="ltr">© 2026 JawlaDev — Boutika</td></tr>
+ <div style="font-size:15px;color:#1B2A1E" dir="ltr">&#9993; <a href="mailto:{MAIL}" style="color:{GREEN};text-decoration:none">{MAIL}</a> &nbsp;·&nbsp; <a href="{FORM}" style="color:{GREEN};text-decoration:none">{FORM.replace('https://', '')}</a></div></td></tr>
+<tr><td align="center" style="background:{DEEP};border-radius:0 0 14px 14px;padding:14px 20px;font-size:12px;color:#A6C98A" dir="ltr">© 2026 JawlaDev — Tous droits réservés · <a href="https://jawladev.com/" style="color:#A6C98A">jawladev.com</a></td></tr>
 </table></td></tr></table></body></html>'''
 
 
@@ -139,18 +139,18 @@ for k, m in MAILS.items():
     open(os.path.join(OUT, k + '.html'), 'w', encoding='utf-8').write(render(m))
     cards += (f'<div class="c" dir="{"rtl" if m["lang"] == "ar" else "ltr"}"><h2>{e(NAMES[k])}</h2><div class="s"><b>{"الموضوع" if m["lang"] == "ar" else "Objet" if m["lang"] == "fr" else "Subject"} :</b> <span id="s-{k}">{e(m["subject"])}</span></div>'
               f'<div class="b"><button onclick="cp(\'s-{k}\',this)">Copier l\'objet</button> <a href="{k}.html" target="_blank">Ouvrir l\'e-mail</a></div></div>')
-short = ''.join(f'<div class="c" dir="{"rtl" if l == "ar" else "ltr"}"><h2>{t}</h2><div class="s" id="t-{l}">{e(SHORT[l])}</div><div class="b"><button onclick="cp(\'t-{l}\',this)">Copier</button></div></div>' for l, t in (('fr', 'Message court WhatsApp — français'), ('ar', 'رسالة قصيرة واتساب — العربية'), ('en', 'Short WhatsApp message — English'), ('sms', 'SMS (160 caractères environ)')))
+short = ''.join(f'<div class="c" dir="{"rtl" if l == "ar" else "ltr"}"><h2>{t}</h2><div class="s" id="t-{l}">{e(SHORT[l])}</div><div class="b"><button onclick="cp(\'t-{l}\',this)">Copier</button></div></div>' for l, t in (('fr', 'Message court — français'), ('ar', 'رسالة قصيرة — العربية'), ('en', 'Short message — English'), ('sms', 'SMS (160 caractères environ)')))
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boutika — e-mails vendeur</title>
 <style>body{{font:16px/1.6 'Segoe UI',Arial,sans-serif;background:{CREAM};color:#1B2A1E;max-width:760px;margin:0 auto;padding:24px 16px}}h1{{color:{DEEP}}}.c{{background:#fff;border-radius:12px;padding:14px 18px;margin:0 0 12px;border:1px solid #DDE5D2}}.c h2{{font-size:1.05rem;margin:0 0 6px;color:{GREEN}}}.s{{margin:0 0 8px;white-space:pre-wrap}}.b a,.b button{{font:inherit;font-weight:600;border:1px solid {GREEN};background:{GREEN};color:#fff;border-radius:10px;padding:6px 14px;text-decoration:none;cursor:pointer}}.b a{{background:#fff;color:{GREEN}}}</style></head><body>
 <h1>Boutika — e-mails vendeur prêts à envoyer</h1>
-<ol><li>Cliquez <b>Ouvrir l'e-mail</b>, puis <b>Ctrl+A</b> et <b>Ctrl+C</b> dans l'onglet qui s'ouvre.</li><li>Dans Gmail / Outlook : nouveau message, <b>Ctrl+V</b> dans le corps du message.</li><li>Remplacez les mots entre crochets ([Prénom], [Nom du commerce]), collez l'objet avec « Copier l'objet », joignez le manuel PDF, la présentation et le flyer.</li></ol>
+<ol><li>Cliquez <b>Ouvrir l'e-mail</b>, puis <b>Ctrl+A</b> et <b>Ctrl+C</b> dans l'onglet qui s'ouvre.</li><li>Dans votre messagerie : nouveau message, <b>Ctrl+V</b> dans le corps du message.</li><li>Remplacez les mots entre crochets ([Prénom], [Nom du commerce]), collez l'objet avec « Copier l'objet », joignez le manuel PDF, la présentation et le flyer.</li></ol>
 {cards}<h1>Messages courts</h1>{short}
 <script>function cp(id,b){{var t=document.getElementById(id).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{b.textContent='Copié ✓'}}).catch(function(){{window.prompt('Copiez :',t)}})}}</script></body></html>''')
-md = ['# E-mails et messages de présentation — Boutika, gestion universelle de commerce', '', 'Signature : **Rayane Redha Madani — Rayane M. — %s — %s**' % (TEL, MAIL),
+md = ['# E-mails et messages de présentation — Boutika, gestion universelle de commerce', '', 'Signature : **JawlaDev — %s — %s**' % (MAIL, FORM),
       'Pièces jointes conseillées : la présentation (`Boutika-presentation-fr.pptx`, `-ar.pptx` ou `-en.pptx`), le manuel PDF (fr / ar / en) et le flyer (`Boutika-flyer.pdf`).', 'Lien d\'essai gratuit : ' + SITE, '',
       'Les e-mails prêts à envoyer (mise en page, images, boutons) sont dans `kit/emails/index.html`. Voici le texte brut et les messages courts.', '']
 for k, m in MAILS.items():
-    md += ['---', '', '## ' + NAMES[k], '', '**Objet :** ' + m['subject'], '', m['hello'], ''] + [x + '\n' for x in m['intro']] + [('- **%s**%s%s' % (h, ' ' if (d.startswith(':') and m['lang'] == 'fr') else ('' if d[0] in ':,،' else ' '), d)) for h, d in m['bullets']] + [''] + [x + '\n' for x in m['outro']] + ['**%s**' % m['offer_title'], '', m['offer'], '', '→ ' + SITE, '', m['ask'], '', m['bye'], '', '%s — %s' % (m['name'], m['alias']), '%s · %s' % (TEL, MAIL), '']
-md += ['---', '', '## Messages courts', '', '**WhatsApp (français)**', '', SHORT['fr'], '', '**WhatsApp (عربي)**', '', SHORT['ar'], '', '**WhatsApp (English)**', '', SHORT['en'], '', '**SMS**', '', SHORT['sms'], '']
+    md += ['---', '', '## ' + NAMES[k], '', '**Objet :** ' + m['subject'], '', m['hello'], ''] + [x + '\n' for x in m['intro']] + [('- **%s**%s%s' % (h, ' ' if (d.startswith(':') and m['lang'] == 'fr') else ('' if d[0] in ':,،' else ' '), d)) for h, d in m['bullets']] + [''] + [x + '\n' for x in m['outro']] + ['**%s**' % m['offer_title'], '', m['offer'], '', '→ ' + SITE, '', m['ask'], '', m['bye'], '', '%s — %s' % (m['name'], m['alias']), '%s · %s' % (MAIL, FORM), '']
+md += ['---', '', '## Messages courts', '', '**Message court (français)**', '', SHORT['fr'], '', '**Message court (عربي)**', '', SHORT['ar'], '', '**Message court (English)**', '', SHORT['en'], '', '**SMS**', '', SHORT['sms'], '']
 open(os.path.join(HERE, 'mail-prospect.md'), 'w', encoding='utf-8').write('\n'.join(md))
 print(len(MAILS), 'e-mails ->', OUT, '(+ messages courts, mail-prospect.md)')

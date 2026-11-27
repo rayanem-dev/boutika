@@ -1,6 +1,6 @@
 # E-mails et messages de présentation — Boutika, gestion universelle de commerce
 
-Signature : **Rayane Redha Madani — Rayane M. — 0670779792 — rayanem@gmail.com**
+Signature : **JawlaDev — boutika@jawladev.com — https://jawladev.com/#contact/boutika**
 Pièces jointes conseillées : la présentation (`Boutika-presentation-fr.pptx`, `-ar.pptx` ou `-en.pptx`), le manuel PDF (fr / ar / en) et le flyer (`Boutika-flyer.pdf`).
 Lien d'essai gratuit : https://boutika.jawladev.com/
 
@@ -21,7 +21,7 @@ Boutika réunit tout, de la caisse au bénéfice du mois :
 - **Une caisse tactile** : scan du code-barres (lecteur ou caméra du téléphone), vente au poids, espèces, carte, CCP ou crédit, ticket imprimable.
 - **Un stock qui prévient** : ruptures, stock bas et dates de péremption proches, inventaire en quelques minutes.
 - **La livraison maîtrisée** : tarifs par wilaya, livreurs, paiement à la livraison et remise des fonds suivie.
-- **Le crédit sous contrôle** : fiche client, versements, rappel WhatsApp en un geste.
+- **Le crédit sous contrôle** : fiche client, versements, rappel au client en un geste.
 - **Des chiffres clairs** : ventes, bénéfice, dépenses, meilleurs produits, jour après jour.
 - **Un modèle pour votre commerce** : kiosque, cosmétique, alimentation ou commerce général, prêt à l'emploi.
 - **Des droits par profil** : gérant, responsable, vendeur, livreur — chacun voit ce qui le concerne.
@@ -39,8 +39,8 @@ Quand êtes-vous disponible cette semaine ?
 
 Cordialement,
 
-Rayane Redha Madani — Rayane M. — éditeur de Boutika
-0670779792 · rayanem@gmail.com
+JawlaDev — L'équipe Boutika
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -57,7 +57,7 @@ Boutika vous la donne chaque jour :
 - **Le bénéfice réel** : ventes, coût des produits, dépenses et résultat, sans calcul à la main.
 - **Les ruptures et les périmés** signalés sur l'accueil, avant la perte.
 - **L'argent des livreurs** : qui a livré, qui doit combien, remise des fonds confirmée.
-- **Les crédits clients** : qui doit quoi, depuis quand, avec rappel WhatsApp.
+- **Les crédits clients** : qui doit quoi, depuis quand, avec rappel au client.
 - **Des vendeurs encadrés** : ils encaissent sans voir vos prix d'achat ni vos marges ; seules les annulations passent par un responsable.
 - **Vos données chez vous** : export CSV et sauvegarde à tout moment.
 
@@ -73,8 +73,8 @@ Quel jour vous conviendrait ?
 
 Bien cordialement,
 
-Rayane Redha Madani — Rayane M. — éditeur de Boutika
-0670779792 · rayanem@gmail.com
+JawlaDev — L'équipe Boutika
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -99,8 +99,8 @@ Dites-moi quand vous voulez la voir : je me rends disponible.
 
 Bien cordialement,
 
-Rayane Redha Madani — Rayane M. — éditeur de Boutika
-0670779792 · rayanem@gmail.com
+JawlaDev — L'équipe Boutika
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -117,7 +117,7 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 - **صندوق باللمس**: مسح الباركود (بقارئ أو بكاميرا الهاتف)، بيع بالوزن، نقداً أو بطاقة أو CCP أو بالدَّين، ووصل قابل للطباعة.
 - **مخزون ينبّهك**: نفاد، مخزون منخفض، تواريخ صلاحية قريبة، وجرد في دقائق.
 - **توصيل مضبوط**: تعريفات لكل ولاية، موصّلون، دفع عند الاستلام ومتابعة تسليم الأموال.
-- **الديون تحت السيطرة**: ملف الزبون والدفعات وتذكير واتساب بلمسة.
+- **الديون تحت السيطرة**: ملف الزبون والدفعات وتذكير الزبون بلمسة.
 - **أرقام واضحة**: المبيعات والربح والمصاريف وأفضل المنتجات يوماً بعد يوم.
 - **نموذج لتجارتك**: كشك أو مستحضرات تجميل أو مواد غذائية أو تجارة عامة، جاهز للاستعمال.
 - **صلاحيات حسب الصفة**: مسيّر ومسؤول وبائع وموصّل — يرى كل واحد ما يخصّه.
@@ -135,8 +135,8 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 
 مع خالص التحية،
 
-رايان رضا مداني — ناشر بوتيكا — Rayane M.
-0670779792 · rayanem@gmail.com
+JawlaDev — فريق بوتيكا
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -153,7 +153,7 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 - **الربح الحقيقي**: المبيعات وتكلفة المنتجات والمصاريف والنتيجة، دون حساب يدوي.
 - **النفاد والمنتهي الصلاحية** يظهران في الصفحة الرئيسية قبل وقوع الخسارة.
 - **أموال الموصّلين**: من وصّل، وكم على كل واحد، وتأكيد تسليم الأموال.
-- **ديون الزبائن**: من عليه كم ومنذ متى، مع تذكير واتساب.
+- **ديون الزبائن**: من عليه كم ومنذ متى، مع تذكير الزبون.
 - **بائعون مؤطَّرون**: يحصّلون دون رؤية أسعار الشراء ولا الهوامش؛ وتمر الإلغاءات عبر المسؤول فقط.
 - **بياناتك عندك**: تصدير CSV ونسخة احتياطية في أي وقت.
 
@@ -169,8 +169,8 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 
 مع خالص التحية،
 
-رايان رضا مداني — ناشر بوتيكا — Rayane M.
-0670779792 · rayanem@gmail.com
+JawlaDev — فريق بوتيكا
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -195,8 +195,8 @@ Rayane Redha Madani — Rayane M. — éditeur de Boutika
 
 مع خالص التحية،
 
-رايان رضا مداني — ناشر بوتيكا — Rayane M.
-0670779792 · rayanem@gmail.com
+JawlaDev — فريق بوتيكا
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -213,7 +213,7 @@ Boutika brings it all together, from the checkout to the month's profit:
 - **A touch checkout**: barcode scanning (reader or phone camera), sale by weight, cash, card, CCP or credit, printable receipt.
 - **Stock that warns you**: out-of-stock items, low stock and expiry dates coming up, inventory in minutes.
 - **Delivery under control**: fees per wilaya, drivers, cash on delivery and tracked cash handover.
-- **Credit under control**: customer file, payments, WhatsApp reminder in one tap.
+- **Credit under control**: customer file, payments, reminder in one tap.
 - **Clear figures**: sales, profit, expenses, best-selling products, day after day.
 - **A template for your business**: kiosk, cosmetics, food & grocery or general store, ready to use.
 - **Rights per role**: manager, supervisor, seller, driver — everyone sees what concerns them.
@@ -231,8 +231,8 @@ When are you available this week?
 
 Best regards,
 
-Rayane Redha Madani — Rayane M. — publisher of Boutika
-0670779792 · rayanem@gmail.com
+JawlaDev — The Boutika team
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -249,7 +249,7 @@ Boutika gives it to you every day:
 - **Real profit**: sales, cost of goods, expenses and result, with no hand calculation.
 - **Stock-outs and expired goods** flagged on the home page, before the loss.
 - **Drivers' cash**: who delivered, who owes how much, cash handover confirmed.
-- **Customer credit**: who owes what, since when, with a WhatsApp reminder.
+- **Customer credit**: who owes what, since when, with a reminder.
 - **Supervised sellers**: they ring up sales without seeing your purchase prices or margins; only cancellations go through a supervisor.
 - **Your data stays yours**: CSV export and backup at any time.
 
@@ -265,8 +265,8 @@ Which day suits you?
 
 Kind regards,
 
-Rayane Redha Madani — Rayane M. — publisher of Boutika
-0670779792 · rayanem@gmail.com
+JawlaDev — The Boutika team
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
@@ -291,25 +291,25 @@ Tell me when you would like to see it: I'll make myself available.
 
 Kind regards,
 
-Rayane Redha Madani — Rayane M. — publisher of Boutika
-0670779792 · rayanem@gmail.com
+JawlaDev — The Boutika team
+boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 ---
 
 ## Messages courts
 
-**WhatsApp (français)**
+**Message court (français)**
 
-Bonjour [Prénom], je suis Rayane. Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://boutika.jawladev.com/ — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?
+Bonjour [Prénom], Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://boutika.jawladev.com/ — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?
 
-**WhatsApp (عربي)**
+**Message court (عربي)**
 
-السلام عليكم [الاسم]، أنا رايان. «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://boutika.jawladev.com/ — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟
+السلام عليكم [الاسم]، «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://boutika.jawladev.com/ — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟
 
-**WhatsApp (English)**
+**Message court (English)**
 
-Hello [First name], I'm Rayane. Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://boutika.jawladev.com/ — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?
+Hello [First name], Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://boutika.jawladev.com/ — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?
 
 **SMS**
 
-Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : https://boutika.jawladev.com/ (demo / demo) — Rayane 0670779792
+Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : https://boutika.jawladev.com/ (demo / demo) — JawlaDev · boutika@jawladev.com
