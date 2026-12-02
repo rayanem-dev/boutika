@@ -159,16 +159,10 @@ def build(lang):
     text(s, 6.9, 5.35, 5.8, 1.4, L('Mode clair ou sombre, au choix de chacun', 'مظهر فاتح أو داكن، حسب اختيار كل شخص', 'Light or dark mode, each person\'s choice'), size=16, color=WHITE)
     footer(s, n, dark=True)
 
-    # 12 — éditeur
-    s = prs.slides.add_slide(BLANK); n += 1; bg(s, CREAM); title(s, L('Pour l\'éditeur : vendre à plusieurs boutiques', 'للناشر: البيع لعدة متاجر', 'For the publisher: sell to many shops'))
-    pic(s, '90-boutiques', 0.7, 1.6, w=6.4)
-    bullets(s, 7.5, 1.85, 5.3, [(L('Une boutique = un espace séparé', 'متجر = فضاء منفصل', 'One shop = one separate space'), L('code entreprise, gérant, message de bienvenue', 'رمز المؤسسة والمسيّر ورسالة ترحيب', 'company code, manager, welcome message')), (L('Licence et statut', 'الرخصة والحالة', 'Licence and status'), L('essai, actif, suspendu — effet immédiat', 'تجربة، مفعّل، موقوف — أثر فوري', 'trial, active, suspended — immediate effect')), (L('Essais gratuits', 'تجارب مجانية', 'Free trials'), L('demandes reçues et converties en un clic', 'طلبات تصلك وتُحوَّل بنقرة', 'requests received and converted in one click')), (L('Support à distance', 'دعم عن بعد', 'Remote support'), L('entrer dans une boutique, journalisé', 'الدخول إلى متجر مع تسجيل ذلك', 'enter a shop, logged'))], gap=0.95)
-    footer(s, n)
-
     # 13 — confiance
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, WHITE); title(s, L('Vos données sont protégées', 'بياناتكم محمية', 'Your data is protected'))
     cards = [(L('Un espace par boutique', 'فضاء لكل متجر', 'One space per shop'), L('Aucune donnée mélangée entre boutiques', 'لا اختلاط للبيانات بين المتاجر', 'No data mixed between shops')), (L('Droits par profil', 'صلاحيات حسب الصفة', 'Rights per role'), L('Chacun ne voit que son périmètre', 'يرى كل شخص نطاقه فقط', 'Everyone only sees their own scope')),
-             (L('Mots de passe protégés', 'كلمات مرور محمية', 'Protected passwords'), L('Empreinte salée, blocage après essais répétés', 'بصمة مملّحة وحظر بعد المحاولات المتكررة', 'Salted hash, lock after repeated attempts')), (L('Accès support journalisé', 'دخول الدعم مسجَّل', 'Logged support access'), L('Jamais avec les droits d\'éditeur', 'ولا بصلاحيات الناشر أبداً', 'Never with publisher rights')),
+             (L('Mots de passe protégés', 'كلمات مرور محمية', 'Protected passwords'), L('Empreinte salée, blocage après essais répétés', 'بصمة مملّحة وحظر بعد المحاولات المتكررة', 'Salted hash, lock after repeated attempts')), (L('Opérations tracées', 'عمليات مسجَّلة', 'Logged operations'), L('Chaque vente et chaque annulation sont enregistrées', 'كل عملية بيع وكل إلغاء مسجَّل', 'Every sale and every cancellation is recorded')),
              (L('Application en ligne', 'تطبيق على الإنترنت', 'Online application'), L('Sur boutika.jawladev.com, rien à installer', 'على boutika.jawladev.com دون تثبيت', 'On boutika.jawladev.com, nothing to install')), (L('Données exportables', 'بيانات قابلة للتصدير', 'Exportable data'), L('CSV, sauvegarde de la base à tout moment', 'CSV ونسخة احتياطية في أي وقت', 'CSV, database backup at any time'))]
     for i, (h1, d) in enumerate(cards):
         x = 0.7 + (i % 3) * 4.05; y = 1.75 + (i // 3) * 2.45
@@ -189,7 +183,7 @@ def build(lang):
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, DEEP)
     text(s, 0.9, 1.7, 11.5, 1.2, L('Essayez Boutika dans votre commerce', 'جرّبوا بوتيكا في متجركم', 'Try Boutika in your shop'), size=44, bold=True, color=ORANGE, font=HEAD)
     text(s, 0.9, 3.1, 11.5, 0.6, L('Essai immédiat : ' + SITE + ' (demo / demo)', 'تجربة فورية: ' + SITE + ' (demo / demo)', 'Instant trial: ' + SITE + ' (demo / demo)'), size=22, color=WHITE)
-    text(s, 0.9, 4.0, 11.5, 0.6, L('JawlaDev — éditeur de Boutika', 'JawlaDev — ناشر بوتيكا', 'JawlaDev — publisher of Boutika'), size=20, color=PALE)
+    text(s, 0.9, 4.0, 11.5, 0.6, 'JawlaDev', size=20, color=PALE)
     text(s, 0.9, 4.7, 11.5, 0.6, 'boutika@jawladev.com  ·  jawladev.com/#contact/boutika', size=22, color=WHITE, align=PP_ALIGN.RIGHT if ar else PP_ALIGN.LEFT)
     text(s, 0.9, 5.7, 11.5, 0.6, L('Boutika — votre commerce, simple et beau', 'بوتيكا — متجرك ببساطة وجمال', 'Boutika — your shop, simple and beautiful'), size=22, color=ORANGE)
     footer(s, n, dark=True)

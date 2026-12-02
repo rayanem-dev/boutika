@@ -10,17 +10,17 @@ const TXT = {
     introP: ['Boutika réunit en un seul espace le gérant, les responsables, les vendeurs et les livreurs d\'une boutique : caisse tactile, stock, livraison avec paiement à la livraison, crédit clients, achats, dépenses et rapports. Chacun se connecte avec son compte et ne voit que ce qui le concerne.',
       'Boutika s\'adapte à votre commerce : <b>kiosque</b>, <b>cosmétique</b> (variantes, dates de péremption), <b>alimentation</b> (vente au poids, péremption) ou <b>commerce général</b>. Les montants sont en dinars algériens (DA) par défaut.',
       'Chaque écran existe en français, en arabe (lecture de droite à gauche) et en anglais, en mode clair ou sombre. Boutika s\'installe comme une application sur téléphone et ordinateur.'],
-    roles: { admin: 'Gérant et responsable', agent: 'Vendeur', livreur: 'Livreur', owner: 'Éditeur (console Boutika)' }, partie: 'Partie', aide: 'Besoin d\'aide ?', aideP: 'Dans l\'application, le bouton « ? » en haut ouvre ces mêmes guides. Pour toute question, contactez votre boutique ou l\'éditeur du logiciel.' },
+    roles: { admin: 'Gérant et responsable', agent: 'Vendeur', livreur: 'Livreur' }, partie: 'Partie', aide: 'Besoin d\'aide ?', aideP: 'Dans l\'application, le bouton « ? » en haut ouvre ces mêmes guides. Pour toute question, contactez votre boutique ou JawlaDev.' },
   ar: { titre: 'دليل الاستخدام', sous: 'صندوق ومخزون وتوصيل وأرقام للأكشاك ومستحضرات التجميل والمواد الغذائية', ver: 'الإصدار', sommaire: 'الفهرس', intro: 'قبل البدء',
     introP: ['يجمع بوتيكا في فضاء واحد مسيّر المتجر والمسؤولين والبائعين والموصّلين: صندوق باللمس ومخزون وتوصيل بالدفع عند الاستلام وديون الزبائن ومشتريات ومصاريف وتقارير. يدخل كل شخص بحسابه ولا يرى إلا ما يخصّه.',
       'يتكيّف بوتيكا مع تجارتك: <b>كشك</b> أو <b>مستحضرات تجميل</b> (أنواع وتواريخ صلاحية) أو <b>مواد غذائية</b> (بيع بالوزن وصلاحية) أو <b>تجارة عامة</b>. المبالغ بالدينار الجزائري (DA) افتراضياً.',
       'كل شاشة متوفرة بالفرنسية والعربية (من اليمين إلى اليسار) والإنجليزية، بمظهر فاتح أو داكن. يُثبَّت بوتيكا كتطبيق على الهاتف والحاسوب.'],
-    roles: { admin: 'المسيّر والمسؤول', agent: 'البائع', livreur: 'الموصّل', owner: 'الناشر (لوحة بوتيكا)' }, partie: 'الجزء', aide: 'تحتاج مساعدة؟', aideP: 'داخل التطبيق، يفتح الزر «؟» في الأعلى هذه الأدلة نفسها. لأي سؤال تواصل مع متجرك أو مع ناشر البرنامج.' },
+    roles: { admin: 'المسيّر والمسؤول', agent: 'البائع', livreur: 'الموصّل' }, partie: 'الجزء', aide: 'تحتاج مساعدة؟', aideP: 'داخل التطبيق، يفتح الزر «؟» في الأعلى هذه الأدلة نفسها. لأي سؤال تواصل مع متجرك أو مع JawlaDev.' },
   en: { titre: 'User manual', sous: 'Checkout, stock, delivery and figures for kiosks, cosmetics and food shops', ver: 'Version', sommaire: 'Contents', intro: 'Before you start',
     introP: ['Boutika brings the manager, supervisors, sellers and drivers of a shop into one space: touch checkout, stock, delivery with cash on delivery, customer credit, purchases, expenses and reports. Everyone signs in with their own account and only sees what concerns them.',
       'Boutika adapts to your business: <b>kiosk</b>, <b>cosmetics</b> (variants, expiry dates), <b>food &amp; grocery</b> (sold by weight, expiry) or <b>general store</b>. Amounts are in Algerian dinars (DA) by default.',
       'Every screen exists in French, Arabic (right to left) and English, in light or dark mode. Boutika installs like an app on phone and computer.'],
-    roles: { admin: 'Manager and supervisor', agent: 'Seller', livreur: 'Driver', owner: 'Publisher (Boutika console)' }, partie: 'Part', aide: 'Need help?', aideP: 'In the app, the “?” button at the top opens these same guides. For any question, contact your shop or the software publisher.' }
+    roles: { admin: 'Manager and supervisor', agent: 'Seller', livreur: 'Driver' }, partie: 'Part', aide: 'Need help?', aideP: 'In the app, the “?” button at the top opens these same guides. For any question, contact your shop or JawlaDev.' }
 };
 function html(lang) {
   const T = TXT[lang]; const i = IDX[lang]; const rtl = lang === 'ar'; const cap = (n) => file(__dirname, 'captures', lang, n + '.png'); const logo = file(ROOT, 'web', 'logo.svg');
