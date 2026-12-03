@@ -72,7 +72,8 @@ test('tous les messages d\'erreur de la version PHP sont traduits en anglais et 
 test('aide intégrée : guides complets en trois langues, captures présentes, fichier généré à jour', () => {
   const d = JSON.parse(fs.readFileSync(path.join(racine, 'kit', 'aide.json'), 'utf8')); const gen = require('../dev/gen-aide');
   assert.strictEqual(fs.readFileSync(gen.OUT, 'utf8'), gen.contenu(d), 'web/aide-data.js périmé : node dev/gen-aide.js');
-  assert.deepStrictEqual(Object.keys(d.roles).sort(), ['admin', 'agent', 'livreur', 'owner']);
+  assert.deepStrictEqual(Object.keys(d.roles).sort(), ['admin', 'agent', 'livreur']);
+  assert.ok(!/Console éditeur|Pour l.éditeur|ADMIN/.test(JSON.stringify(d)), 'aucun guide éditeur dans l\'aide publique');
   const manquantes = [];
   Object.values(d.roles).forEach((topics) => topics.forEach((tp) => { assert.ok(tp.steps.length >= 3, 'trop peu d\'étapes : ' + tp.id); tp.img.forEach((n) => ['fr', 'ar', 'en'].forEach((l) => { if (!fs.existsSync(path.join(racine, 'web', 'aide', l, n + '.webp'))) manquantes.push(l + '/' + n); })); }));
   assert.deepStrictEqual(manquantes, [], 'captures manquantes : node dev/kit-shots.js <langue> puis python3 -I kit/gen-aide-images.py');

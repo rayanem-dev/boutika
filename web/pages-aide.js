@@ -6,7 +6,7 @@ function aideImg(nom) { return ((S.info && S.info.shell) || '') + 'aide/' + (AID
 function aideSujets() {
   var A = (window.AIDE && window.AIDE.roles) || {}; var r = role();
   var base = r === 'livreur' ? A.livreur : r === 'agent' ? A.agent : A.admin;
-  return (S.owner && A.owner ? A.owner.concat(base || []) : (base || []));
+  return base || [];
 }
 function AidePage() {
   var sujets = aideSujets(); var wrap = h('div', { class: 'stack' });

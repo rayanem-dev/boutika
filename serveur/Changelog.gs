@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.2', date: '2026-12-03', titre: 'Aide simplifiée', points: [
+    'L\'aide intégrée ne présente plus que les guides des profils de la boutique (gérant, vendeur, livreur).'
+  ] },
   { v: '1.2.1', date: '2026-11-25', titre: 'Correctif d\'affichage', points: [
     'L\'application s\'affiche correctement sur l\'hébergement jawladev.com (page blanche corrigée).'
   ] },
