@@ -1,11 +1,20 @@
 # Boutika (Apache) : l'API est api.php ; le reste du code et la configuration ne sont jamais servis.
 Options -Indexes
+# HTTPS obligatoire (contrat avec la vitrine jawladev.com) : redirection permanente HTTP -> HTTPS (sans boucle derrière un relais).
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
 <FilesMatch "^(config\.php|config\.sample\.php|.*\.sqlite|.*\.sql|.*\.jsonl)$">
   Require all denied
 </FilesMatch>
 RedirectMatch 403 ^/?(.*/)?(src|bin|data)/
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
+  # HSTS : le navigateur n'utilise plus que HTTPS pendant un an.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header set Referrer-Policy "same-origin"
   # Toujours relire la page, le service worker, le manifeste et la version.
   <FilesMatch "^(index\.html|sw\.js|version\.json|manifest\.json)$">
