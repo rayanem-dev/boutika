@@ -100,6 +100,9 @@ class JawlaAdmin
 
     // ---------------------------------------------------------------- Actions (contrat v2)
 
+    /** Clé du magasin kv (colonne de 40 caractères) : empreinte de l'idem. */
+    private static function kidem($idem) { return 'JDA_I_' . substr(hash('sha256', $idem), 0, 32); }
+
     /** Client visé par une action : un seul, jamais l'espace de l'éditeur ni la démonstration. */
     private static function client($id)
     {
@@ -119,14 +122,14 @@ class JawlaAdmin
         if (!is_array($b) || (array_keys($b) === range(0, count($b) - 1) && count($b))) return [400, ['ok' => false, 'err' => 'corps']];
         $mail = null; $act = substr($route, strrpos($route, '/') + 1);
         $res = Db::write(function () use ($route, $b, $idem, &$mail, &$act) {
-            $vu = Kv::get('JDA_IDEM_' . $idem, '');
+            $vu = Kv::get(self::kidem($idem), '');
             if ($vu !== '') { $r = json_decode($vu, true); if (is_array($r)) return $r; }        // déjà vue : même résultat, rien n'est refait
             try {
                 if ($route === '/jawla-admin/v1/evaluation') { $r = self::evaluation($b, $mail); $client = $r['client']['id']; }
                 else { $r = self::licence($b); $client = $r['client']['id']; $act = (string) $b['action']; }
                 $r = [200, $r];
             } catch (JdErr $e) { $r = [$e->http, ['ok' => false, 'err' => $e->err]]; $client = isset($b['id']) && is_string($b['id']) ? Tenants::normCode($b['id']) : ''; $mail = null; }
-            Kv::set('JDA_IDEM_' . $idem, json_encode($r));
+            Kv::set(self::kidem($idem), json_encode($r));
             self::journalAction($act, $client, $idem, $r[0]);
             return $r;
         });
@@ -216,14 +219,14 @@ class JawlaAdmin
         $keep = [Store::tenantId(), Store::tenantCode()]; Store::setTenant((int) $c['id'], $c['code']);
         try { $a = Agents::byEmail($email); } finally { Store::setTenant($keep[0], $keep[1]); }
         $token = bin2hex(random_bytes(24));
-        Kv::set('JDA_INV_' . hash('sha256', $token), json_encode(['code' => $c['code'], 'agent' => $a['id'], 'exp' => time() + 7 * 86400]));
+        Kv::set('JDA_V_' . substr(hash('sha256', $token), 0, 32), json_encode(['code' => $c['code'], 'agent' => $a['id'], 'exp' => time() + 7 * 86400]));
         return $token;
     }
     private static function invitation($token)
     {
         if (Rate::count('INV_FAILS') >= 30) throw httpErr_('Trop de tentatives : réessayez dans 10 minutes');
         $tk = preg_match('/^[a-f0-9]{48}$/', (string) $token) ? (string) $token : '';
-        $r = $tk !== '' ? json_decode(Kv::get('JDA_INV_' . hash('sha256', $tk), ''), true) : null;
+        $r = $tk !== '' ? json_decode(Kv::get('JDA_V_' . substr(hash('sha256', $tk), 0, 32), ''), true) : null;
         if (!is_array($r) || (int) $r['exp'] < time()) { Rate::hit('INV_FAILS', 600); throw httpErr_("Lien d'invitation invalide ou expiré"); }
         return [$tk, $r];
     }
@@ -242,7 +245,7 @@ class JawlaAdmin
             list($tk, $r) = self::invitation($token);
             Tenants::use_($r['code']); $a = Agents::get($r['agent']); if (!$a) throw httpErr_("Lien d'invitation invalide ou expiré");
             Agents::setPassword(null, $a['id'], (string) $password);
-            Kv::set('JDA_INV_' . hash('sha256', $tk), '');                                   // usage unique
+            Kv::set('JDA_V_' . substr(hash('sha256', $tk), 0, 32), '');                                   // usage unique
             $a = Agents::get($a['id']); Auth::noteLogin($r['code'], $a);
             return Auth::openSession($r['code'], $a);
         });
