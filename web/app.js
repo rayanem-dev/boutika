@@ -90,7 +90,19 @@ var MODELES_PUB = [['🏪', 'Kiosque', 'Boissons, snacks, recharges, presse'], [
 var FONCTIONS = [['🧾', 'Caisse rapide', 'Scan, recherche, remises, ticket imprimable, espèces, CCP ou crédit.'], ['🚚', 'Livraison', 'Tarifs par wilaya, livreurs, paiement à la livraison et remise des fonds.'], ['📦', 'Stock intelligent', 'Alertes de rupture et de péremption, inventaire, achats et fournisseurs.'],
   ['📈', 'Chiffres clairs', 'Chiffre d’affaires, bénéfice, produits les plus vendus, dépenses.'], ['🌍', 'Français · العربية · English', 'Interface multilingue, de droite à gauche en arabe, thème clair ou sombre.'], ['📱', 'Installable', 'Fonctionne sur téléphone, tablette et ordinateur, comme une vraie application.']];
 
+function InvitationPage(token) {
+  var box = msgBox(); var pw = h('input', { type: 'password', autocomplete: 'new-password', minlength: 8 }); var btn = h('button', { class: 'orange big', type: 'submit' }, tr('Enregistrer et entrer'));
+  return asyncBlock(function () { return call('invitationInfo', token).then(function (i) {
+    return h('form', { class: 'card auth', onsubmit: function (e) {
+      e.preventDefault();
+      act(btn, box, function () { return call('invitationAccepter', token, pw.value); }).then(function (r) { if (r) { saveSession(r.token); S.back = null; history.replaceState(null, '', '#/'); boot(); } });
+    } }, h('h2', null, '🎁 ' + tr('Bienvenue') + ' — ' + i.nom), h('p', { class: 'muted' }, tr('Choisissez votre mot de passe pour ouvrir votre espace d’essai.')), h('p', null, h('b', null, i.email)),
+      field('Mot de passe', pw), h('p', { class: 'muted', style: 'font-size:.82rem' }, tr('8 caractères minimum.')), box, btn);
+  }).catch(function (e) { return h('section', { class: 'card' }, h('p', { class: 'msg err' }, tr(e.message))); }); });
+}
 function Public(path) {
+  var inv = /^\/invitation\/([a-f0-9]{48})$/.exec(path);
+  if (inv) return h('div', { class: 'landing' }, h('div', { class: 'wrap', style: 'padding-top:20px' }, h('button', { class: 'sm', onclick: function () { go('/'); } }, '← ' + tr('Retour')), InvitationPage(inv[1])));
   if (PAGES_PUBLIQUES[path]) return h('div', { class: 'landing' }, h('div', { class: 'wrap', style: 'padding-top:20px' }, h('button', { class: 'sm', onclick: function () { go('/'); } }, '← ' + tr('Retour')), PAGES_PUBLIQUES[path]()));
   var info = S.info;
   var hero = h('section', { class: 'hero' }, h('img', { class: 'logo', src: 'logo.svg', alt: 'Boutika' }), h('h1', null, h('b', null, 'Boutika')), h('p', { class: 'lead' }, tr('La gestion de votre commerce, simple et belle : caisse, stock, livraison et chiffres.')),

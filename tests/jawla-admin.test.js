@@ -8,8 +8,10 @@ if (process.env.BOUTIKA_BACKEND !== 'php') { test('API d\'administration : versi
   const sig = (cle, method, chemin, t, n, corps) => crypto.createHmac('sha256', cle).update([method, chemin, t, n, crypto.createHash('sha256').update(corps || '').digest('hex')].join('\n')).digest('hex');
   const appel = (chemin, o = {}) => {
     const now = Math.floor(Date.now() / 1000); const t = o.t === undefined ? now : o.t; const n = o.n || crypto.randomBytes(12).toString('hex'); const cle = o.cle === undefined ? CLE : o.cle;
-    const headers = { 'x-jd-time': String(t), 'x-jd-nonce': n, 'x-jd-sig': o.sig || sig(CLE, o.method || 'GET', chemin, t, n, '') };
-    return ctl({ op: 'jawla', method: o.method || 'GET', path: chemin, headers, body: '', key: cle, now });
+    const corps = o.corps === undefined ? '' : (typeof o.corps === 'string' ? o.corps : JSON.stringify(o.corps));
+    const headers = { 'x-jd-time': String(t), 'x-jd-nonce': n, 'x-jd-sig': o.sig || sig(CLE, o.method || 'GET', chemin, t, n, corps) };
+    if (o.idem !== undefined) headers['x-jd-idem'] = o.idem;
+    return ctl({ op: 'jawla', method: o.method || 'GET', path: chemin, headers, body: corps, key: cle, now });
   };
   test('préparation : éditeur, deux clients, une démonstration', () => {
     app.setProp('INSTALL_KEY', 'k'); ok(call(null, 'install', 'ed@t.fr', 'editeurpw1', 'Éditeur', 'k'));
@@ -49,6 +51,71 @@ if (process.env.BOUTIKA_BACKEND !== 'php') { test('API d\'administration : versi
   test('journal des appels (sans clé) et limite de 30 appels par minute', () => {
     const l = ctl({ op: 'jawlaLog' }); assert.ok(l.length > 5 && l.every((e) => e.length === 3), 'date, chemin, résultat'); assert.ok(!JSON.stringify(l).includes(CLE));
     app.clearLimits(); let dernier; for (let i = 0; i < 32; i += 1) dernier = appel('/jawla-admin/v1/ping'); assert.strictEqual(dernier.code, 429); app.clearLimits();
+  });
+  const idem = () => crypto.randomBytes(16).toString('hex');
+  const act = (chemin, corps, id = idem()) => appel('/jawla-admin/v1/' + chemin, { method: 'POST', corps, idem: id });
+  const fiche = (id) => appel('/jawla-admin/v1/clients').body.clients.find((c) => c.id === id);
+  test('actions : en-tête d\'idempotence, corps invalide, client inconnu', () => {
+    assert.deepStrictEqual(appel('/jawla-admin/v1/licence', { method: 'POST', corps: { id: 'ALPHA', action: 'suspendre' } }).body, { ok: false, err: 'idem' });
+    assert.strictEqual(appel('/jawla-admin/v1/licence', { method: 'POST', corps: {}, idem: 'zz' }).code, 400);
+    assert.deepStrictEqual(act('licence', 'pas du json'), { code: 400, body: { ok: false, err: 'corps' } });
+    assert.strictEqual(act('licence', { action: 'fin' }).code, 400);
+    assert.deepStrictEqual(act('licence', { id: 'NOPE', action: 'suspendre' }), { code: 404, body: { ok: false, err: 'client' } });
+    assert.strictEqual(act('licence', { id: 'ADMIN', action: 'suspendre' }).code, 404, 'jamais l\'espace de l\'éditeur');
+    assert.strictEqual(act('licence', { id: 'DEMO', action: 'suspendre' }).code, 404);
+    assert.strictEqual(appel('/jawla-admin/v1/licence').code, 405);
+  });
+  test('actions : prolonger, fin, suspendre, réactiver, convertir ; rien ne touche les autres clients', () => {
+    const avant = fiche('ALPHA'); const b0 = fiche('BETA');
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'prolonger', jours: 0 }).code, 422);
+    const p = act('licence', { id: 'ALPHA', action: 'prolonger', jours: 30 }); assert.strictEqual(p.code, 200); assert.strictEqual(p.body.ok, true);
+    assert.ok(p.body.client.licence.fin > avant.licence.fin && p.body.client.id === 'ALPHA');
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'fin', date: '2031-02-30' }).code, 422);
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'fin', date: '2031-06-30' }).body.client.licence.fin, '2031-06-30');
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'reactiver' }).code, 409);
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'suspendre' }).body.client.licence.statut, 'suspendu');
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'suspendre' }).code, 409);
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'reactiver' }).body.client.licence.statut, 'actif');
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'convertir', type: 'annuel', fin: '2032-01-01' }).code, 409, 'déjà payant');
+    assert.strictEqual(act('licence', { id: 'BETA', action: 'convertir', type: 'gratuit', fin: '2032-01-01' }).code, 422);
+    assert.strictEqual(act('licence', { id: 'BETA', action: 'convertir', type: 'annuel', fin: '2020-01-01' }).code, 422);
+    const c = act('licence', { id: 'BETA', action: 'convertir', type: 'annuel', fin: '2099-01-01', limite_utilisateurs: 5 }); assert.strictEqual(c.code, 200);
+    assert.deepStrictEqual([c.body.client.licence.type, c.body.client.licence.statut, c.body.client.limite_utilisateurs], ['annuel', 'actif', 5]);
+    assert.strictEqual(act('licence', { id: 'ALPHA', action: 'inconnue' }).code, 422);
+    assert.deepStrictEqual(fiche('ALPHA').utilisateurs, avant.utilisateurs); assert.notDeepStrictEqual(fiche('BETA'), b0);
+  });
+  test('actions : une action déjà vue renvoie le même résultat sans rien refaire', () => {
+    const id = idem(); const fin0 = fiche('ALPHA').licence.fin;
+    const a = act('licence', { id: 'ALPHA', action: 'prolonger', jours: 10 }, id); const b = act('licence', { id: 'ALPHA', action: 'prolonger', jours: 10 }, id);
+    assert.deepStrictEqual(b, a); assert.ok(a.body.client.licence.fin > fin0); assert.strictEqual(fiche('ALPHA').licence.fin, a.body.client.licence.fin, 'prolongé une seule fois');
+    const s = idem(); act('licence', { id: 'ALPHA', action: 'suspendre' }, s); assert.strictEqual(act('licence', { id: 'ALPHA', action: 'suspendre' }, s).code, 200, 'rejeu = même réponse, pas 409');
+    act('licence', { id: 'ALPHA', action: 'reactiver' });
+  });
+  test('évaluation : espace créé, invitation par e-mail, aucun mot de passe dans la réponse, rejeu sans doublon', () => {
+    app.clearLimits();
+    assert.strictEqual(act('evaluation', { nom: '', contact_email: 'a@b.dz', jours: 14 }).code, 422);
+    assert.strictEqual(act('evaluation', { nom: 'X', contact_email: 'pas-un-mail', jours: 14 }).code, 422);
+    assert.strictEqual(act('evaluation', { nom: 'X', contact_email: 'a@b.dz', jours: 400 }).code, 422);
+    assert.strictEqual(act('evaluation', { nom: 'X' }).code, 400);
+    const id = idem(); const corps = { nom: 'Épicerie Zéphyr', contact_email: 'zephyr@essai.dz', jours: 14 };
+    const r = act('evaluation', corps, id); assert.strictEqual(r.code, 200, JSON.stringify(r.body));
+    const c = r.body.client; assert.strictEqual(c.licence.type, 'essai'); assert.strictEqual(c.licence.statut, 'essai'); assert.strictEqual(c.contact_email, 'zephyr@essai.dz'); assert.strictEqual(c.utilisateurs, 1);
+    assert.ok(!/pass|hash|token|mot_de/i.test(JSON.stringify(r.body)), 'pas de secret dans la réponse');
+    assert.deepStrictEqual(act('evaluation', corps, id), r); assert.strictEqual(appel('/jawla-admin/v1/clients').body.clients.filter((x) => x.nom === corps.nom).length, 1);
+    const mails = ctl({ op: 'mails' }).filter((m) => m.to === 'zephyr@essai.dz'); assert.strictEqual(mails.length, 1, 'un seul e-mail malgré le rejeu');
+    const lien = mails[0].body.match(/#\/invitation\/([a-f0-9]{48})/); assert.ok(lien, 'lien pour choisir le mot de passe'); assert.ok(/^https:\/\//.test(mails[0].body.match(/https:\S+/)[0]));
+    assert.ok(!/mot de passe provisoire/i.test(mails[0].body));
+    assert.throws(() => ok(call(null, 'login', 'zephyr@essai.dz', 'nimporte', c.id)));
+    const info = ok(call(null, 'invitationInfo', lien[1])); assert.strictEqual(info.nom, corps.nom);
+    assert.throws(() => ok(call(null, 'invitationAccepter', lien[1], 'court')));
+    const s = ok(call(null, 'invitationAccepter', lien[1], 'motdepasse-choisi')); assert.ok(s.token);
+    assert.throws(() => ok(call(null, 'invitationAccepter', lien[1], 'autremotdepasse')), 'lien à usage unique');
+    assert.ok(ok(call(null, 'login', 'zephyr@essai.dz', 'motdepasse-choisi', c.id)).token);
+    assert.throws(() => ok(call(null, 'invitationInfo', 'f'.repeat(48))));
+  });
+  test('journal des actions : date, action, client, idem', () => {
+    const l = ctl({ op: 'jawlaActions' }); assert.ok(l.length >= 10 && l.every((e) => e.length === 5)); assert.ok(l.some((e) => e[1] === 'evaluation') && l.some((e) => e[1] === 'prolonger' && e[2] === 'ALPHA'));
+    assert.ok(!JSON.stringify(l).includes(CLE));
   });
   test('le compte suprême fonctionne comme avant', () => {
     const me = ok(call(T.ed, 'me')); assert.strictEqual(me.owner, true); assert.ok(ok(call(T.ed, 'clients')).clients.length >= 3);

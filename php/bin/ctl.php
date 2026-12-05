@@ -16,6 +16,7 @@ switch ($req['op']) {
     case 'mails': $f = $cfg['mail_log']; $out = is_file($f) ? array_values(array_filter(array_map(function ($l) { return json_decode($l, true); }, file($f, FILE_IGNORE_NEW_LINES)))) : []; break;
     case 'clearMails': @unlink($cfg['mail_log']); $out = true; break;
     case 'jawla': list($code, $b) = JawlaAdmin::handle($req['method'], $req['path'], isset($req['headers']) ? $req['headers'] : [], isset($req['body']) ? $req['body'] : '', isset($req['key']) ? $req['key'] : '', isset($req['now']) ? $req['now'] : null); $out = ['code' => $code, 'body' => $b]; break;
+    case 'jawlaActions': $out = json_decode(Kv::get('JDA_ACT_LOG', '[]'), true); break;
     case 'jawlaLog': $out = json_decode(Kv::get('JDA_LOG', '[]'), true); break;
     default: $out = ['error' => 'op inconnue'];
 }

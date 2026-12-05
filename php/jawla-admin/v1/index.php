@@ -7,7 +7,7 @@ if (!$https) jd_fin(403, ['ok' => false]);                      // HTTPS seuleme
 require dirname(__DIR__, 2) . '/src/bootstrap.php';
 try { $cfg = boutika_boot(); } catch (Throwable $e) { jd_fin(503, ['ok' => false]); }
 $cle = JawlaAdmin::cle($cfg);
-$hdr = ['x-jd-time' => isset($_SERVER['HTTP_X_JD_TIME']) ? $_SERVER['HTTP_X_JD_TIME'] : '', 'x-jd-nonce' => isset($_SERVER['HTTP_X_JD_NONCE']) ? $_SERVER['HTTP_X_JD_NONCE'] : '', 'x-jd-sig' => isset($_SERVER['HTTP_X_JD_SIG']) ? $_SERVER['HTTP_X_JD_SIG'] : ''];
+$hdr = ['x-jd-time' => isset($_SERVER['HTTP_X_JD_TIME']) ? $_SERVER['HTTP_X_JD_TIME'] : '', 'x-jd-nonce' => isset($_SERVER['HTTP_X_JD_NONCE']) ? $_SERVER['HTTP_X_JD_NONCE'] : '', 'x-jd-sig' => isset($_SERVER['HTTP_X_JD_SIG']) ? $_SERVER['HTTP_X_JD_SIG'] : '', 'x-jd-idem' => isset($_SERVER['HTTP_X_JD_IDEM']) ? $_SERVER['HTTP_X_JD_IDEM'] : ''];
 try { list($code, $body) = JawlaAdmin::handle($_SERVER['REQUEST_METHOD'], (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), $hdr, (string) file_get_contents('php://input'), $cle); }
 catch (Throwable $e) { error_log('jawla-admin : ' . $e); jd_fin(503, ['ok' => false]); }
 jd_fin($code, $body);

@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.4', date: '2026-12-05', titre: 'Essais et licences pilotés par la console JawlaDev', points: [
+    '§ La console JawlaDev peut créer un espace d\'essai (invitation par e-mail : le client choisit son mot de passe), prolonger, fixer la fin, suspendre, réactiver ou convertir une licence ; chaque action est journalisée et rejouable sans effet double.'
+  ] },
   { v: '1.2.3', date: '2026-12-05', titre: 'Suivi des clients par la console JawlaDev', points: [
     '§ Une route de lecture seule, signée par une clé secrète, permet à la console JawlaDev de lister les clients et leur licence.'
   ] },

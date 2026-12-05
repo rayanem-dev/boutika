@@ -50,6 +50,8 @@ class Main
                 return ['ok' => true];
             },
             'prospect' => function ($a) { return Prospects::soumettre(arg_($a, 0)); },
+            'invitationInfo' => function ($a) { return JawlaAdmin::invitationInfo(arg_($a, 0, '')); },
+            'invitationAccepter' => function ($a) { return JawlaAdmin::invitationAccepter(arg_($a, 0, ''), arg_($a, 1, '')); },
             'entreprises' => function ($a) { return ['entreprises' => Tenants::vitrine()]; },
             'changelog' => function ($a) { return ['version' => Cfg::VERSION, 'copyright' => Cfg::COPYRIGHT, 'versions' => Changelog::view('tous')]; },
             'charte' => function ($a) { return self::charte(); },
