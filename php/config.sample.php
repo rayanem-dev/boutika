@@ -18,6 +18,9 @@ return [
     // E-mails (fonction mail() de PHP) : adresse d'expédition.
     'mail_from' => 'Boutika <ne-pas-repondre@votre-domaine.dz>',
 
+    // Clé de l'API d'administration de la console jawladev.com (≥ 32 caractères aléatoires). Préférez la variable d'environnement JAWLA_ADMIN_KEY ; sans clé, l'API répond 503.
+    // 'jawla_admin_key' => '',
+
     // Fuseau horaire des dates.
     'timezone' => 'Africa/Algiers',
 

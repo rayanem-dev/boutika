@@ -15,6 +15,8 @@ switch ($req['op']) {
     case 'clearLimits': Db::run('DELETE FROM ' . Db::q(Db::t('ratelimit'))); $out = true; break;
     case 'mails': $f = $cfg['mail_log']; $out = is_file($f) ? array_values(array_filter(array_map(function ($l) { return json_decode($l, true); }, file($f, FILE_IGNORE_NEW_LINES)))) : []; break;
     case 'clearMails': @unlink($cfg['mail_log']); $out = true; break;
+    case 'jawla': list($code, $b) = JawlaAdmin::handle($req['method'], $req['path'], isset($req['headers']) ? $req['headers'] : [], isset($req['body']) ? $req['body'] : '', isset($req['key']) ? $req['key'] : '', isset($req['now']) ? $req['now'] : null); $out = ['code' => $code, 'body' => $b]; break;
+    case 'jawlaLog': $out = json_decode(Kv::get('JDA_LOG', '[]'), true); break;
     default: $out = ['error' => 'op inconnue'];
 }
 echo json_encode($out, JSON_UNESCAPED_UNICODE);

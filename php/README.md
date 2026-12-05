@@ -21,6 +21,10 @@ Démonstration : `BOUTIKA_CONFIG=config.php php bin/seed-demo.php` crée l'édit
 - **Démonstration en un clic** : bouton « Essayer la démo » (identifiant `demo`, mot de passe `demo` ; `demo-vendeur` et `demo-livreur` pour les autres profils). La boutique `DEMO` est recréée avec des données du jour dès qu'elle date de la veille ; pour la remettre à zéro chaque nuit : tâche cron `0 3 * * * php /chemin/bin/demo-reset.php`. Aucune donnée réelle, aucun e-mail envoyé.
 - Contrat avec la vitrine : `version.json` et `icon-512.png` à la racine (CORS `https://jawladev.com` posé par `.htaccess`).
 
+## API d'administration (console jawladev.com/admin)
+
+Lecture seule, serveur à serveur : `GET /jawla-admin/v1/ping` et `GET /jawla-admin/v1/clients` (clients et licences des boutiques ; jamais de mot de passe, d'utilisateur ni de donnée métier). Chaque appel est signé (HMAC-SHA256 avec en-têtes `X-JD-Time`, `X-JD-Nonce`, `X-JD-Sig`, nonce à usage unique). La clé vient de la variable d'environnement `JAWLA_ADMIN_KEY` de l'hébergement (≥ 32 caractères : `openssl rand -base64 48`), ou à défaut de `jawla_admin_key` dans `config.php` sur le serveur ; **jamais dans le dépôt**. Sans clé, l'API répond 503. 30 appels par minute, journal des 100 derniers appels, aucune écriture dans les données. Code : `src/JawlaAdmin.php`, `jawla-admin/v1/`.
+
 ## Sécurité
 
 - `config.php`, `src/`, `bin/`, `sql/` ne doivent jamais être servis : le `.htaccess` fourni les protège sous Apache ; sous nginx ajoutez `location ~ ^/(src|bin|sql)/ { deny all; } location = /config.php { deny all; }`. Mieux : placez `config.php` hors du dossier public et indiquez-le avec la variable d'environnement `BOUTIKA_CONFIG`.

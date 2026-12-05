@@ -15,6 +15,8 @@ Gestion universelle de commerce (kiosque, cosmétique, alimentation) : PWA + Goo
 - **Kit commercial** (« kitcom ») : voir `kit/README.md` (manuel, présentation, e-mails, flyer, dépliant).
 - **Déploiement** : `./deploy.sh` / `deploy.ps1` ou workflow `.github/workflows/deploy.yml` (secrets `CLASPRC_JSON`, `BOUTIKA_SCRIPT_ID`, `BOUTIKA_DEPLOYMENT_ID`) ; version PHP : `dist/php` (voir `php/README.md`). **Publication** : `https://boutika.jawladev.com/` par FTPS (`.github/workflows/deploy-php.yml`, secrets `FTP_USERNAME` / `FTP_PASSWORD`, variable `FTP_DIR`) ; plus de GitHub Pages. Démo en un clic `demo` / `demo` = `php/src/Demo.php` (PHP seulement ; remise à zéro `php bin/demo-reset.php`).
 
+- **API d'administration** (lecture seule, console `jawladev.com/admin`) : `php/src/JawlaAdmin.php`, `php/jawla-admin/v1/`, clé `JAWLA_ADMIN_KEY` (hébergement, jamais dans le dépôt). Ne rien y ajouter hors contrat (pas de mot de passe, hash, jeton, utilisateur ni donnée métier) ; test `tests/jawla-admin.test.js`.
+
 ## Migration vers jawladev.com : phase commerciale (à faire dans cette session)
 
 **Décisions du propriétaire (novembre 2026).** Tout le code reste sur GitHub, en dépôt **privé** (à la fin de la migration, le propriétaire passe lui-même chaque dépôt de public à privé : ne le fais pas). Plus aucun site n'est servi par GitHub Pages : tout est publié sur l'hébergement **jawladev.com** par FTPS depuis un workflow GitHub Actions, avec des secrets GitHub (Settings → Secrets and variables → Actions). La vitrine commerciale est `https://jawladev.com/` (dépôt `rayanem-dev/JawlaDev`, traité dans une autre session : ne pas y toucher d'ici). Adresse de chaque application : `https://<nom>.jawladev.com/` (un sous-domaine par application).

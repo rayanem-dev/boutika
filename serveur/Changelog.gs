@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.3', date: '2026-12-05', titre: 'Suivi des clients par la console JawlaDev', points: [
+    '§ Une route de lecture seule, signée par une clé secrète, permet à la console JawlaDev de lister les clients et leur licence.'
+  ] },
   { v: '1.2.2', date: '2026-12-03', titre: 'Aide simplifiée', points: [
     'L\'aide intégrée ne présente plus que les guides des profils de la boutique (gérant, vendeur, livreur).'
   ] },

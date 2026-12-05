@@ -1,0 +1,5 @@
+# /jawla-admin/v1/ping et /jawla-admin/v1/clients -> index.php (le chemin reçu reste celui de la requête : il est signé)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(ping|clients)/?$ index.php [L]
+</IfModule>

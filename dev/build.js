@@ -40,7 +40,7 @@ fs.writeFileSync(path.join(ph, 'config.js'), "// Généré par dev/build.js : l'
 const phpSrc = path.join(racine, 'php');
 fs.copyFileSync(path.join(phpSrc, 'api.php'), path.join(ph, 'api.php')); fs.copyFileSync(path.join(phpSrc, '.htaccess'), path.join(ph, '.htaccess'));
 fs.copyFileSync(path.join(phpSrc, 'config.sample.php'), path.join(ph, 'config.sample.php')); fs.copyFileSync(path.join(phpSrc, 'README.md'), path.join(ph, 'LISEZ-MOI.md'));
-['src', 'bin', 'sql'].forEach((d) => (function copier(a, b) { fs.mkdirSync(b, { recursive: true }); fs.readdirSync(a).forEach((f) => { const s = path.join(a, f); if (fs.statSync(s).isDirectory()) copier(s, path.join(b, f)); else fs.copyFileSync(s, path.join(b, f)); }); })(path.join(phpSrc, d), path.join(ph, d)));
+['src', 'bin', 'sql', 'jawla-admin'].forEach((d) => (function copier(a, b) { fs.mkdirSync(b, { recursive: true }); fs.readdirSync(a).forEach((f) => { const s = path.join(a, f); if (fs.statSync(s).isDirectory()) copier(s, path.join(b, f)); else fs.copyFileSync(s, path.join(b, f)); }); })(path.join(phpSrc, d), path.join(ph, d)));
 
 // 4. Version locale (localhost) : serveur Node qui exécute le même code que Apps Script, démonstration incluse
 const lo = path.join(dist, 'local');
