@@ -3,29 +3,32 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.5', date: '2026-12-08', titre: 'Nouveautés publiques', points: [
+    '§ Les notes de version sont publiées en français, anglais et arabe (nouveautes.json) pour la vitrine JawlaDev.'
+  ], pub: { fr: ['Les nouveautés de chaque version sont désormais présentées sur la page de l\'application.'], en: ['What is new in each version is now shown on the app page.'], ar: ['أصبحت مستجدات كل نسخة معروضة في صفحة التطبيق.'] } },
   { v: '1.2.4', date: '2026-12-05', titre: 'Essais et licences pilotés par la console JawlaDev', points: [
     '§ La console JawlaDev peut créer un espace d\'essai (invitation par e-mail : le client choisit son mot de passe), prolonger, fixer la fin, suspendre, réactiver ou convertir une licence ; chaque action est journalisée et rejouable sans effet double.'
-  ] },
+  ], pub: { fr: ['Nouveaux essais : vous recevez un e-mail avec un lien pour choisir votre mot de passe.'], en: ['New trials: you receive an email with a link to choose your password.'], ar: ['التجارب الجديدة: تصلك رسالة بريدية برابط لاختيار كلمة المرور.'] } },
   { v: '1.2.3', date: '2026-12-05', titre: 'Suivi des clients par la console JawlaDev', points: [
     '§ Une route de lecture seule, signée par une clé secrète, permet à la console JawlaDev de lister les clients et leur licence.'
-  ] },
+  ], pub: { fr: ['Petites améliorations de fiabilité.'], en: ['Small reliability improvements.'], ar: ['تحسينات صغيرة في الاستقرار.'] } },
   { v: '1.2.2', date: '2026-12-03', titre: 'Aide simplifiée', points: [
     'L\'aide intégrée ne présente plus que les guides des profils de la boutique (gérant, vendeur, livreur).'
-  ] },
+  ], pub: { fr: ['L\'aide intégrée est plus simple : un guide pour le gérant, un pour le vendeur, un pour le livreur.'], en: ['The built-in help is simpler: one guide each for the manager, the seller and the delivery driver.'], ar: ['أصبحت المساعدة المدمجة أبسط: دليل للمسير ودليل للبائع ودليل للموزّع.'] } },
   { v: '1.2.1', date: '2026-11-25', titre: 'Correctif d\'affichage', points: [
     'L\'application s\'affiche correctement sur l\'hébergement jawladev.com (page blanche corrigée).'
-  ] },
+  ], pub: { fr: ['Correction d\'un affichage : l\'application s\'ouvre correctement.'], en: ['Display fix: the app now opens correctly.'], ar: ['إصلاح في العرض: يفتح التطبيق الآن بشكل صحيح.'] } },
   { v: '1.2.0', date: '2026-11-24', titre: 'Démonstration en un clic et publication sur jawladev.com', points: [
     'Essayez Boutika tout de suite : bouton « Essayer la démo » (identifiant et mot de passe : demo), avec des données fictives du jour.',
     '# Boutika est publiée sur boutika.jawladev.com : la version PHP / MySQL se met à jour automatiquement.',
     '§ Remise à zéro quotidienne de la démonstration et liens du kit commercial vers la nouvelle adresse.'
-  ] },
+  ], pub: { fr: ['Essayez Boutika tout de suite avec le bouton « Essayer la démo » (identifiant et mot de passe : demo).'], en: ['Try Boutika right away with the “Try the demo” button (username and password: demo).'], ar: ['جرّب بوتيكا فورًا بزر «جرّب العرض التجريبي» (المعرّف وكلمة المرور: demo).'] } },
   { v: '1.1.0', date: '2026-10-28', titre: 'Version PHP / MySQL et aide intégrée', points: [
     'Aide complète dans l’application : guides pas à pas par profil, avec captures d’écran, en français, arabe et anglais.',
     'Traductions revues et complétées dans les trois langues.',
     '# Nouvelle version PHP / MySQL, identique à la version Apps Script, pour un hébergement classique.',
     '§ Déploiement automatique sur Apps Script et kit commercial (manuel, présentation, e-mails, flyer, dépliant).'
-  ] },
+  ], pub: { fr: ['Aide complète dans l\'application, pas à pas et avec captures, en français, arabe et anglais.', 'Traductions revues et complétées.'], en: ['Complete in-app help, step by step with screenshots, in French, Arabic and English.', 'Translations reviewed and completed.'], ar: ['مساعدة كاملة داخل التطبيق، خطوة بخطوة مع لقطات شاشة، بالفرنسية والعربية والإنجليزية.', 'ترجمات مراجَعة ومكتملة.'] } },
   { v: '1.0.0', date: '2026-10-22', titre: 'Première version', points: [
     'Caisse tactile : recherche, scan de code-barres, remises, paiement espèces, carte, CCP ou crédit, ticket imprimable.',
     'Catalogue universel : kiosque, cosmétique, alimentation ou commerce général, avec modèles prêts à l’emploi.',
@@ -37,7 +40,7 @@ var CHANGELOG = [
     '# Réglages : type de commerce, TVA, frais de livraison, équipe et profils (gérant, responsable, vendeur, livreur).',
     '# Import des produits depuis un fichier CSV ; inventaire et ajustements de stock.',
     '§ Console de l’éditeur : boutiques clientes, licences, essais, prospects, connexions et accès support.'
-  ] }
+  ], pub: { fr: ['Première version : caisse rapide, stock, livraison, clients à crédit et chiffres clairs pour votre commerce.', 'Disponible en français, arabe et anglais, en thème clair ou sombre, et installable sur téléphone.'], en: ['First version: fast checkout, stock, delivery, customer credit and clear figures for your shop.', 'Available in French, Arabic and English, in light or dark theme, and installable on your phone.'], ar: ['النسخة الأولى: صندوق سريع ومخزون وتوصيل وزبائن بالدين وأرقام واضحة لمتجرك.', 'متوفرة بالفرنسية والعربية والإنجليزية، بمظهر فاتح أو داكن، وقابلة للتثبيت على الهاتف.'] } }
 ];
 
 function changelogView(mode) {

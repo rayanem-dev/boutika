@@ -1,0 +1,114 @@
+{
+ "versions": [
+  {
+   "version": "1.2.5",
+   "date": "2026-12-08",
+   "fr": [
+    "Les nouveautés de chaque version sont désormais présentées sur la page de l'application."
+   ],
+   "en": [
+    "What is new in each version is now shown on the app page."
+   ],
+   "ar": [
+    "أصبحت مستجدات كل نسخة معروضة في صفحة التطبيق."
+   ]
+  },
+  {
+   "version": "1.2.4",
+   "date": "2026-12-05",
+   "fr": [
+    "Nouveaux essais : vous recevez un e-mail avec un lien pour choisir votre mot de passe."
+   ],
+   "en": [
+    "New trials: you receive an email with a link to choose your password."
+   ],
+   "ar": [
+    "التجارب الجديدة: تصلك رسالة بريدية برابط لاختيار كلمة المرور."
+   ]
+  },
+  {
+   "version": "1.2.3",
+   "date": "2026-12-05",
+   "fr": [
+    "Petites améliorations de fiabilité."
+   ],
+   "en": [
+    "Small reliability improvements."
+   ],
+   "ar": [
+    "تحسينات صغيرة في الاستقرار."
+   ]
+  },
+  {
+   "version": "1.2.2",
+   "date": "2026-12-03",
+   "fr": [
+    "L'aide intégrée est plus simple : un guide pour le gérant, un pour le vendeur, un pour le livreur."
+   ],
+   "en": [
+    "The built-in help is simpler: one guide each for the manager, the seller and the delivery driver."
+   ],
+   "ar": [
+    "أصبحت المساعدة المدمجة أبسط: دليل للمسير ودليل للبائع ودليل للموزّع."
+   ]
+  },
+  {
+   "version": "1.2.1",
+   "date": "2026-11-25",
+   "fr": [
+    "Correction d'un affichage : l'application s'ouvre correctement."
+   ],
+   "en": [
+    "Display fix: the app now opens correctly."
+   ],
+   "ar": [
+    "إصلاح في العرض: يفتح التطبيق الآن بشكل صحيح."
+   ]
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-11-24",
+   "fr": [
+    "Essayez Boutika tout de suite avec le bouton « Essayer la démo » (identifiant et mot de passe : demo)."
+   ],
+   "en": [
+    "Try Boutika right away with the “Try the demo” button (username and password: demo)."
+   ],
+   "ar": [
+    "جرّب بوتيكا فورًا بزر «جرّب العرض التجريبي» (المعرّف وكلمة المرور: demo)."
+   ]
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-10-28",
+   "fr": [
+    "Aide complète dans l'application, pas à pas et avec captures, en français, arabe et anglais.",
+    "Traductions revues et complétées."
+   ],
+   "en": [
+    "Complete in-app help, step by step with screenshots, in French, Arabic and English.",
+    "Translations reviewed and completed."
+   ],
+   "ar": [
+    "مساعدة كاملة داخل التطبيق، خطوة بخطوة مع لقطات شاشة، بالفرنسية والعربية والإنجليزية.",
+    "ترجمات مراجَعة ومكتملة."
+   ]
+  },
+  {
+   "version": "1.0.0",
+   "date": "2026-10-22",
+   "fr": [
+    "Première version : caisse rapide, stock, livraison, clients à crédit et chiffres clairs pour votre commerce.",
+    "Disponible en français, arabe et anglais, en thème clair ou sombre, et installable sur téléphone."
+   ],
+   "en": [
+    "First version: fast checkout, stock, delivery, customer credit and clear figures for your shop.",
+    "Available in French, Arabic and English, in light or dark theme, and installable on your phone."
+   ],
+   "ar": [
+    "النسخة الأولى: صندوق سريع ومخزون وتوصيل وزبائن بالدين وأرقام واضحة لمتجرك.",
+    "متوفرة بالفرنسية والعربية والإنجليزية، بمظهر فاتح أو داكن، وقابلة للتثبيت على الهاتف."
+   ]
+  }
+ ]
+}

@@ -17,7 +17,7 @@ RedirectMatch 403 ^/?(.*/)?(src|bin|data)/
   Header always set Strict-Transport-Security "max-age=31536000"
   Header set Referrer-Policy "same-origin"
   # Toujours relire la page, le service worker, le manifeste et la version.
-  <FilesMatch "^(index\.html|sw\.js|version\.json|manifest\.json)$">
+  <FilesMatch "^(index\.html|sw\.js|version\.json|nouveautes\.json|manifest\.json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # La vitrine https://jawladev.com lit la version et l'icône : cette seule origine est autorisée.

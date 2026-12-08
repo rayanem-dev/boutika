@@ -79,3 +79,11 @@ test('aide intégrée : guides complets en trois langues, captures présentes, f
   assert.deepStrictEqual(manquantes, [], 'captures manquantes : node dev/kit-shots.js <langue> puis python3 -I kit/gen-aide-images.py');
   const ids = Object.values(d.roles).flat().map((t) => t.id); assert.strictEqual(new Set(ids).size, ids.length, 'identifiants de sujets uniques');
 });
+
+test('nouveautes.json (vitrine) : à jour, même version que version.json, trois langues, 1 à 2 phrases, 20 versions au plus', () => {
+  const f = path.join(racine, 'web', 'nouveautes.json'); const n = JSON.parse(fs.readFileSync(f, 'utf8'));
+  assert.strictEqual(fs.readFileSync(f, 'utf8'), require('../dev/gen-nouveautes').generer(), 'node dev/gen-nouveautes.js');
+  assert.strictEqual(n.versions[0].version, JSON.parse(fs.readFileSync(path.join(racine, 'web', 'version.json'), 'utf8')).version);
+  assert.ok(n.versions.length >= 1 && n.versions.length <= 20);
+  n.versions.forEach((v) => { assert.match(v.date, /^\d{4}-\d{2}-\d{2}$/); ['fr', 'en', 'ar'].forEach((l) => { assert.ok(v[l].length >= 1 && v[l].length <= 2); v[l].forEach((x) => assert.ok(!/éditeur|console|sécurité|serveur|base de données|\bclé\b|\bAPI\b|HMAC/i.test(x), 'pas de détail technique : ' + x)); }); });
+});
