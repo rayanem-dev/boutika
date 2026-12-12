@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.6",
+   "date": "2026-12-12",
+   "fr": [
+    "Un bandeau « Installer Boutika » reste affiché tant que l'application n'est pas installée, avec la marche à suivre pour votre navigateur."
+   ],
+   "en": [
+    "An “Install Boutika” banner stays visible until the app is installed, with the steps for your browser."
+   ],
+   "ar": [
+    "يبقى شريط «تثبيت بوتيكا» ظاهرًا ما دام التطبيق غير مثبّت، مع الخطوات الخاصة بمتصفحك."
+   ]
+  },
+  {
    "version": "1.2.5",
    "date": "2026-12-08",
    "fr": [

@@ -52,8 +52,7 @@ function Shell(path) {
     items.filter(function (n) { return !OWNER_NAV.some(function (o) { return o[0] === n[0]; }); }).map(link),
     S.owner ? [h('div', { class: 'navgroup' }, tr('Console éditeur')), OWNER_NAV.map(link)] : null);
   var ent = typeof entSelect === 'function' ? entSelect() : null;
-  var install = S.installBtn || null;
-  var top = h('header', { class: 'top' }, h('img', { class: 'brand-m', src: 'logo.svg', alt: '' }), h('h1', null, title), ent, install, h('a', { class: 'helpbtn' + (path === '/aide' ? ' on' : ''), href: '#/aide', title: tr('Aide'), 'aria-label': tr('Aide'), onclick: navClick('/aide') }, '?'),
+  var top = h('header', { class: 'top' }, h('img', { class: 'brand-m', src: 'logo.svg', alt: '' }), h('h1', null, title), ent, h('a', { class: 'helpbtn' + (path === '/aide' ? ' on' : ''), href: '#/aide', title: tr('Aide'), 'aria-label': tr('Aide'), onclick: navClick('/aide') }, '?'),
     h('button', { class: 'who ghost', type: 'button', 'aria-label': tr('Mon compte'), onclick: compteBox }, h('span', { class: 'nm muted' }, S.me.params.prestataire_nom || ''), h('span', { class: 'avatar' }, initials(S.user.nom))));
   var banner = S.back ? h('div', { class: 'banner' }, '🛟 ' + trf('Support : vous êtes dans l’espace de {nom}', { nom: S.back.societe }), h('button', { class: 'sm', type: 'button', onclick: function () { enterClient('', ''); } }, tr('Retour à l’administration'))) : null;
   var page = ROUTES[path] ? ROUTES[path]() : empty('🤔', 'Page introuvable');
@@ -169,8 +168,7 @@ function montePied() {
     copyrightLien: { texte: 'JawlaDev', href: 'https://jawladev.com/' }, liens: [{ label: 'Confidentialité', href: '#/charte' }], actualiser: function () { S.verCheck = null; boot(); },
     langues: [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']], langue: devineLangue(), surLangue: function (c) { setLang(c); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: c }); }, cle: 'boutika', t: tr });
   S.lang = BasDePage.langue(); document.documentElement.lang = S.lang; BasDePage.maj({});
-  S.installBtn = BoutonInstaller.monter({ langue: S.lang, serviceWorker: 'sw.js', t: tr, cible: h('span') });
-  S.installBtn.className += ' sm';
+  BoutonInstaller.monter({ mode: 'bandeau', nom: 'Boutika', icone: 'icons/icon-192.png', langue: S.lang, serviceWorker: 'sw.js' });   // bande en haut, visible tant que l'application n'est pas installée
 }
 function render() {
   var root = document.getElementById('root'); if (!root) return;
