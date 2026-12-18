@@ -16,7 +16,7 @@ var NAV = [
   ['/reglages', '⚙️', 'Réglages', ['admin']],
   ['/apropos', 'ℹ️', 'À propos', ['admin'], null, 'client']
 ];
-var OWNER_NAV = [['/clients', '🏬', 'Boutiques'], ['/prospects', '📨', 'Prospects'], ['/version', '🏷️', 'Version']];
+var OWNER_NAV = [['/clients', '🏬', 'Boutiques'], ['/prospects', '📨', 'Prospects'], ['/sauvegardes', '💾', 'Sauvegardes'], ['/version', '🏷️', 'Version']];
 var PAGES_PUBLIQUES = { '/charte': function () { return CharteHtml(); }, '/nouveautes': function () { return NouveautesPage(); } };
 
 function currentPath() { var p = (location.hash || '#/').slice(1) || '/'; return p.split('?')[0]; }

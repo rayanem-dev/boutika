@@ -11,6 +11,7 @@ class Main
     {
         try { return ['ok' => true, 'data' => self::dispatch((string) $token, (string) $fn, is_array($args) ? array_values($args) : [])]; }
         catch (HttpErr $e) { return ['ok' => false, 'error' => $e->getMessage(), 'code' => $e->errCode]; }
+        catch (SauvegardesErreur $e) { return ['ok' => false, 'error' => $e->getMessage(), 'code' => $e->errCode ?: 'ERREUR']; }
         catch (Throwable $e) { error_log('Boutika rpc ' . $fn . ' : ' . $e); return ['ok' => false, 'error' => 'Erreur du serveur', 'code' => 'ERREUR']; }
     }
     private static function dispatch($token, $fn, $a)
@@ -80,6 +81,20 @@ class Main
     private static function agentsView($list)
     {
         return array_map(function ($a) { return ['id' => $a['id'], 'nom' => $a['nom'], 'email' => $a['email'], 'role' => $a['role'], 'contrat' => $a['contrat'], 'tel' => $a['tel'], 'actif' => $a['actif'] === '1', 'cree_le' => $a['cree_le']]; }, $list);
+    }
+    /** Espace de la session : « ADMIN » dans l'espace de l'éditeur, sinon le code de la boutique. */
+    private static function monEspace($u) { if (Store::isMaster()) { Tenants::requireOwner($u); return Cfg::CODE_EDITEUR; } return Store::tenantCode(); }
+    private static function sauvRestaure($u, $id, $espace, $confirme) { $r = Sauvegardes::restaurer($id, $espace, $confirme, (string) $u['nom']); return $r; }
+    /** État affiché par les écrans (éditeur : tous les espaces ; boutique : le sien). */
+    private static function sauvEtat($code)
+    {
+        $esp = Sauvegardes::espaces(); $liste = [];
+        foreach (Sauvegardes::lister($code) as $m) $liste[] = ['nom' => $m['id'], 'date' => $m['date'], 'taille' => $m['taille'], 'type' => $m['type'], 'garde' => $m['garde'], 'espace' => $m['espace'], 'espace_nom' => isset($esp[$m['espace']]) ? $esp[$m['espace']]['nom'] : $m['espace']];
+        $auto = array_values(array_filter($liste, function ($b) { return $b['type'] === 'auto'; }));
+        $r = ['liste' => $liste, 'age_heures' => $auto ? max(0, (int) floor((time() - strtotime($auto[0]['date'])) / 3600)) : null, 'prochaine' => Sauvegardes::prochaine()];
+        if ($code === null) $r['espaces'] = array_values(array_map(function ($e) { return ['code' => $e['code'], 'nom' => $e['nom']]; }, $esp));
+        else $r['espace_nom'] = isset($esp[strtoupper($code)]) ? $esp[strtoupper($code)]['nom'] : $code;
+        return $r;
     }
     /** [profils, fonction, écrit ?] */
     private static function handlers()
@@ -166,6 +181,17 @@ class Main
             'commentaire' => [$A, function ($u, $a) { return Tenants::commentaire($u, arg_($a, 0, [])); }, true],
             'clientEnvoyer' => [$A, function ($u, $a) { return Tenants::envoyerMessage($u, arg_($a, 0), arg_($a, 1), arg_($a, 2)); }],
             'clientTest' => [$A, function ($u, $a) { return Tenants::test($u, arg_($a, 0)); }],
+            // Sauvegardes (brique commune) : l'éditeur voit tous les espaces ; l'administrateur d'une boutique, la sienne seulement (le cœur refuse tout fichier d'un autre espace).
+            'backupState' => [$A, function ($u) { Tenants::requireOwner($u); return self::sauvEtat(null); }],
+            'backupCreate' => [$A, function ($u, $a) { Tenants::requireOwner($u); $c = trim((string) arg_($a, 0, '')); foreach ($c === '' ? array_map('strval', array_keys(Sauvegardes::espaces())) : [Tenants::normCode($c)] as $x) Sauvegardes::creer($x, 'manuelle', (string) $u['nom']); return self::sauvEtat(null); }],
+            'backupDownload' => [$A, function ($u, $a) { Tenants::requireOwner($u); $id = (string) arg_($a, 0, ''); return Sauvegardes::fichier($id, Sauvegardes::trouver($id)['espace']); }],
+            'backupDelete' => [$A, function ($u, $a) { Tenants::requireOwner($u); $id = (string) arg_($a, 0, ''); Sauvegardes::supprimer($id, Sauvegardes::trouver($id)['espace']); return self::sauvEtat(null); }],
+            'backupRestore' => [$A, function ($u, $a) { Tenants::requireOwner($u); $id = (string) arg_($a, 0, ''); return self::sauvRestaure($u, $id, Sauvegardes::trouver($id)['espace'], (string) arg_($a, 1, '')); }],
+            'shopBackupState' => [$A, function ($u) { return self::sauvEtat(self::monEspace($u)); }],
+            'shopBackupCreate' => [$A, function ($u) { Sauvegardes::creer(self::monEspace($u), 'manuelle', (string) $u['nom']); return self::sauvEtat(self::monEspace($u)); }],
+            'shopBackupDownload' => [$A, function ($u, $a) { return Sauvegardes::fichier((string) arg_($a, 0, ''), self::monEspace($u)); }],
+            'shopBackupDelete' => [$A, function ($u, $a) { Sauvegardes::supprimer((string) arg_($a, 0, ''), self::monEspace($u)); return self::sauvEtat(self::monEspace($u)); }],
+            'shopBackupRestore' => [$A, function ($u, $a) { return self::sauvRestaure($u, (string) arg_($a, 0, ''), self::monEspace($u), (string) arg_($a, 1, '')); }],
             'clientUpdate' => [$A, function ($u, $a) { return Tenants::update($u, arg_($a, 0), arg_($a, 1, [])); }, true],
         ];
     }

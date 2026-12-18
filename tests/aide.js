@@ -32,7 +32,7 @@ function creerPhp() {
   const cfg = process.env.BOUTIKA_DSN
     ? { dsn: process.env.BOUTIKA_DSN, db_user: process.env.BOUTIKA_DB_USER || '', db_pass: process.env.BOUTIKA_DB_PASS || '', db_prefix: 't' + Date.now().toString(36) + '_' }
     : { dsn: 'sqlite:' + path.join(dossier, 'test.sqlite'), db_prefix: 'bk_' };
-  Object.assign(cfg, { mail_log: path.join(dossier, 'mails.jsonl'), mail_disabled: true, timezone: 'Africa/Algiers' });
+  Object.assign(cfg, { mail_log: path.join(dossier, 'mails.jsonl'), mail_disabled: true, timezone: 'Africa/Algiers', data_dir: path.join(dossier, 'data'), base_url: 'https://boutika.test' });
   const fichier = path.join(dossier, 'config.php'); fs.writeFileSync(fichier, '<?php return ' + phpExport(cfg) + ';\n');
   const ctl = (req) => JSON.parse(execFileSync('php', [path.join(__dirname, '..', 'php', 'bin', 'ctl.php')], { input: JSON.stringify(req), env: Object.assign({}, process.env, { BOUTIKA_CONFIG: fichier }), maxBuffer: 64 * 1024 * 1024 }).toString());
   const app = {

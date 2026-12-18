@@ -104,6 +104,32 @@ function agentBox(a, done) {
   m = modal(a ? 'Utilisateur' : 'Nouvel utilisateur', form);
 }
 
+/* ---------- Sauvegardes : la brique commune (rotation et garde-fous côté serveur). Boutique : son espace seulement ; éditeur : tous les espaces ---------- */
+function SauvegardesCard(owner) {
+  var pre = owner ? 'backup' : 'shopBackup'; var TYPES = { auto: 'Automatique', manuelle: 'Manuelle', avant_restauration: 'Sécurité avant restauration' };
+  var taille = function (n) { return n > 1048576 ? nf(n / 1048576, 1) + ' ' + tr('Mo') : nf(Math.max(1, Math.round(n / 1024)), 0) + ' ' + tr('Ko'); };
+  function save(r) { var bin = atob(r.base64); var a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); var l = h('a', { href: URL.createObjectURL(new Blob([a], { type: 'application/octet-stream' })), download: r.nom }); document.body.append(l); l.click(); setTimeout(function () { l.remove(); }, 500); }
+  function restaurer(b) {
+    var nom = b.espace === 'ADMIN' ? tr('éditeur') : (b.espace_nom || b.espace); var i = h('input', { type: 'text', autocomplete: 'off', dir: 'ltr', placeholder: nom }); var box = msgBox(); var go1 = h('button', { type: 'button', class: 'danger solid' }, tr('Restaurer'));
+    var m = modal('Restaurer une sauvegarde', h('div', { class: 'stack' }, h('p', { class: 'msg err' }, trf('« {e} » revient à l’état du {d}. Ce qui a été fait depuis dans cet espace sera perdu ; les autres espaces ne sont pas touchés. Une sauvegarde de l’état actuel est faite d’abord.', { e: nom, d: frDateTime(b.date) })),
+      field(trf('Retapez le nom de l’espace pour confirmer : {mot}', { mot: nom }), i), box, h('div', { class: 'foot' }, h('button', { type: 'button', onclick: function () { m.close(); } }, tr('Annuler')), go1)));
+    go1.onclick = function () { act(go1, box, function () { return call(pre + 'Restore', b.nom, i.value); }).then(function (r) { if (r) { m.close(); toast('Sauvegarde restaurée'); render(); } }); };
+  }
+  return asyncBlock(function () { return call(pre + 'State').then(function (st) {
+    var cible = owner ? h('select', { 'aria-label': tr('Quoi sauvegarder') }, h('option', { value: '' }, tr('Tous les espaces')), st.espaces.map(function (e) { return h('option', { value: e.code }, e.nom + ' (' + e.code + ')'); })) : null; var box = msgBox();
+    var now = h('button', { type: 'button', class: 'primary' }, '💾 ' + tr('Sauvegarder maintenant')); now.onclick = function () { act(now, box, function () { return call(pre + 'Create', owner ? cible.value : undefined); }).then(function (r) { if (r) { toast('Sauvegarde faite'); render(); } }); };
+    var info = st.age_heures === null ? h('p', { class: 'msg' }, tr('Aucune sauvegarde pour le moment : la première sera faite cette nuit.')) : h('p', { class: 'msg ' + (st.age_heures > 36 ? 'err' : 'ok') }, trf('Dernière sauvegarde automatique : il y a {n} heure(s).', { n: st.age_heures }));
+    return h('section', { class: 'card stack' }, h('h2', null, '💾 ' + tr('Sauvegardes')), h('p', { class: 'muted' }, tr('Vos données sont sauvegardées automatiquement chaque nuit : 7 jours de sauvegardes, puis la dernière de chaque mois pendant un an. Téléchargez-en une de temps en temps pour la garder chez vous.')),
+      info, h('div', { class: 'row' }, cible, now), box,
+      st.liste.length ? h('div', { class: 'stack' }, st.liste.map(function (b) {
+        var bt = function (txt, fn, cls) { var x = h('button', { type: 'button', class: 'sm ' + (cls || '') }, tr(txt)); x.onclick = function () { fn(x); }; return x; };
+        return h('div', { class: 'row', style: 'align-items:center;flex-wrap:wrap;gap:8px' }, h('div', { class: 'grow' }, h('b', null, frDateTime(b.date)), owner ? h('div', { class: 'muted' }, (b.espace_nom || b.espace) + ' (' + b.espace + ')') : null, h('div', { class: 'muted' }, taille(b.taille) + ' · ' + tr(TYPES[b.type] || b.type) + (b.garde === 'mensuelle' ? ' · ' + tr('fin de mois') : ''))),
+          bt('Télécharger', function (x) { act(x, null, function () { return call(pre + 'Download', b.nom); }).then(function (r) { if (r && r !== true) save(r); }); }), bt('Restaurer', function () { restaurer(b); }),
+          b.type === 'manuelle' ? bt('Supprimer', function (x) { confirmBox('Supprimer cette sauvegarde ?', 'Supprimer', true).then(function (ok) { if (ok) act(x, null, function () { return call(pre + 'Delete', b.nom); }).then(function () { render(); }); }); }, 'danger') : null);
+      })) : h('p', { class: 'muted' }, tr('Aucune sauvegarde.')));
+  }); });
+}
+function SauvegardesPage() { return SauvegardesCard(true); }
 /* ---------- Réglages ---------- */
 function ReglagesPage() {
   var P = S.me.params; var inp = function (k, t, extra) { return h('input', Object.assign({ type: t || 'text', value: P[k] === undefined ? '' : P[k] }, extra || {})); };
@@ -129,7 +155,7 @@ function ReglagesPage() {
       h('div', { class: 'row' }, field('Alerte stock bas (par défaut)', seuil), field('Alerte péremption (jours avant)', alerte))),
     h('section', { class: 'card stack' }, h('h2', null, '🧾 ' + tr('Ticket et TVA')), h('div', { class: 'row' }, field('TVA incluse dans les prix (%)', tva, 'auto'), field('Message en bas du ticket', pied, 'grow2'))),
     h('section', { class: 'card stack' }, h('h2', null, '🚚 ' + tr('Livraison')), h('label', { class: 'inline' }, liv, tr('Activer la livraison')), h('div', { class: 'row' }, field('Frais de livraison par défaut', frais), field('Livraison gratuite dès (0 = jamais)', gratuit)), ZonesCard()),
-    box, btn, h('section', { class: 'card' }, h('h2', null, '🏷️ ' + tr('Version')), ver));
+    box, btn, S.owner ? null : SauvegardesCard(false), h('section', { class: 'card' }, h('h2', null, '🏷️ ' + tr('Version')), ver));
 }
 function ZonesCard() {
   var wrap = h('div', { class: 'stack' });
@@ -143,4 +169,4 @@ function ZonesCard() {
   load(); return wrap;
 }
 Object.assign(ROUTES, { '/clientele': ClientelePage, '/depenses': DepensesPage, '/rapports': RapportsPage, '/equipe': EquipePage, '/reglages': ReglagesPage,
-  '/clients': function () { return ClientsPage(); }, '/prospects': function () { return ProspectsPage(); }, '/version': function () { return VersionPage(); }, '/connexions': function () { return ConnexionsPage(); }, '/nouveautes': function () { return NouveautesPage(); }, '/apropos': function () { return AProposPage(); } });
+  '/clients': function () { return ClientsPage(); }, '/prospects': function () { return ProspectsPage(); }, '/sauvegardes': function () { return SauvegardesPage(); }, '/version': function () { return VersionPage(); }, '/connexions': function () { return ConnexionsPage(); }, '/nouveautes': function () { return NouveautesPage(); }, '/apropos': function () { return AProposPage(); } });

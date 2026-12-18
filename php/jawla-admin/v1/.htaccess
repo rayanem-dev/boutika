@@ -1,5 +1,7 @@
-# /jawla-admin/v1/ping et /jawla-admin/v1/clients -> index.php (le chemin reçu reste celui de la requête : il est signé)
+# /jawla-admin/v1/… -> index.php (le chemin reçu reste celui de la requête : il est signé)
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^(ping|clients|evaluation|licence)/?$ index.php [L]
+RewriteRule ^(ping|clients|evaluation|licence|sauvegardes|sauvegarde|restauration)/?$ index.php [L]
+RewriteRule ^sauvegardes/S[0-9]{14}[a-f0-9]{8}/fichier/?$ index.php [L]
+RewriteRule ^telechargement/[a-f0-9]{32}$ index.php [L]
 </IfModule>

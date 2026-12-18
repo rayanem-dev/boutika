@@ -56,6 +56,8 @@ test('version PHP : même numéro, mêmes fonctions et mêmes droits que la vers
   const roles = { 'STAFF_': 'S', 'VENTE_': 'V', 'TOUS_': 'T', "['admin']": 'A' }; const a = {}; const b = {};
   for (const m of gs.matchAll(/^\s+(\w+): \{ roles: (STAFF_|VENTE_|TOUS_|\['admin'\]|\[[^\]]*\])(,\s*write: true)?/gm)) a[m[1]] = [roles[m[2]] || '?', !!m[3]];
   for (const m of pm.matchAll(/^\s+'(\w+)' => \[\$([SVTA]),.*?(, true\])?,?$/gm)) b[m[1]] = [m[2], !!m[3]];
+  const PHP_SEULEMENT = /^(backup|shopBackup)(State|Create|Download|Delete|Restore)$/;   // Apps Script est gelé (25/11/2026) : les sauvegardes multisites n'existent que côté PHP
+  Object.keys(b).filter((k) => PHP_SEULEMENT.test(k)).forEach((k) => delete b[k]);
   assert.deepStrictEqual(Object.keys(b).sort(), Object.keys(a).sort(), 'mêmes fonctions exposées');
   Object.keys(a).filter((k) => k !== 'changelogMoi').forEach((k) => assert.deepStrictEqual(b[k], a[k], 'droits ou écriture différents : ' + k));
 });
@@ -86,4 +88,8 @@ test('nouveautes.json (vitrine) : à jour, même version que version.json, trois
   assert.strictEqual(n.versions[0].version, JSON.parse(fs.readFileSync(path.join(racine, 'web', 'version.json'), 'utf8')).version);
   assert.ok(n.versions.length >= 1 && n.versions.length <= 20);
   n.versions.forEach((v) => { assert.match(v.date, /^\d{4}-\d{2}-\d{2}$/); ['fr', 'en', 'ar'].forEach((l) => { assert.ok(v[l].length >= 1 && v[l].length <= 2); v[l].forEach((x) => assert.ok(!/éditeur|console|sécurité|serveur|base de données|\bclé\b|\bAPI\b|HMAC/i.test(x), 'pas de détail technique : ' + x)); }); });
+});
+
+test('cœur des sauvegardes : copie exacte de la brique commune (lib)', { skip: !fs.existsSync('/home/user/lib/sauvegardes/serveur/Sauvegardes.php') }, () => {
+  assert.strictEqual(fs.readFileSync(path.join(racine, 'php', 'src', 'Sauvegardes.php'), 'utf8'), fs.readFileSync('/home/user/lib/sauvegardes/serveur/Sauvegardes.php', 'utf8'));
 });

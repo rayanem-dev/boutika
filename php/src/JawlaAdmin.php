@@ -33,7 +33,11 @@ class JawlaAdmin
         if (strlen((string) $cle) < 32) return [503, ['ok' => false]];
         $raw = (string) $path; $route = rtrim($raw, '/');                // la signature porte sur le chemin tel que reçu
         $post = $route === '/jawla-admin/v1/evaluation' || $route === '/jawla-admin/v1/licence';
-        if (!$post && $route !== '/jawla-admin/v1/clients' && $route !== '/jawla-admin/v1/ping') return [404, ['ok' => false]];
+        $idSauv = ''; $sauv = '';
+        if (preg_match('#^/jawla-admin/v1/(sauvegardes|sauvegarde|restauration)$#', $route, $m)) $sauv = $m[1];
+        elseif (preg_match('#^/jawla-admin/v1/sauvegardes/(S\d{14}[a-f0-9]{8})/fichier$#', $route, $m)) { $sauv = 'fichier'; $idSauv = $m[1]; }
+        $post = $post || $sauv === 'sauvegarde' || $sauv === 'restauration';
+        if (!$post && !$sauv && $route !== '/jawla-admin/v1/clients' && $route !== '/jawla-admin/v1/ping') return [404, ['ok' => false]];
         if (strtoupper((string) $method) !== ($post ? 'POST' : 'GET')) return [405, ['ok' => false]];
         // 30 appels par minute (les appels refusés comptent aussi)
         if (Rate::count('JDA_RATE') >= 30) return $nok(429);
@@ -45,10 +49,66 @@ class JawlaAdmin
         if (!hash_equals($attendu, $s)) return $nok(401);
         if (Rate::count('JDN_' . $n) > 0) return $nok(401);
         Rate::hit('JDN_' . $n, 300);
-        if ($post) return self::action($route, (string) $body, isset($hdr['x-jd-idem']) ? (string) $hdr['x-jd-idem'] : '', $now);
+        $idem = isset($hdr['x-jd-idem']) ? (string) $hdr['x-jd-idem'] : '';
+        if ($sauv === 'sauvegarde' || $sauv === 'restauration') return self::actionSauv($sauv, (string) $body, $idem, $now);
+        if ($post) return self::action($route, (string) $body, $idem, $now);
+        if ($sauv) return self::lectureSauv($sauv, $idSauv, $path, $now);
         self::journal($path, 200);
         if (substr($route, -5) === '/ping') return [200, ['api' => self::API, 'app' => 'boutika', 'version' => Cfg::VERSION]];
         return [200, self::clients($now)];
+    }
+
+    // ---------------------------------------------------------------- Sauvegardes (règle commune des applications multisites, contrat v3)
+
+    private static function lectureSauv($sauv, $id, $path, $now)
+    {
+        try {
+            if ($sauv === 'fichier') $r = ['ok' => true] + Sauvegardes::lienFichier($id, $now);
+            else $r = ['api' => self::API, 'app' => Sauvegardes::application(), 'version' => Sauvegardes::version(), 'sauvegardes' => Sauvegardes::lister(), 'derniere_ok' => Sauvegardes::derniereOk(), 'prochaine' => Sauvegardes::prochaine($now)];
+        } catch (SauvegardesErreur $e) { $c = $e->errCode === 'INTROUVABLE' ? 404 : 400; self::journal($path, $c); return [$c, ['ok' => false, 'err' => strtolower($e->errCode)]]; }
+        catch (Throwable $e) { error_log('jawla-admin : ' . $e->getMessage()); self::journal($path, 500); return [500, ['ok' => false]]; }
+        self::journal($path, 200);
+        return [200, $r];
+    }
+    /** POST /sauvegarde et /restauration. Une action déjà vue (même X-JD-Idem) renvoie le résultat déjà obtenu sans rien refaire ; seul un succès est mémorisé. */
+    private static function actionSauv($route, $body, $idem, $now)
+    {
+        $p = '/jawla-admin/v1/' . $route;
+        if (!preg_match('/^[a-f0-9]{16,64}$/', $idem)) { self::journal($p, 400); return [400, ['ok' => false, 'err' => 'idem']]; }
+        $vu = Kv::get(self::kidem($idem), '');
+        if ($vu !== '') { $r = json_decode($vu, true); if (is_array($r)) { self::journal($p . ' idem', $r[0]); return $r; } }
+        $b = json_decode($body, true);
+        if (!is_array($b)) { self::journal($p, 400); return [400, ['ok' => false, 'err' => 'corps']]; }
+        try { list($code, $rep, $client) = $route === 'sauvegarde' ? self::sauvegarde($b) : self::restauration($b); }
+        catch (Throwable $e) { error_log('jawla-admin : ' . $e->getMessage()); self::journal($p, 500); return [500, ['ok' => false, 'err' => 'erreur']]; }
+        self::journal($p, $code);
+        if ($code !== 200) return [$code, $rep];
+        Db::write(function () use ($idem, $code, $rep, $route, $client) { Kv::set(self::kidem($idem), json_encode([$code, $rep])); self::journalAction($route, $client, $idem, $code); });
+        return [$code, $rep];
+    }
+    /** {espace|"tous", type?} : lance une sauvegarde (« auto » par défaut ; « manuelle » depuis le bouton de la console). */
+    private static function sauvegarde(array $b)
+    {
+        $esp = trim((string) (isset($b['espace']) ? $b['espace'] : '')); $type = (string) (isset($b['type']) ? $b['type'] : 'auto');
+        if ($esp === '' || !in_array($type, ['auto', 'manuelle'], true)) return [400, ['ok' => false, 'err' => 'corps'], $esp ?: '-'];
+        $tous = strtolower($esp) === 'tous'; $cibles = $tous ? array_map('strval', array_keys(Sauvegardes::espaces())) : [strtoupper($esp)];
+        if (!$tous && !isset(Sauvegardes::espaces()[$cibles[0]])) return [404, ['ok' => false, 'err' => 'espace'], $esp];
+        $faites = []; $echecs = [];
+        foreach ($cibles as $c) { try { $faites[] = Sauvegardes::creer($c, $type, 'console'); } catch (Throwable $e) { error_log('jawla-admin sauvegarde ' . $c . ' : ' . $e->getMessage()); $echecs[] = ['espace' => $c, 'err' => 'echec']; } }
+        if (!$faites) return [500, ['ok' => false, 'err' => 'echec', 'echecs' => $echecs], $esp];
+        return [200, ['ok' => true, 'sauvegardes' => $faites, 'echecs' => $echecs], $tous ? 'tous' : $cibles[0]];
+    }
+    /** {id, espace, confirme} : UN espace ; refus si le fichier n'appartient pas à l'espace cible (jamais entreprise ↔ éditeur). */
+    private static function restauration(array $b)
+    {
+        $id = (string) (isset($b['id']) ? $b['id'] : ''); $esp = strtoupper(trim((string) (isset($b['espace']) ? $b['espace'] : ''))); $conf = (string) (isset($b['confirme']) ? $b['confirme'] : '');
+        if ($id === '' || $esp === '' || $esp === 'TOUS' || $conf === '') return [400, ['ok' => false, 'err' => 'corps'], $esp ?: '-'];
+        try { $r = Sauvegardes::restaurer($id, $esp, $conf, 'console'); }
+        catch (SauvegardesErreur $e) {
+            $map = ['INTROUVABLE' => 404, 'ESPACE' => 409, 'ALTEREE' => 409, 'CONFIRMATION' => 400, 'SCHEMA' => 422];
+            return [isset($map[$e->errCode]) ? $map[$e->errCode] : 400, ['ok' => false, 'err' => strtolower($e->errCode)], $esp];
+        }
+        return [200, ['ok' => true, 'restauration' => ['espace' => $esp, 'id' => $id] + $r], $esp];
     }
 
     /** Statut réel appliqué par l'application (Tenants::checkLicense) : suspendu et licence expirée bloquent l'accès. */
@@ -205,6 +265,7 @@ class JawlaAdmin
         return $a;
     }
     /** Adresse publique du site (avec le / final) ; jamais celle de la route d'administration. */
+    public static function adresse() { return self::base(); }
     private static function base()
     {
         $u = isset(Db::$cfg['app_shell_url']) ? (string) Db::$cfg['app_shell_url'] : '';

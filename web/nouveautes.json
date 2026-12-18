@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.7",
+   "date": "2026-12-18",
+   "fr": [
+    "Vos données sont sauvegardées chaque nuit. Le gérant peut les télécharger ou les restaurer dans Réglages → Sauvegardes."
+   ],
+   "en": [
+    "Your data is backed up every night. The manager can download or restore it in Settings → Backups."
+   ],
+   "ar": [
+    "تُحفظ بياناتك كل ليلة. يمكن للمسير تحميلها أو استعادتها من الإعدادات ← النسخ الاحتياطية."
+   ]
+  },
+  {
    "version": "1.2.6",
    "date": "2026-12-12",
    "fr": [

@@ -3,6 +3,11 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.7', date: '2026-12-18', titre: 'Sauvegardes automatiques', points: [
+    'Vos données sont sauvegardées automatiquement chaque nuit (7 jours, puis la dernière de chaque mois pendant un an).',
+    '# Dans Réglages → Sauvegardes : sauvegarde à la demande, téléchargement et restauration de votre boutique.',
+    '§ Les sauvegardes sont déclenchées par la console JawlaDev ; fichiers chiffrés, restauration limitée à l\'espace d\'origine (jamais d\'une entreprise vers une autre ni vers l\'éditeur).'
+  ], pub: { fr: ['Vos données sont sauvegardées chaque nuit. Le gérant peut les télécharger ou les restaurer dans Réglages → Sauvegardes.'], en: ['Your data is backed up every night. The manager can download or restore it in Settings → Backups.'], ar: ['تُحفظ بياناتك كل ليلة. يمكن للمسير تحميلها أو استعادتها من الإعدادات ← النسخ الاحتياطية.'] } },
   { v: '1.2.6', date: '2026-12-12', titre: 'Installation de l\'application', points: [
     'Un bandeau « Installer Boutika » reste affiché tant que l\'application n\'est pas installée, avec la marche à suivre pour chaque navigateur (Chrome, Safari, Firefox).'
   ], pub: { fr: ['Un bandeau « Installer Boutika » reste affiché tant que l\'application n\'est pas installée, avec la marche à suivre pour votre navigateur.'], en: ['An “Install Boutika” banner stays visible until the app is installed, with the steps for your browser.'], ar: ['يبقى شريط «تثبيت بوتيكا» ظاهرًا ما دام التطبيق غير مثبّت، مع الخطوات الخاصة بمتصفحك.'] } },

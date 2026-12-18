@@ -25,6 +25,15 @@ Démonstration : `BOUTIKA_CONFIG=config.php php bin/seed-demo.php` crée l'édit
 
 Lecture seule, serveur à serveur : `GET /jawla-admin/v1/ping` et `GET /jawla-admin/v1/clients` (clients et licences des boutiques ; jamais de mot de passe, d'utilisateur ni de donnée métier). Chaque appel est signé (HMAC-SHA256 avec en-têtes `X-JD-Time`, `X-JD-Nonce`, `X-JD-Sig`, nonce à usage unique). La clé vient de la variable d'environnement `JAWLA_ADMIN_KEY` de l'hébergement (≥ 32 caractères : `openssl rand -base64 48`), ou à défaut de `jawla_admin_key` dans `config.php` sur le serveur ; **jamais dans le dépôt**. Sans clé, l'API répond 503. 30 appels par minute, journal des 100 derniers appels, aucune écriture dans les données. Code : `src/JawlaAdmin.php`, `jawla-admin/v1/`.
 
+### Sauvegardes (brique commune des applications multisites)
+La **console JawlaDev programme tout** (chaque nuit à minuit, heure d'Alger) : l'application ne programme rien. Routes signées (même clé, même signature, `X-JD-Idem` sur les POST) : `GET /jawla-admin/v1/sauvegardes`, `POST /sauvegarde` (`{espace|"tous", type}`), `GET /sauvegardes/<id>/fichier` (lien à usage unique de 5 minutes, `GET /telechargement/<jeton>`), `POST /restauration` (`{id, espace, confirme}`).
+- **Espace** = une boutique (portée `espace`) ou l'éditeur (`ADMIN`, portée `editeur`). La démonstration est exclue. Contenu = les lignes de l'espace (colonne `tenant_id`) ; jamais l'annuaire des clients, les demandes d'essai, les sessions ni la configuration.
+- Fichiers `.sbk` chiffrés (AES-256-GCM), dans `data/sauvegardes/<ESPACE>/` (hors du web) ; rotation 7 quotidiennes + la dernière de chaque mois (366 jours), 10 manuelles, « avant restauration » 30 jours.
+- **Restauration** : refusée si l'application, l'espace **ou la portée** du fichier ne sont pas ceux de la cible (jamais entreprise ↔ éditeur, jamais une autre entreprise), nom de l'espace à retaper, schéma plus récent refusé, sauvegarde « avant restauration » juste avant, un seul espace à la fois, en une transaction (tout ou rien), journal.
+- Dans l'application : **Réglages → Sauvegardes** (gérant : son espace) et **Console éditeur → Sauvegardes** (tous les espaces).
+- Installation : créer `php/data/` accessible en écriture par PHP (jamais écrasé par la publication) ; renseigner `base_url`, et de préférence la variable d'environnement `BOUTIKA_BACKUP_KEY` (≥ 32 caractères : `openssl rand -base64 48`) ; sans clé, une clé est générée dans `data/sauvegardes/.cle`. **Gardez la clé ailleurs aussi** : sans elle, les sauvegardes sont illisibles. Extension PHP `openssl` requise.
+- Code : `src/Sauvegardes.php` (cœur, copie exacte de `rayanem-dev/lib` → `sauvegardes/`, ne pas le modifier), `src/SauvegardesBoutika.php` (adaptateur), `src/JawlaAdmin.php` (routes). Tests : `tests/sauvegardes.test.js`.
+
 ## Sécurité
 
 - `config.php`, `src/`, `bin/`, `sql/` ne doivent jamais être servis : le `.htaccess` fourni les protège sous Apache ; sous nginx ajoutez `location ~ ^/(src|bin|sql)/ { deny all; } location = /config.php { deny all; }`. Mieux : placez `config.php` hors du dossier public et indiquez-le avec la variable d'environnement `BOUTIKA_CONFIG`.
