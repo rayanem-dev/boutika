@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.8', date: '2026-12-19', titre: 'Bouton « Installer »', points: [
+    'Un bouton « Installer » avec le logo de Boutika remplace la bande : un clic installe l\'application sur votre téléphone ou votre ordinateur (ou vous indique comment faire).'
+  ], pub: { fr: ['Un bouton « Installer » avec le logo de Boutika permet d\'installer l\'application en un clic, ou vous indique comment faire.'], en: ['An “Install” button with the Boutika logo installs the app in one click, or shows you how.'], ar: ['زر «تثبيت» بشعار بوتيكا يثبّت التطبيق بنقرة واحدة أو يوضح لك الطريقة.'] } },
   { v: '1.2.7', date: '2026-12-18', titre: 'Sauvegardes automatiques', points: [
     'Vos données sont sauvegardées automatiquement chaque nuit (7 jours, puis la dernière de chaque mois pendant un an).',
     '# Dans Réglages → Sauvegardes : sauvegarde à la demande, téléchargement et restauration de votre boutique.',

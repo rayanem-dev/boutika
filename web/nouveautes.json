@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.8",
+   "date": "2026-12-19",
+   "fr": [
+    "Un bouton « Installer » avec le logo de Boutika permet d'installer l'application en un clic, ou vous indique comment faire."
+   ],
+   "en": [
+    "An “Install” button with the Boutika logo installs the app in one click, or shows you how."
+   ],
+   "ar": [
+    "زر «تثبيت» بشعار بوتيكا يثبّت التطبيق بنقرة واحدة أو يوضح لك الطريقة."
+   ]
+  },
+  {
    "version": "1.2.7",
    "date": "2026-12-18",
    "fr": [

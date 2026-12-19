@@ -3,10 +3,11 @@
  *   - Chrome / Edge / Android : bouton natif (beforeinstallprompt)
  *   - iPhone / iPad (Safari)  : consigne « Partager → Sur l'écran d'accueil »
  *   - Autres (Firefox, Safari ordinateur, critères PWA non remplis, invitation déjà refusée) : repli « Menu du navigateur → Installer l'application »
- * Deux présentations :
- *   BoutonInstaller.monter({ cible: '#barre', langue: 'fr', serviceWorker: 'sw.js' })                    // petit bouton (portail JawlaDev)
- *   BoutonInstaller.monter({ mode: 'bandeau', nom: 'Sijil', icone: 'icon-192.png', serviceWorker: 'sw.js' }) // bande avec icône (Sijil / Siraj)
+ * Une seule présentation : la PASTILLE « Installer » (bouton arrondi, icône de l'application à la place de la flèche ↓, repli ↓ si `icone` absente ou illisible).
+ * Un clic : Chrome / Edge / Android = installation directe ; iPhone / iPad et autres navigateurs = infobulle avec la consigne. Pas de croix.
+ *   BoutonInstaller.monter({ cible: '#barre', icone: 'icon-192.png', langue: 'fr', serviceWorker: 'sw.js' })   // sans cible : pastille flottante en haut
  *   BoutonInstaller.maj({ langue: 'ar' })      // quand la langue change
+ * (`mode: 'bandeau'` / `'pastille'` / `'bouton'` sont acceptés : même rendu.)
  */
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.BoutonInstaller = factory(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
@@ -21,15 +22,13 @@
       ios: 'للتثبيت: اضغط على مشاركة ثم «إضافة إلى الشاشة الرئيسية».', menu: 'للتثبيت: قائمة المتصفح ثم «تثبيت التطبيق».',
       iosHtml: 'اضغط على <b>مشاركة</b> <span aria-hidden="true">⬆️</span> ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.', menuHtml: 'قائمة المتصفح <span aria-hidden="true">⋮</span> ← <b>«تثبيت التطبيق»</b>.' }
   };
-  var CSS = '.bi-btn{border:1px solid var(--bi-line,#DADFE8);background:var(--bi-bg,#fff);color:var(--bi-ink,#1B1D23);border-radius:999px;padding:7px 14px;font:600 .88rem system-ui,sans-serif;cursor:pointer}' +
-    '.bi-btn[hidden]{display:none}.bi-btn:hover{border-color:var(--bi-accent,#1B4575);color:var(--bi-accent,#1B4575)}' +
-    ':root[data-theme="dark"] .bi-btn{--bi-bg:#232733;--bi-ink:#E8EAF0;--bi-line:#3A4052}' +
-    '.bi-banner{display:none;align-items:center;gap:12px;margin:8px;padding:10px 12px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--bi-main,#16598D),var(--bi-accent2,#2FB5B4));box-shadow:0 2px 10px rgba(0,0,0,.18);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
-    '.bi-icon{width:40px;height:40px;border-radius:10px;background:#fff;flex:none}.bi-text{display:grid;gap:1px;flex:1;min-width:0}.bi-text strong{font-size:1rem}' +
-    '.bi-sub,.bi-hint{font-size:.85rem;opacity:.95}.bi-hint[hidden],.bi-sub[hidden]{display:none}' +
-    '.bi-banner .bi-go{flex:none;padding:9px 16px;border:0;border-radius:10px;background:#fff;color:var(--bi-main,#16598D);font:inherit;font-weight:700;cursor:pointer}.bi-banner .bi-go:hover{background:#f1fafa}.bi-banner .bi-go[hidden]{display:none}' +
-    '@media (max-width:640px){.bi-sub{display:none}}';
-  var etat = { langue: 'fr', t: null, btn: null, banniere: null, differe: null, ios: false, installee: false, opts: {}, rendre: null };
+  var CSS = '.bi-pill{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 14px 7px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:var(--bi-main,#16598D);color:#fff;font:600 .88rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.2)}' +
+    '.bi-pill[hidden]{display:none}.bi-pill:hover{background:var(--bi-accent2,#2FB5B4);border-color:#fff}.bi-pill:focus-visible{outline:2px solid var(--bi-accent2,#2FB5B4);outline-offset:2px}' +
+    '.bi-ico{width:22px;height:22px;border-radius:50%;background:#fff;object-fit:cover;flex:none}.bi-arrow{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.2);flex:none;font-size:.95rem;line-height:1}' +
+    ':root[data-theme="dark"] .bi-pill{background:var(--bi-main,#1F6FB0);border-color:rgba(255,255,255,.28)}' +
+    '.bi-tip{position:fixed;z-index:60;max-width:min(300px,calc(100vw - 24px));padding:12px 14px;border-radius:12px;background:#fff;color:#1B1D23;border:1px solid #DADFE8;box-shadow:0 6px 24px rgba(0,0,0,.25);font:.9rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+    '.bi-tip[hidden]{display:none}.bi-tip svg{vertical-align:middle;width:1.2em;height:1.2em;margin:0 2px}:root[data-theme="dark"] .bi-tip{background:#232733;color:#E8EAF0;border-color:#3A4052}';
+  var etat = { langue: 'fr', t: null, btn: null, tip: null, differe: null, ios: false, installee: false, opts: {}, rendre: null };
 
   function texte(cle, arg) {
     var perso = etat.opts.libelles && etat.opts.libelles[etat.langue] && etat.opts.libelles[etat.langue][cle];
@@ -47,50 +46,52 @@
   function consigne() { return etat.ios ? 'ios' : 'menu'; }
   function installerOuConsigne(sim) {
     if (etat.differe) { var d = etat.differe; d.prompt(); Promise.resolve(d.userChoice).then(function () { etat.differe = null; if (!sim && etat.cacher) etat.cacher(); else if (etat.rendre) etat.rendre(); }); }
-    else if (etat.mode !== 'bandeau') alert(texte(consigne()));
   }
 
-  // Petit bouton (portail JawlaDev)
-  function monterBouton(opts, sim) {
+  var PARTAGER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+  // Pastille « Installer » (tous les modes : bouton, bandeau, pastille) : icône de l'application (opts.icone, repli ↓), un seul clic.
+  function monterPastille(opts, sim) {
+    var nom = opts.nom || document.title || 'l’application';
     var cible = typeof opts.cible === 'string' ? document.querySelector(opts.cible) : opts.cible;
-    var btn = el('button', 'bi-btn'); btn.type = 'button'; btn.hidden = true;
+    var btn = el('button', 'bi-pill'); btn.type = 'button'; btn.hidden = true;
+    var ico = el('span', 'bi-ico-zone'); ico.style.display = 'inline-flex'; var lib = el('span'); btn.appendChild(ico); btn.appendChild(lib);
+    function fleche() { ico.textContent = ''; ico.appendChild(el('span', 'bi-arrow', '↓')); ico.firstChild.setAttribute('aria-hidden', 'true'); }
+    if (opts.icone) { var im = el('img', 'bi-ico'); im.alt = ''; im.onerror = fleche; im.src = opts.icone; ico.appendChild(im); } else fleche();
     if (cible) cible.appendChild(btn); else { btn.style.cssText = 'position:fixed;top:12px;inset-inline-end:12px;z-index:50'; document.body.appendChild(btn); }
-    etat.btn = btn; etat.cacher = function () { btn.hidden = true; };
-    etat.rendre = function () { btn.textContent = '⤓ ' + texte('installer'); btn.title = etat.differe ? '' : texte(consigne()); btn.hidden = etat.installee && !opts.forcer; };
-    btn.addEventListener('click', function () { installerOuConsigne(sim); });
-    return btn;
-  }
-
-  // Bande avec icône (Sijil / Siraj) : pas de croix : toujours visible tant que non installée
-  function monterBandeau(opts, sim) {
-        var nom = opts.nom || document.title || 'l’application';
-    var b = el('div', 'bi-banner'); b.setAttribute('role', 'region');
-    if (opts.icone) { var im = el('img', 'bi-icon'); im.src = opts.icone; im.alt = ''; b.appendChild(im); }
-    var tx = el('div', 'bi-text'); var titre = el('strong'); var sub = el('span', 'bi-sub'); var hint = el('span', 'bi-hint');
-    tx.appendChild(titre); tx.appendChild(sub); tx.appendChild(hint); b.appendChild(tx);
-    var go = el('button', 'bi-go'); go.type = 'button';
-    b.appendChild(go);
-    var cible = typeof opts.cible === 'string' ? document.querySelector(opts.cible) : opts.cible;
-    if (cible) cible.appendChild(b); else document.body.insertBefore(b, document.body.firstChild);
-    etat.banniere = b; etat.mode = 'bandeau';
-    etat.cacher = function () { b.style.display = 'none'; };
+    var tip = el('div', 'bi-tip'); tip.setAttribute('role', 'dialog'); tip.hidden = true; document.body.appendChild(tip);
+    etat.btn = btn; etat.tip = tip; etat.mode = opts.mode || 'bouton';
+    function fermer() { tip.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function placer() {
+      var r = btn.getBoundingClientRect(); tip.hidden = false; var w = tip.offsetWidth; var rtl = etat.langue === 'ar';
+      var gauche = rtl ? r.right - w : r.left; gauche = Math.max(12, Math.min(gauche, document.documentElement.clientWidth - w - 12));
+      tip.style.top = Math.min(r.bottom + 8, window.innerHeight - tip.offsetHeight - 8) + 'px'; tip.style.left = gauche + 'px';
+    }
+    etat.cacher = function () { btn.hidden = true; fermer(); };
     etat.rendre = function () {
-      b.dir = etat.langue === 'ar' ? 'rtl' : ''; b.setAttribute('aria-label', texte('titre', nom));
-      titre.textContent = texte('titre', nom); go.textContent = texte('installer');
-      if (etat.differe) { sub.textContent = texte('sous'); sub.hidden = false; hint.hidden = true; go.hidden = false; }
-      else { var k = consigne() + 'Html'; hint.innerHTML = (opts.libelles && opts.libelles[etat.langue] && opts.libelles[etat.langue][k]) || texte(k); hint.hidden = false; sub.hidden = true; go.hidden = true; }
-      b.style.display = (etat.installee && !opts.forcer) ? 'none' : 'flex';
+      lib.textContent = texte('installer'); btn.setAttribute('aria-label', texte('titre', nom)); tip.dir = btn.dir = etat.langue === 'ar' ? 'rtl' : '';
+      var k = consigne() + 'Html'; tip.innerHTML = (opts.libelles && opts.libelles[etat.langue] && opts.libelles[etat.langue][k]) || texte(k);
+      if (etat.ios) tip.innerHTML = tip.innerHTML.replace('<span aria-hidden="true">⬆️</span>', PARTAGER);
+      btn.title = etat.differe ? texte('sous') : '';
+      btn.hidden = etat.installee && !opts.forcer; if (btn.hidden) fermer();
     };
-    go.addEventListener('click', function () { installerOuConsigne(sim); });
-    return b;
+    btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (etat.differe) { installerOuConsigne(sim); return; }
+      if (tip.hidden) { placer(); btn.setAttribute('aria-expanded', 'true'); } else fermer();
+    });
+    document.addEventListener('click', function (ev) { if (!tip.hidden && !tip.contains(ev.target)) fermer(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermer(); });
+    window.addEventListener('resize', function () { if (!tip.hidden) placer(); });
+    return btn;
   }
 
   // opts.simuler (démo / tests) : 'chrome' | 'iphone' | 'firefox' | 'installee'
   function monter(opts) {
     opts = opts || {}; etat.opts = opts; etat.langue = opts.langue || (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase(); if (!TEXTES[etat.langue]) etat.langue = 'fr'; etat.t = opts.t || null; style();
-    var sim = opts.simuler || ''; etat.mode = opts.mode === 'bandeau' ? 'bandeau' : 'bouton';
+    var sim = opts.simuler || '';
     detecter(sim);
-    var el1 = etat.mode === 'bandeau' ? monterBandeau(opts, sim) : monterBouton(opts, sim);
+    var el1 = monterPastille(opts, sim);
     etat.rendre();
     // Chrome / Edge / Android : le bouton natif remplace le repli dès que le navigateur l'annonce.
     function natif(e) { etat.differe = e; etat.rendre(); }

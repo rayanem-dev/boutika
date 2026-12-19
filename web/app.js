@@ -52,7 +52,7 @@ function Shell(path) {
     items.filter(function (n) { return !OWNER_NAV.some(function (o) { return o[0] === n[0]; }); }).map(link),
     S.owner ? [h('div', { class: 'navgroup' }, tr('Console éditeur')), OWNER_NAV.map(link)] : null);
   var ent = typeof entSelect === 'function' ? entSelect() : null;
-  var top = h('header', { class: 'top' }, h('img', { class: 'brand-m', src: 'logo.svg', alt: '' }), h('h1', null, title), ent, h('a', { class: 'helpbtn' + (path === '/aide' ? ' on' : ''), href: '#/aide', title: tr('Aide'), 'aria-label': tr('Aide'), onclick: navClick('/aide') }, '?'),
+  var top = h('header', { class: 'top' }, h('img', { class: 'brand-m', src: 'logo.svg', alt: '' }), h('h1', null, title), ent, S.installBtn || null, h('a', { class: 'helpbtn' + (path === '/aide' ? ' on' : ''), href: '#/aide', title: tr('Aide'), 'aria-label': tr('Aide'), onclick: navClick('/aide') }, '?'),
     h('button', { class: 'who ghost', type: 'button', 'aria-label': tr('Mon compte'), onclick: compteBox }, h('span', { class: 'nm muted' }, S.me.params.prestataire_nom || ''), h('span', { class: 'avatar' }, initials(S.user.nom))));
   var banner = S.back ? h('div', { class: 'banner' }, '🛟 ' + trf('Support : vous êtes dans l’espace de {nom}', { nom: S.back.societe }), h('button', { class: 'sm', type: 'button', onclick: function () { enterClient('', ''); } }, tr('Retour à l’administration'))) : null;
   var page = ROUTES[path] ? ROUTES[path]() : empty('🤔', 'Page introuvable');
@@ -103,7 +103,7 @@ function Public(path) {
   var inv = /^\/invitation\/([a-f0-9]{48})$/.exec(path);
   if (inv) return h('div', { class: 'landing' }, h('div', { class: 'wrap', style: 'padding-top:20px' }, h('button', { class: 'sm', onclick: function () { go('/'); } }, '← ' + tr('Retour')), InvitationPage(inv[1])));
   if (PAGES_PUBLIQUES[path]) return h('div', { class: 'landing' }, h('div', { class: 'wrap', style: 'padding-top:20px' }, h('button', { class: 'sm', onclick: function () { go('/'); } }, '← ' + tr('Retour')), PAGES_PUBLIQUES[path]()));
-  var info = S.info;
+  var info = S.info; var barre = h('div', { class: 'row', style: 'justify-content:flex-end;padding:12px 16px 0' }, S.installBtn || null);
   var hero = h('section', { class: 'hero' }, h('img', { class: 'logo', src: 'logo.svg', alt: 'Boutika' }), h('h1', null, h('b', null, 'Boutika')), h('p', { class: 'lead' }, tr('La gestion de votre commerce, simple et belle : caisse, stock, livraison et chiffres.')),
     h('div', { class: 'pill-row', style: 'justify-content:center;margin-top:12px;flex-wrap:wrap' }, MODELES_PUB.map(function (m) { return h('span', { class: 'badge', style: 'font-size:.9rem;padding:5px 14px' }, m[0] + ' ' + tr(m[1])); })));
   var body = [];
@@ -114,7 +114,7 @@ function Public(path) {
     body.push(asyncBlock(function () { return call('entreprises').then(function (r) { return r.entreprises.length ? h('section', { class: 'card' }, h('h2', null, tr('Ils nous font confiance')), h('div', { class: 'bar' }, r.entreprises.map(function (e) { return h('span', { class: 'badge' }, e.nom); }))) : h('span'); }); }));
     body.push(EssaiCard());
   }
-  return h('div', { class: 'landing' }, hero, h('div', { class: 'wrap' }, body));
+  return h('div', { class: 'landing' }, barre, hero, h('div', { class: 'wrap' }, body));
 }
 function InstallCard() {
   var f = { email: '', password: '', nom: '', cle: '' }; var box = msgBox(); var btn = h('button', { class: 'primary big', type: 'submit' }, tr('Installer'));
@@ -168,7 +168,7 @@ function montePied() {
     copyrightLien: { texte: 'JawlaDev', href: 'https://jawladev.com/' }, liens: [{ label: 'Confidentialité', href: '#/charte' }], actualiser: function () { S.verCheck = null; boot(); },
     langues: [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']], langue: devineLangue(), surLangue: function (c) { setLang(c); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: c }); }, cle: 'boutika', t: tr });
   S.lang = BasDePage.langue(); document.documentElement.lang = S.lang; BasDePage.maj({});
-  BoutonInstaller.monter({ mode: 'bandeau', nom: 'Boutika', icone: 'icons/icon-192.png', langue: S.lang, serviceWorker: 'sw.js' });   // bande en haut, visible tant que l'application n'est pas installée
+  S.installBtn = BoutonInstaller.monter({ nom: 'Boutika', icone: 'icons/icon-192.png', langue: S.lang, serviceWorker: 'sw.js', cible: h('span') });   // pastille « Installer » : placée dans la barre du haut ou en tête de l'accueil, visible tant que l'application n'est pas installée
 }
 function render() {
   var root = document.getElementById('root'); if (!root) return;

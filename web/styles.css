@@ -146,3 +146,6 @@ label.inline { display: flex; align-items: center; gap: 8px; font-weight: 500; c
 
 /* Bandeau « Installer » (boutoninstaller) aux couleurs de Boutika */
 :root { --bi-main: #3F7D1E; --bi-accent2: #6AAE3A; }
+
+/* Barre du haut étroite : la pastille « Installer » ne doit pas pousser le compte hors de l'écran */
+@media (max-width: 480px) { header.top select { max-width: 96px; } header.top .bi-pill { padding-inline: 10px; font-size: .85rem; flex: none; } header.top .who .nm { display: none; } }
