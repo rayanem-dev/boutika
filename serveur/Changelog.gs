@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.10', date: '2026-12-20', titre: 'Décor de fête plus présent', points: [
+    'Le décor de fête reste visible une fois connecté : guirlande, une ligne de vœux et une neige ou des étoiles très légères, sans gêner la caisse ni la gestion.'
+  ], pub: { fr: ['Le décor de fête reste visible une fois connecté, avec une ligne de vœux, sans gêner la caisse.'], en: ['The festive decoration stays visible once signed in, with a line of greetings, without getting in the way of the till.'], ar: ['يبقى ديكور المناسبات ظاهرًا بعد تسجيل الدخول مع سطر تهانٍ، دون إزعاج الصندوق.'] } },
   { v: '1.2.9', date: '2026-12-20', titre: 'Décor de fête', points: [
     'Un décor discret apparaît lors des fêtes (fin d\'année, Ramadan, Aïd, fêtes nationales) : guirlande, vœux et, sur la page d\'accueil, neige légère ou étoiles. Une fois connecté, il reste très sobre pour ne pas gêner la caisse.'
   ], pub: { fr: ['Un décor discret apparaît lors des fêtes, avec des vœux ; il reste très sobre une fois connecté.'], en: ['A discreet festive decoration appears during holidays, with greetings; it stays very subtle once you are signed in.'], ar: ['يظهر ديكور هادئ في المناسبات مع تهانٍ، ويبقى بسيطًا جدًا بعد تسجيل الدخول.'] } },

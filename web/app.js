@@ -175,7 +175,7 @@ function monteTheme() {
   if (!window.ThemeDynamique) return;
   var mode = S.user ? 'travail' : 'accueil', ent = S.user ? document.querySelector('header.top') : null;
   if (S.themeMode === mode && S.themeEnt === ent) return; S.themeMode = mode; S.themeEnt = ent;   // l'en-tête est reconstruit à chaque écran : on repose le décor dessus
-  ThemeDynamique.monter({ langue: S.lang, mode: mode, entete: S.user ? 'header.top' : '', theme: { a: 'var(--accent)', z: 4 } });
+  ThemeDynamique.monter({ langue: S.lang, mode: mode, entete: S.user ? 'header.top' : '', cadres: S.user ? '.pos .cart, .kpi' : '', theme: { a: 'var(--accent)', z: 4 } });
 }
 function render() {
   var root = document.getElementById('root'); if (!root) return;
