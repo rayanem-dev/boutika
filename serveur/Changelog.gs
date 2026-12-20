@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.9', date: '2026-12-20', titre: 'Décor de fête', points: [
+    'Un décor discret apparaît lors des fêtes (fin d\'année, Ramadan, Aïd, fêtes nationales) : guirlande, vœux et, sur la page d\'accueil, neige légère ou étoiles. Une fois connecté, il reste très sobre pour ne pas gêner la caisse.'
+  ], pub: { fr: ['Un décor discret apparaît lors des fêtes, avec des vœux ; il reste très sobre une fois connecté.'], en: ['A discreet festive decoration appears during holidays, with greetings; it stays very subtle once you are signed in.'], ar: ['يظهر ديكور هادئ في المناسبات مع تهانٍ، ويبقى بسيطًا جدًا بعد تسجيل الدخول.'] } },
   { v: '1.2.8', date: '2026-12-19', titre: 'Bouton « Installer »', points: [
     'Un bouton « Installer » avec le logo de Boutika remplace la bande : un clic installe l\'application sur votre téléphone ou votre ordinateur (ou vous indique comment faire).'
   ], pub: { fr: ['Un bouton « Installer » avec le logo de Boutika permet d\'installer l\'application en un clic, ou vous indique comment faire.'], en: ['An “Install” button with the Boutika logo installs the app in one click, or shows you how.'], ar: ['زر «تثبيت» بشعار بوتيكا يثبّت التطبيق بنقرة واحدة أو يوضح لك الطريقة.'] } },

@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.9",
+   "date": "2026-12-20",
+   "fr": [
+    "Un décor discret apparaît lors des fêtes, avec des vœux ; il reste très sobre une fois connecté."
+   ],
+   "en": [
+    "A discreet festive decoration appears during holidays, with greetings; it stays very subtle once you are signed in."
+   ],
+   "ar": [
+    "يظهر ديكور هادئ في المناسبات مع تهانٍ، ويبقى بسيطًا جدًا بعد تسجيل الدخول."
+   ]
+  },
+  {
    "version": "1.2.8",
    "date": "2026-12-19",
    "fr": [

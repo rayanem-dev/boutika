@@ -32,7 +32,7 @@ test('l\'anglais et l\'arabe ont exactement les mêmes clés', () => {
 test('les briques de lib sont recopiées telles quelles (seule la marque change)', { skip: !fs.existsSync('/home/user/lib') }, () => {
   const lib = '/home/user/lib'; const marque = (s) => s.replace(/Sijil/g, 'Boutika').replace(/classeur vierge/g, 'espace vierge');
   [['comptespreme/serveur/Tenants.gs', 'serveur/Tenants.gs'], ['comptespreme/serveur/Prospects.gs', 'serveur/Prospects.gs'], ['comptespreme/interface/comptespreme.js', 'web/lib/comptespreme.js']].forEach(([a, b]) => assert.strictEqual(fs.readFileSync(path.join(racine, b), 'utf8'), marque(fs.readFileSync(path.join(lib, a), 'utf8')), b));
-  [['basdepage/basdepage.js', 'web/lib/basdepage.js'], ['boutoninstaller/boutoninstaller.js', 'web/lib/boutoninstaller.js'], ['boutoninstaller/sw.js', 'web/sw.js'], ['blocversion/blocversion.js', 'web/lib/blocversion.js']].forEach(([a, b]) => assert.strictEqual(fs.readFileSync(path.join(racine, b), 'utf8'), fs.readFileSync(path.join(lib, a), 'utf8'), b));
+  [['basdepage/basdepage.js', 'web/lib/basdepage.js'], ['boutoninstaller/boutoninstaller.js', 'web/lib/boutoninstaller.js'], ['boutoninstaller/sw.js', 'web/sw.js'], ['blocversion/blocversion.js', 'web/lib/blocversion.js'], ['themedynamique/themedynamique.js', 'web/lib/themedynamique.js'], ['themedynamique/themedynamique.css', 'web/lib/themedynamique.css']].forEach(([a, b]) => assert.strictEqual(fs.readFileSync(path.join(racine, b), 'utf8'), fs.readFileSync(path.join(lib, a), 'utf8'), b));
   assert.match(fs.readFileSync(path.join(racine, 'serveur', 'Tenants.gs'), 'utf8'), /requireOwner\(user\)/);
 });
 

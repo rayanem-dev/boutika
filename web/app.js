@@ -70,7 +70,7 @@ function plusBox(items, path) {
     h('button', { class: 'item click', type: 'button', style: 'text-align:start', onclick: function () { m.close(); compteBox(); } }, h('span', { class: 'ico' }, '👤'), h('div', { class: 'main' }, h('b', null, tr('Mon compte')))));
   // Langue et thème (sur téléphone, les boutons flottants de basdepage sont masqués : ils gênaient la barre du bas)
   var lang = h('select', { 'aria-label': tr('Langue') }, [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']].map(function (l) { return h('option', { value: l[0] }, l[1]); })); lang.value = S.lang;
-  lang.onchange = function () { BasDePage.langue(lang.value); m.close(); setLang(lang.value); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: lang.value }); };
+  lang.onchange = function () { BasDePage.langue(lang.value); m.close(); setLang(lang.value); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: lang.value }); if (window.ThemeDynamique) ThemeDynamique.maj({ langue: lang.value }); };
   var theme = h('button', { type: 'button', onclick: function () { BasDePage.theme(BasDePage.theme() === 'dark' ? 'light' : 'dark'); theme.textContent = BasDePage.theme() === 'dark' ? '☀️ ' + tr('Mode clair') : '🌙 ' + tr('Mode sombre'); } }, BasDePage.theme() === 'dark' ? '☀️ ' + tr('Mode clair') : '🌙 ' + tr('Mode sombre'));
   m = modal('Menu', h('div', { class: 'stack' }, list, h('div', { class: 'card compact stack' }, h('b', null, tr('Préférences')), h('div', { class: 'row' }, field('Langue', lang), h('div', { class: 'auto', style: 'align-self:flex-end' }, theme)))));
 }
@@ -166,9 +166,16 @@ function montePied() {
   if (S.footerMounted || !S.info) return; S.footerMounted = true;
   BasDePage.monter({ cible: '#pied', nom: 'Boutika', version: S.info.version, versionLien: '#/nouveautes', comparer: { urlSite: (S.info.shell || '') + 'version.json' }, copyright: S.info.copyright || '© 2026 JawlaDev — Tous droits réservés',
     copyrightLien: { texte: 'JawlaDev', href: 'https://jawladev.com/' }, liens: [{ label: 'Confidentialité', href: '#/charte' }], actualiser: function () { S.verCheck = null; boot(); },
-    langues: [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']], langue: devineLangue(), surLangue: function (c) { setLang(c); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: c }); }, cle: 'boutika', t: tr });
+    langues: [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']], langue: devineLangue(), surLangue: function (c) { setLang(c); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: c }); if (window.ThemeDynamique) ThemeDynamique.maj({ langue: c }); }, cle: 'boutika', t: tr });
   S.lang = BasDePage.langue(); document.documentElement.lang = S.lang; BasDePage.maj({});
   S.installBtn = BoutonInstaller.monter({ nom: 'Boutika', icone: 'icons/icon-192.png', langue: S.lang, serviceWorker: 'sw.js', cible: h('span') });   // pastille « Installer » : placée dans la barre du haut ou en tête de l'accueil, visible tant que l'application n'est pas installée
+}
+/* Thème saisonnier (brique themedynamique) : décor complet sur l'accueil public et la connexion, version discrète « travail » une fois connecté (caisse, gestion) */
+function monteTheme() {
+  if (!window.ThemeDynamique) return;
+  var mode = S.user ? 'travail' : 'accueil', ent = S.user ? document.querySelector('header.top') : null;
+  if (S.themeMode === mode && S.themeEnt === ent) return; S.themeMode = mode; S.themeEnt = ent;   // l'en-tête est reconstruit à chaque écran : on repose le décor dessus
+  ThemeDynamique.monter({ langue: S.lang, mode: mode, entete: S.user ? 'header.top' : '', theme: { a: 'var(--accent)', z: 4 } });
 }
 function render() {
   var root = document.getElementById('root'); if (!root) return;
@@ -178,6 +185,7 @@ function render() {
   if (S.user && !routeOk(path)) { path = role() === 'livreur' ? '/livraisons' : '/'; if (currentPath() !== path) { history.replaceState(null, '', '#' + path); } }
   S.path = path; window.scrollTo(0, 0);
   root.replaceChildren(S.user ? Shell(path) : Public(path));
+  monteTheme();
   document.title = (S.user ? tr(titleFor(path)) + ' · ' : '') + 'Boutika';
 }
 function setMe(me) { S.me = me; S.user = me.user; S.owner = !!me.owner; S.clientsFetched = false; }
