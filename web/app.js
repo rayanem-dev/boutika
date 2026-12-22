@@ -146,12 +146,19 @@ function CharteHtml() {
 
 /* ---------- Démarrage ---------- */
 function devineLangue() { var l = String(navigator.language || 'fr').slice(0, 2); return l === 'ar' || l === 'en' ? l : 'fr'; }
+/* Assistant Naïm (brique lib/naim, base = naim-kb.json de cette application) : en bas à gauche sur téléphone ; sur ordinateur, à droite (les réglages de langue et de thème de basdepage occupent le bas à gauche) */
+function monteNaim() {
+  if (!window.Naim) return; var mq = window.matchMedia ? window.matchMedia('(min-width: 861px)') : null;
+  var pose = function () { Naim.detruire(); Naim.monter({ app: 'boutika', position: mq && mq.matches ? 'droite' : 'gauche' }); };
+  pose(); if (mq && mq.addEventListener) mq.addEventListener('change', pose);
+}
 function montePied() {
   if (S.footerMounted || !S.info) return; S.footerMounted = true;
   BasDePage.monter({ cible: '#pied', nom: 'Boutika', version: S.info.version, versionLien: '#/nouveautes', comparer: { urlSite: (S.info.shell || '') + 'version.json' }, copyright: S.info.copyright || '© 2026 JawlaDev — Tous droits réservés',
     copyrightLien: { texte: 'JawlaDev', href: 'https://jawladev.com/' }, liens: [{ label: 'Confidentialité', href: '#/charte' }], actualiser: function () { S.verCheck = null; boot(); },
     langues: [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']], langue: devineLangue(), surLangue: function (c) { setLang(c); if (window.BoutonInstaller) BoutonInstaller.maj({ langue: c }); if (window.ThemeDynamique) ThemeDynamique.maj({ langue: c }); }, cle: 'boutika', t: tr });
   S.lang = BasDePage.langue(); document.documentElement.lang = S.lang; BasDePage.maj({});
+  monteNaim();
   S.installBtn = BoutonInstaller.monter({ nom: 'Boutika', icone: 'icons/icon-192.png', langue: S.lang, serviceWorker: 'sw.js', cible: h('span') });   // pastille « Installer » : placée dans la barre du haut ou en tête de l'accueil, visible tant que l'application n'est pas installée
 }
 /* Thème saisonnier (brique themedynamique) : décor complet sur l'accueil public et la connexion, version discrète « travail » une fois connecté (caisse, gestion) */

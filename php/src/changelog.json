@@ -1,5 +1,24 @@
 [
  {
+  "v": "1.2.15",
+  "date": "2026-12-23",
+  "titre": "Assistant Naïm",
+  "points": [
+   "Un bouton rond en bas à gauche ouvre Naïm, l'assistant qui répond à vos questions sur l'utilisation de Boutika en s'appuyant sur l'aide."
+  ],
+  "pub": {
+   "fr": [
+    "Un nouvel assistant, Naïm, répond à vos questions sur l'utilisation de Boutika grâce à un bouton en bas à gauche."
+   ],
+   "en": [
+    "A new assistant, Naïm, answers your questions about using Boutika from a button at the bottom left."
+   ],
+   "ar": [
+    "مساعد جديد اسمه نعيم يجيب عن أسئلتك حول استخدام بوتيكا عبر زر في أسفل اليسار."
+   ]
+  }
+ },
+ {
   "v": "1.2.14",
   "date": "2026-12-22",
   "titre": "Aide reliée à l'assistant Naïm",

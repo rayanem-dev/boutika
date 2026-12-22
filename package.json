@@ -1,6 +1,6 @@
 {
   "name": "boutika",
-  "version": "1.2.14",
+  "version": "1.2.15",
   "private": true,
   "description": "Boutika — gestion universelle de commerce (kiosque, cosmétique, alimentation) : caisse, stock, livraison, multi-boutiques. PWA + Google Apps Script.",
   "scripts": {

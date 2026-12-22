@@ -95,7 +95,11 @@ label.inline { display: flex; align-items: center; gap: 8px; font-weight: 500; c
   .who .nm { display: none; } .entsel { max-width: 120px; }
   .has-tabbar .bdp-prefs { display: none !important; }
   .has-tabbar .top h1 { font-size: 1.05rem; }
+  /* Assistant Naïm (brique lib/naim, en bas à gauche) : au-dessus de la barre du bas, et du bouton « Panier » de la caisse */
+  .has-tabbar .naim-racine { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .has-tabbar:has(.cartbtn) .naim-racine { bottom: calc(138px + env(safe-area-inset-bottom, 0px)); }
 }
+@media (max-width: 520px) { .landing { padding-bottom: 76px; } }
 
 /* Fenêtres et messages */
 .overlay { position: fixed; inset: 0; background: rgba(10, 20, 10, .5); z-index: 60; display: grid; place-items: center; padding: 12px; animation: fade .15s; } @keyframes fade { from { opacity: 0; } }
