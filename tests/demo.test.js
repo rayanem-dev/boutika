@@ -15,4 +15,9 @@ if (process.env.BOUTIKA_BACKEND !== 'php') { test('démo en un clic : version PH
     assert.ok(ok(call(g.token, 'livraisons', {})) !== null);
     fail(call(null, 'login', 'demo', 'autre', ''), /incorrect|requis/);
   });
+  test('plus de demande d\'essai publique : « prospect » est refusé (RPC et GET), aucune fiche créée', () => {
+    fail(call(null, 'prospect', { societe: 'Robot', nom: 'N', email: 'r@r.fr' }), /inconnue/);
+    const b64 = Buffer.from(JSON.stringify({ societe: 'Robot', email: 'r@r.fr' })).toString('base64').replace(/\+/g, '-').replace(/\//g, '_');
+    assert.strictEqual(app.get({ prospect: b64 }).ok, false);
+  });
 }

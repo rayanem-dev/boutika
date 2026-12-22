@@ -39,6 +39,7 @@ function creerPhp() {
     backend: 'php', dossier, ctl,
     call: (token, fn, ...args) => ctl({ op: 'rpc', token, fn, args }),
     get: (q) => ctl({ op: 'get', q }),
+    depotProspect: (fiche) => ctl({ op: 'prospectSeed', fiche }),   // le dépôt public n'existe plus côté PHP : on passe par le code serveur
     install: (email, password, nom) => ctl({ op: 'install', email, password, nom }),
     setParams: (params) => ctl({ op: 'setParams', params }), setProp: (k, v) => ctl({ op: 'setProp', k, v }),
     clearLimits: () => ctl({ op: 'clearLimits' }), mails: () => ctl({ op: 'mails' }), clearMails: () => ctl({ op: 'clearMails' }),

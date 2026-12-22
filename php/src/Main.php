@@ -18,7 +18,7 @@ class Main
     {
         Store::setTenant(1, '');
         $pub = self::publicFns();
-        if (isset($pub[$fn])) { $f = $pub[$fn]; return $fn === 'prospect' ? Db::write(function () use ($f, $a) { return $f($a); }) : $f($a); }
+        if (isset($pub[$fn])) { $f = $pub[$fn]; return $f($a); }
         $h = self::handlers();
         if (!isset($h[$fn])) throw httpErr_('Fonction inconnue : ' . $fn);
         $hd = $h[$fn];
@@ -50,7 +50,6 @@ class Main
                 Setup::install(email_(arg_($a, 0)), (string) arg_($a, 1), clip_(arg_($a, 2), 80)); Kv::set('OWNER_EMAILS', email_(arg_($a, 0)));
                 return ['ok' => true];
             },
-            'prospect' => function ($a) { return Prospects::soumettre(arg_($a, 0)); },
             'invitationInfo' => function ($a) { return JawlaAdmin::invitationInfo(arg_($a, 0, '')); },
             'invitationAccepter' => function ($a) { return JawlaAdmin::invitationAccepter(arg_($a, 0, ''), arg_($a, 1, '')); },
             'entreprises' => function ($a) { return ['entreprises' => Tenants::vitrine()]; },
@@ -203,7 +202,6 @@ class Main
             if (array_key_exists('ping', $q)) return ['ok' => true, 'version' => Cfg::VERSION];
             if (array_key_exists('resolve', $q)) { $r = Tenants::resolve($q['resolve']); return ['ok' => true, 'nom' => $r['nom'], 'exec_url' => $r['exec_url']]; }
             if (array_key_exists('entreprises', $q)) return ['ok' => true, 'entreprises' => Tenants::vitrine()];
-            if (!empty($q['prospect'])) return Db::write(function () use ($q) { return Prospects::soumettre(json_decode(base64_decode(strtr($q['prospect'], '-_', '+/')), true)); });
         } catch (HttpErr $e) { return ['ok' => false, 'error' => $e->getMessage()]; }
         catch (Throwable $e) { error_log('Boutika get : ' . $e); return ['ok' => false, 'error' => 'Erreur du serveur']; }
         return ['ok' => false, 'error' => 'Requête inconnue'];

@@ -2,6 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { creer } = require('./aide');
 const app = creer(); const { call, ok, fail, get, b64 } = app; const T = {};
+// Apps Script (gelé) : dépôt public par GET ; PHP : plus de dépôt public (1.2.12), on dépose par le code serveur
+const depot = (o) => (app.backend === 'php' ? app.depotProspect(o) : get({ prospect: b64(o) }));
 
 test('installation : clé obligatoire, un seul compte éditeur', () => {
   assert.strictEqual(ok(call(null, 'appInfo')).installe, false);
@@ -71,12 +73,14 @@ test('sondes publiques : ping, resolve, vitrine, demande d\'essai', () => {
   assert.deepStrictEqual(get({ entreprises: '' }).entreprises, []);
   ok(call(T.owner, 'clientUpdate', 'BETA', { vitrine: true }));
   assert.deepStrictEqual(get({ entreprises: '' }).entreprises, [{ code: 'BETA', nom: 'KIOSQUE BETA' }]);
-  assert.strictEqual(get({ prospect: b64({ societe: 'X', email: 'a@b.fr' }) }).ok, false);
-  assert.strictEqual(get({ prospect: b64({ societe: 'Robot', email: 'r@r.fr', site: 'http://spam' }) }).ok, true);
+  if (app.backend === 'php') { fail(call(null, 'prospect', { societe: 'Robot', email: 'r@r.fr' }), /inconnue/); assert.strictEqual(get({ prospect: b64({ societe: 'Robot', email: 'r@r.fr' }) }).ok, false); }
+  assert.strictEqual(ok(call(T.owner, 'prospects')).length, 0, 'aucune fiche créée par les appels publics');
+  assert.strictEqual(depot({ societe: 'X', email: 'a@b.fr' }).ok, false);
+  assert.strictEqual(depot({ societe: 'Robot', email: 'r@r.fr', site: 'http://spam' }).ok, true);
   assert.strictEqual(ok(call(T.owner, 'prospects')).length, 0, 'champ piège : non enregistré');
   ok(call(T.owner, 'editeurContactSave', { nom: 'Éditeur', email: 'contact@editeur.dz', tel: '0555' })); app.clearMails();
-  assert.strictEqual(get({ prospect: b64({ societe: 'Cosmetix', nom: 'Sara', email: 'Sara@cosmetix.dz', tel: '0666', message: 'Parfumerie à Oran' }) }).ok, true);
-  assert.strictEqual(get({ prospect: b64({ societe: 'Cosmetix', email: 'sara@cosmetix.dz', message: 'Mise à jour' }) }).ok, true);
+  assert.strictEqual(depot({ societe: 'Cosmetix', nom: 'Sara', email: 'Sara@cosmetix.dz', tel: '0666', message: 'Parfumerie à Oran' }).ok, true);
+  assert.strictEqual(depot({ societe: 'Cosmetix', email: 'sara@cosmetix.dz', message: 'Mise à jour' }).ok, true);
   const l = ok(call(T.owner, 'prospects')); assert.strictEqual(l.length, 1); assert.strictEqual(app.mails().length, 1);
   fail(call(T.alpha, 'prospects'), /éditeur|Réservé/i);
   const c = ok(call(T.owner, 'prospectConvertir', l[0].id, { code: 'COSMETIX', jours: 14, envoyer: true }));

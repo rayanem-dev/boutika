@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.12', date: '2026-12-22', titre: 'Inscriptions via la vitrine', points: [
+    '§ La demande d\'essai publique du serveur est retirée (plus aucune page ne l\'utilise) : les inscriptions passent par la vitrine JawlaDev ; les fiches déjà reçues sont conservées.'
+  ], pub: { fr: ['Les inscriptions pour essayer Boutika passent désormais uniquement par la page JawlaDev.'], en: ['Sign-ups to try Boutika now go only through the JawlaDev page.'], ar: ['التسجيل لتجربة بوتيكا يتم الآن عبر صفحة JawlaDev فقط.'] } },
   { v: '1.2.11', date: '2026-12-22', titre: 'Page de connexion simplifiée', points: [
     'La page d\'accueil ne garde que la connexion ; pour essayer Boutika gratuitement, un lien mène à la page d\'inscription de JawlaDev.'
   ], pub: { fr: ['La page de connexion est simplifiée : pour essayer Boutika gratuitement, un lien mène à la page d\'inscription.'], en: ['The sign-in page is simplified: a link leads to the sign-up page to try Boutika for free.'], ar: ['تم تبسيط صفحة الدخول: رابط يقود إلى صفحة التسجيل لتجربة بوتيكا مجانًا.'] } },

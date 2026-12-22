@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.12",
+   "date": "2026-12-22",
+   "fr": [
+    "Les inscriptions pour essayer Boutika passent désormais uniquement par la page JawlaDev."
+   ],
+   "en": [
+    "Sign-ups to try Boutika now go only through the JawlaDev page."
+   ],
+   "ar": [
+    "التسجيل لتجربة بوتيكا يتم الآن عبر صفحة JawlaDev فقط."
+   ]
+  },
+  {
    "version": "1.2.11",
    "date": "2026-12-22",
    "fr": [

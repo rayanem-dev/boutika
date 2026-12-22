@@ -17,6 +17,7 @@ switch ($req['op']) {
     case 'clearMails': @unlink($cfg['mail_log']); $out = true; break;
     case 'jawla': list($code, $b) = JawlaAdmin::handle($req['method'], $req['path'], isset($req['headers']) ? $req['headers'] : [], isset($req['body']) ? $req['body'] : '', isset($req['key']) ? $req['key'] : '', isset($req['now']) ? $req['now'] : null); $out = ['code' => $code, 'body' => $b]; break;
     case 'telechargement': $f = Sauvegardes::fichierParJeton((string) $req['token']); $out = $f ? ['nom' => $f['nom'], 'sha256' => $f['sha256'], 'taille' => strlen($f['octets']), 'octets_b64' => base64_encode($f['octets'])] : null; break;
+    case 'prospectSeed': Store::setTenant(1, ''); try { $out = Db::write(function () use ($req) { return Prospects::soumettre($req['fiche']); }); } catch (HttpErr $e) { $out = ['ok' => false, 'error' => $e->getMessage()]; } break;   // essais seulement : le dépôt public a été retiré (1.2.12)
     case 'jawlaActions': $out = json_decode(Kv::get('JDA_ACT_LOG', '[]'), true); break;
     case 'jawlaLog': $out = json_decode(Kv::get('JDA_LOG', '[]'), true); break;
     default: $out = ['error' => 'op inconnue'];
