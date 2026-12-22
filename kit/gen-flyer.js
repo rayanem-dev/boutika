@@ -11,10 +11,10 @@ const T = {
     cta: 'Essai gratuit', cta2: 'sans engagement — démonstration de 15 minutes', scan: 'Scannez pour essayer gratuitement', who: SIGN.nom, alias: 'L\'équipe Boutika', img: 'm-20-caisse' },
   ar: { dir: 'rtl', tag: 'تسيير متجرك ببساطة وجمال', h: 'وداعاً للدفتر، ومفاجآت النفاد، وأموال الموصّلين المنسية.',
     pts: [['صندوق باللمس مع المسح', 'نقداً أو بطاقة أو CCP أو دَين، ووصل قابل للطباعة'], ['مخزون وصلاحية تحت المراقبة', 'تنبيهات قبل النفاد أو الخسارة'], ['توصيل مع الدفع عند الاستلام', 'تعريفات لكل ولاية ومتابعة تسليم الأموال'], ['ديون الزبائن', 'ملف ودفعات وتذكير الزبون'], ['ربح اليوم بنظرة واحدة', 'المبيعات والمصاريف وأفضل المنتجات'], ['كشك · تجميل · مواد غذائية', 'العربية، Français، English — قابل للتثبيت على الهاتف']],
-    cta: 'تجربة مجانية', cta2: 'دون التزام — عرض مدته 15 دقيقة', scan: 'امسحوا الرمز لتجربة العرض', who: SIGN.nom, alias: 'فريق بوتيكا', img: 'm-20-caisse' },
+    cta: 'تجربة مجانية', cta2: 'دون التزام — عرض مدته 15 دقيقة', scan: 'امسحوا الرمز للتجربة مجانًا', who: SIGN.nom, alias: 'فريق بوتيكا', img: 'm-20-caisse' },
   en: { dir: 'ltr', tag: 'Run your shop simply and beautifully', h: 'No more notebooks, surprise stock-outs or forgotten driver cash.',
     pts: [['Touch checkout with scanning', 'cash, card, CCP or credit, printable receipt'], ['Stock and expiry watched', 'alerts before the stock-out or the loss'], ['Delivery with cash on delivery', 'fees per wilaya, tracked cash handover'], ['Customer credit', 'file, payments, customer reminder'], ['Today\'s profit at a glance', 'sales, expenses, best-selling products'], ['Kiosk · cosmetics · food', 'English, Français, العربية — installable on phones']],
-    cta: 'Free trial', cta2: 'no commitment — 15-minute demo', scan: 'Scan to try the demo', who: SIGN.nom, alias: 'The Boutika team', img: 'm-20-caisse' }
+    cta: 'Free trial', cta2: 'no commitment — 15-minute demo', scan: 'Scan to try it for free', who: SIGN.nom, alias: 'The Boutika team', img: 'm-20-caisse' }
 };
 const img = (l, n) => file(__dirname, 'captures', l, n + '.png'); const logo = file(ROOT, 'web', 'icons', 'icon-512.png');
 function page(l) {
