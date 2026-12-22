@@ -1,5 +1,24 @@
 [
  {
+  "v": "1.2.13",
+  "date": "2026-12-22",
+  "titre": "Bouton « Installer » mis à jour",
+  "points": [
+   "Le bouton « Installer » est mis à jour (même rendu, placement plus fiable sur tous les écrans)."
+  ],
+  "pub": {
+   "fr": [
+    "Le bouton « Installer » est mis à jour, avec un placement plus fiable sur tous les écrans."
+   ],
+   "en": [
+    "The “Install” button is updated, with more reliable placement on every screen."
+   ],
+   "ar": [
+    "تم تحديث زر «تثبيت» مع موضع أكثر ثباتًا على جميع الشاشات."
+   ]
+  }
+ },
+ {
   "v": "1.2.12",
   "date": "2026-12-22",
   "titre": "Inscriptions via la vitrine",

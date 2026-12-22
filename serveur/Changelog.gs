@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.13', date: '2026-12-22', titre: 'Bouton « Installer » mis à jour', points: [
+    'Le bouton « Installer » est mis à jour (même rendu, placement plus fiable sur tous les écrans).'
+  ], pub: { fr: ['Le bouton « Installer » est mis à jour, avec un placement plus fiable sur tous les écrans.'], en: ['The “Install” button is updated, with more reliable placement on every screen.'], ar: ['تم تحديث زر «تثبيت» مع موضع أكثر ثباتًا على جميع الشاشات.'] } },
   { v: '1.2.12', date: '2026-12-22', titre: 'Inscriptions via la vitrine', points: [
     '§ La demande d\'essai publique du serveur est retirée (plus aucune page ne l\'utilise) : les inscriptions passent par la vitrine JawlaDev ; les fiches déjà reçues sont conservées.'
   ], pub: { fr: ['Les inscriptions pour essayer Boutika passent désormais uniquement par la page JawlaDev.'], en: ['Sign-ups to try Boutika now go only through the JawlaDev page.'], ar: ['التسجيل لتجربة بوتيكا يتم الآن عبر صفحة JawlaDev فقط.'] } },
