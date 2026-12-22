@@ -5,7 +5,7 @@ Usage : python3 -I kit/gen-emails.py"""
 import html, os
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(HERE, 'emails'); os.makedirs(OUT, exist_ok=True)
-SITE = 'https://boutika.jawladev.com/'; MAIL = 'boutika@jawladev.com'; FORM = 'https://jawladev.com/#contact/boutika'
+SITE = 'https://jawladev.com/#boutika'; MAIL = 'boutika@jawladev.com'; FORM = 'https://jawladev.com/#contact/boutika'
 GREEN, DEEP, ORANGE, CREAM = '#3F7D1E', '#24470F', '#F28C28', '#F5F7F0'
 e = html.escape
 # images des e-mails (publiées avec le site : web/mail/)
@@ -84,14 +84,14 @@ MAILS['relance-en'] = dict(lang='en', subject='Re: Boutika — demo for [Shop na
   intro=['I\'m following up. The presentation and the flyer are attached; the manual shows the full journey, from the first sale to the driver\'s cash handover.', 'I can set up a trial shop with your products in 15 minutes, so you see the checkout, stock and delivery with your own data.'],
   bullets=[], outro=[], offer_title='Free trial, no commitment', offer='Tell me when you would like to see it: I\'ll make myself available.', cta='Request my free trial', ask='', bye='Kind regards,', name='JawlaDev', alias='The Boutika team', img=None)
 
-DEMO_TXT = {'fr': ('Ou essayez tout de suite :', 'démo en un clic, identifiant demo · mot de passe demo.'), 'ar': ('أو جرّبوا فوراً:', 'عرض تجريبي بنقرة واحدة، المعرّف demo · كلمة المرور demo.'), 'en': ('Or try it right now:', 'one-click demo, username demo · password demo.')}
+DEMO_TXT = {'fr': ('Essai gratuit :', 'inscrivez-vous en une minute, vous recevez votre accès d\'essai.'), 'ar': ('تجربة مجانية:', 'سجّلوا في دقيقة واحدة وستتلقون رابط التجربة.'), 'en': ('Free trial:', 'sign up in a minute and you receive your trial access.')}
 
 # messages courts (réseaux, SMS)
 SHORT = {
-  'fr': 'Bonjour [Prénom], Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : ' + SITE + ' — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?',
-  'ar': 'السلام عليكم [الاسم]، «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: ' + SITE + ' — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟',
-  'en': 'Hello [First name], Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today\'s profit. Free trial, no commitment: ' + SITE + ' — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?',
-  'sms': 'Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : ' + SITE + ' (demo / demo) — JawlaDev · boutika@jawladev.com'}
+  'fr': 'Bonjour [Prénom], Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : ' + SITE + ' — inscription en une minute. Je peux aussi vous la montrer en 15 minutes ?',
+  'ar': 'السلام عليكم [الاسم]، «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: ' + SITE + ' — التسجيل في دقيقة واحدة. هل أعرضه عليك في 15 دقيقة؟',
+  'en': 'Hello [First name], Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today\'s profit. Free trial, no commitment: ' + SITE + ' — sign-up takes a minute. Can I show it to you in 15 minutes?',
+  'sms': 'Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Essai gratuit : ' + SITE + ' — JawlaDev · boutika@jawladev.com'}
 
 
 def render(m):

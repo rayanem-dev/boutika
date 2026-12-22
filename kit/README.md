@@ -16,4 +16,4 @@ Signature : JawlaDev — boutika@jawladev.com — https://jawladev.com/#contact/
 - Polices Cairo / Inter embarquées dans `kit/fonts/` (licences OFL fournies).
 - Ordre conseillé après une évolution de l'interface : captures → images d'aide → manuel → présentation → e-mails → flyer / dépliant.
 
-- **Démo en un clic** (25/11/2026) : identifiant `demo`, mot de passe `demo` sur `https://boutika.jawladev.com/`, rappelée dans les e-mails, les messages courts, le flyer, le dépliant et la présentation. Application en ligne seulement (Apps Script n'est plus développé).
+- **Parcours de vente unique** (22/12/2026) : un seul bouton « Essayer gratuitement » sur la vitrine, `https://jawladev.com/#boutika` (inscription, puis accès d'essai) ; plus aucune démo sans inscription. E-mails, messages courts, flyer, dépliant, QR codes et présentation pointent là. La démo `demo` / `demo` reste ouverte sur l'application mais n'est plus mentionnée. Application en ligne seulement (Apps Script n'est plus développé).

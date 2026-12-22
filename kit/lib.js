@@ -2,7 +2,7 @@
 'use strict';
 const path = require('node:path'); const fs = require('node:fs'); const { execFileSync } = require('node:child_process');
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://boutika.jawladev.com/';            // page publique : demande d'essai gratuit
+const SITE = 'https://jawladev.com/#boutika';            // vitrine : « Essayer gratuitement » (inscription, puis accès d'essai) ; plus de démo sans inscription
 const B = { green: '#3F7D1E', deep: '#24470F', orange: '#F28C28', cream: '#F5F7F0', ink: '#1B2A1E', muted: '#67776A', pale: '#DCEBCB', line: '#DDE5D2', soft: '#A6C98A' };
 const SIGN = { nom: 'JawlaDev', mail: 'boutika@jawladev.com', form: 'https://jawladev.com/#contact/boutika' };
 const VERSION = /VERSION: '([\d.]+)'/.exec(fs.readFileSync(path.join(ROOT, 'serveur', 'Config.gs'), 'utf8'))[1];

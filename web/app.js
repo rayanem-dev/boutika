@@ -112,7 +112,6 @@ function Public(path) {
     body.push(h('div', { class: 'types' }, MODELES_PUB.map(function (m) { return h('div', { class: 'card type' }, h('div', { class: 'e' }, m[0]), h('h3', null, tr(m[1])), h('p', { class: 'muted' }, tr(m[2]))); })));
     body.push(h('div', { class: 'feat' }, FONCTIONS.map(function (f) { return h('div', { class: 'card' }, h('div', { class: 'e' }, f[0]), h('h3', null, tr(f[1])), h('p', { class: 'muted' }, tr(f[2]))); })));
     body.push(asyncBlock(function () { return call('entreprises').then(function (r) { return r.entreprises.length ? h('section', { class: 'card' }, h('h2', null, tr('Ils nous font confiance')), h('div', { class: 'bar' }, r.entreprises.map(function (e) { return h('span', { class: 'badge' }, e.nom); }))) : h('span'); }); }));
-    body.push(EssaiCard());
   }
   return h('div', { class: 'landing' }, barre, hero, h('div', { class: 'wrap' }, body));
 }
@@ -139,22 +138,7 @@ function LoginCard() {
     });
   } }, h('h2', null, '👋 ' + tr('Connexion')), multi ? field('Code entreprise', code) : null, nom, field('E-mail', mail), field('Mot de passe', pw), box, btn,
     multi ? h('p', { class: 'muted', style: 'margin-top:10px;font-size:.82rem' }, tr('Éditeur : code ADMIN.')) : null,
-    S.info.demo ? h('button', { class: 'orange big', type: 'button', style: 'margin-top:10px;width:100%', title: tr('Identifiant et mot de passe : demo'), onclick: function () {
-      act(btn, box, function () { return call('login', 'demo', 'demo', ''); }).then(function (r) { if (r) { saveSession(r.token); S.back = null; boot(); } });
-    } }, '▶ ' + tr('Essayer la démo')) : null);
-}
-function EssaiCard() {
-  var f = { societe: '', nom: '', email: '', tel: '', message: '', site: '' }; var type = '';
-  var box = msgBox(); var btn = h('button', { class: 'orange big', type: 'submit' }, '🎁 ' + tr('Demander un essai gratuit'));
-  var bind = function (k, type2, ph) { var el = h('input', { type: type2 || 'text', placeholder: ph || '' }); el.oninput = function () { f[k] = el.value; }; return el; };
-  var sel = h('select', null, h('option', { value: '' }, '—'), MODELES_PUB.map(function (m) { return h('option', { value: tr(m[1]) }, m[0] + ' ' + tr(m[1])); })); sel.onchange = function () { type = sel.value; };
-  var msg = h('textarea', { placeholder: tr('Parlez-nous de votre commerce (facultatif)') }); msg.oninput = function () { f.message = msg.value; };
-  var trap = h('input', { name: 'site', tabindex: '-1', autocomplete: 'off', style: 'position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;pointer-events:none', 'aria-hidden': 'true' }); trap.oninput = function () { f.site = trap.value; };
-  return h('form', { class: 'card auth', onsubmit: function (e) {
-    e.preventDefault(); var o = Object.assign({}, f, { message: (type ? '[' + type + '] ' : '') + f.message });
-    act(btn, box, function () { return call('prospect', o); }).then(function (r) { if (r) { box.show('✓ ' + tr('Merci ! Nous vous recontactons très vite.'), true); e.target.reset(); } });
-  } }, h('h2', null, '🎁 ' + tr('Essai gratuit')), h('p', { class: 'muted' }, tr('Décrivez votre commerce : nous préparons votre espace de démonstration.')),
-    h('div', { class: 'stack' }, field('Nom du commerce', bind('societe')), field('Votre nom', bind('nom')), field('E-mail', bind('email', 'email')), field('Téléphone', bind('tel', 'tel')), field('Type de commerce', sel), field('Message', msg), trap, box, btn));
+    h('p', { class: 'muted', style: 'margin:12px 0 0;font-size:.82rem;text-align:center' }, tr('Pas encore client ?') + ' ', h('a', { href: 'https://jawladev.com/#boutika/essai', rel: 'noopener' }, tr('Essayer gratuitement'))));
 }
 function CharteHtml() {
   return asyncBlock(function () { return call('charte').then(function (c) { return h('section', { class: 'card' }, h('h2', null, tr('Confidentialité')), c.sections.map(function (s) { return h('div', null, h('h3', null, s.titre), h('p', { class: 'muted' }, s.texte)); }), h('p', { class: 'muted' }, tr('Éditeur') + ' : ' + c.editeur)); }); });

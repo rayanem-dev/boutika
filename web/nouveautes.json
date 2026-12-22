@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.11",
+   "date": "2026-12-22",
+   "fr": [
+    "La page de connexion est simplifiée : pour essayer Boutika gratuitement, un lien mène à la page d'inscription."
+   ],
+   "en": [
+    "The sign-in page is simplified: a link leads to the sign-up page to try Boutika for free."
+   ],
+   "ar": [
+    "تم تبسيط صفحة الدخول: رابط يقود إلى صفحة التسجيل لتجربة بوتيكا مجانًا."
+   ]
+  },
+  {
    "version": "1.2.10",
    "date": "2026-12-20",
    "fr": [

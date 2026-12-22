@@ -8,7 +8,7 @@ const qr = qrSvg(SITE, B.deep);
 const T = {
   fr: { dir: 'ltr', tag: 'La gestion de votre commerce, simple et belle', h: 'Fini le cahier, les ruptures surprises et l\'argent des livreurs qu\'on oublie.',
     pts: [['Caisse tactile avec scan', 'espèces, carte, CCP ou crédit, ticket imprimable'], ['Stock et péremption surveillés', 'alertes avant la rupture ou la perte'], ['Livraison avec paiement à la livraison', 'tarifs par wilaya, remise des fonds suivie'], ['Crédits clients', 'fiche, versements, rappel au client'], ['Bénéfice du jour en un coup d\'œil', 'ventes, dépenses, meilleurs produits'], ['Kiosque · cosmétique · alimentation', 'français, العربية, English — installable sur téléphone']],
-    cta: 'Essai gratuit', cta2: 'sans engagement — démonstration de 15 minutes', scan: 'Scannez pour essayer la démo', who: SIGN.nom, alias: 'L\'équipe Boutika', img: 'm-20-caisse' },
+    cta: 'Essai gratuit', cta2: 'sans engagement — démonstration de 15 minutes', scan: 'Scannez pour essayer gratuitement', who: SIGN.nom, alias: 'L\'équipe Boutika', img: 'm-20-caisse' },
   ar: { dir: 'rtl', tag: 'تسيير متجرك ببساطة وجمال', h: 'وداعاً للدفتر، ومفاجآت النفاد، وأموال الموصّلين المنسية.',
     pts: [['صندوق باللمس مع المسح', 'نقداً أو بطاقة أو CCP أو دَين، ووصل قابل للطباعة'], ['مخزون وصلاحية تحت المراقبة', 'تنبيهات قبل النفاد أو الخسارة'], ['توصيل مع الدفع عند الاستلام', 'تعريفات لكل ولاية ومتابعة تسليم الأموال'], ['ديون الزبائن', 'ملف ودفعات وتذكير الزبون'], ['ربح اليوم بنظرة واحدة', 'المبيعات والمصاريف وأفضل المنتجات'], ['كشك · تجميل · مواد غذائية', 'العربية، Français، English — قابل للتثبيت على الهاتف']],
     cta: 'تجربة مجانية', cta2: 'دون التزام — عرض مدته 15 دقيقة', scan: 'امسحوا الرمز لتجربة العرض', who: SIGN.nom, alias: 'فريق بوتيكا', img: 'm-20-caisse' },
@@ -24,7 +24,7 @@ function page(l) {
 <div class="mid"><div class="txt"><h1>${bidi(t.h, rtl)}</h1><ul>${t.pts.map((p) => `<li><i>✓</i><span><b>${bidi(p[0], rtl)}</b><br>${bidi(p[1], rtl)}</span></li>`).join('')}</ul></div>
 <div class="ph"><img src="${img(l, t.img)}"></div></div>
 <footer><div class="cta"><div class="c1">${esc(t.cta)}</div><div class="c2">${esc(t.cta2)}</div><div class="who"><b>${esc(t.who)}</b><br>${bidi(t.alias, rtl)}</div><div class="ct" dir="ltr">✉ ${SIGN.mail}<br>${SIGN.form.replace('https://', '')}<br><small>© 2026 JawlaDev — jawladev.com</small></div></div>
-<div class="qr">${qr}<div>${esc(t.scan)}</div><small dir="ltr"><b>demo / demo</b> · ${SITE.replace('https://', '')}</small></div></footer></section>`;
+<div class="qr">${qr}<div>${esc(t.scan)}</div><small dir="ltr">${SITE.replace('https://', '')}</small></div></footer></section>`;
 }
 const css = `${fontsCss()}@page{size:148mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;color:${B.ink}}
 .pg{width:148mm;height:210mm;position:relative;overflow:hidden;background:${B.cream};page-break-after:always;display:flex;flex-direction:column}

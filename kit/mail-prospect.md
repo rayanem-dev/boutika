@@ -2,7 +2,7 @@
 
 Signature : **JawlaDev — boutika@jawladev.com — https://jawladev.com/#contact/boutika**
 Pièces jointes conseillées : la présentation (`Boutika-presentation-fr.pptx`, `-ar.pptx` ou `-en.pptx`), le manuel PDF (fr / ar / en) et le flyer (`Boutika-flyer.pdf`).
-Lien d'essai gratuit : https://boutika.jawladev.com/
+Lien d'essai gratuit : https://jawladev.com/#boutika
 
 Les e-mails prêts à envoyer (mise en page, images, boutons) sont dans `kit/emails/index.html`. Voici le texte brut et les messages courts.
 
@@ -33,7 +33,7 @@ Rien à acheter : Boutika s'ouvre dans le navigateur et se met en route en une j
 
 Je vous propose une démonstration de 15 minutes sur vos produits et vos tarifs, puis un essai gratuit avec vos vraies données.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 Quand êtes-vous disponible cette semaine ?
 
@@ -67,7 +67,7 @@ Elle fonctionne sur ordinateur et téléphone, sans matériel à acheter.
 
 La démonstration dure 15 minutes. L'essai est gratuit et sans engagement.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 Quel jour vous conviendrait ?
 
@@ -93,7 +93,7 @@ Je peux préparer une boutique d'essai avec vos produits en 15 minutes, pour que
 
 Dites-moi quand vous voulez la voir : je me rends disponible.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 
 
@@ -129,7 +129,7 @@ boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 أقترح عليكم عرضاً مدته 15 دقيقة على منتجاتكم وتعريفاتكم، ثم تجربة مجانية ببياناتكم الحقيقية.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 متى تكونون متفرغين هذا الأسبوع؟
 
@@ -163,7 +163,7 @@ boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 مدة العرض 15 دقيقة، والتجربة مجانية ودون التزام.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 ما اليوم المناسب لك؟
 
@@ -189,7 +189,7 @@ boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 أخبرني متى تودّ الاطلاع عليه، وأنا رهن إشارتك.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 
 
@@ -225,7 +225,7 @@ Nothing to buy: Boutika opens in the browser and is up and running in one day.
 
 I'd like to offer a 15-minute demo on your own products and prices, then a free trial with your real data.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 When are you available this week?
 
@@ -259,7 +259,7 @@ It works on computer and phone, with no hardware to buy.
 
 The demo takes 15 minutes. The trial is free, with no commitment.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 Which day suits you?
 
@@ -285,7 +285,7 @@ I can set up a trial shop with your products in 15 minutes, so you see the check
 
 Tell me when you would like to see it: I'll make myself available.
 
-→ https://boutika.jawladev.com/
+→ https://jawladev.com/#boutika
 
 
 
@@ -300,16 +300,16 @@ boutika@jawladev.com · https://jawladev.com/#contact/boutika
 
 **Message court (français)**
 
-Bonjour [Prénom], Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://boutika.jawladev.com/ — ou essayez la démo tout de suite (identifiant demo, mot de passe demo). Je peux aussi vous la montrer en 15 minutes ?
+Bonjour [Prénom], Boutika gère votre commerce depuis le téléphone : caisse avec scan, stock et péremption, livraison avec paiement à la livraison, crédits clients et bénéfice du jour. Essai gratuit, sans engagement : https://jawladev.com/#boutika — inscription en une minute. Je peux aussi vous la montrer en 15 minutes ?
 
 **Message court (عربي)**
 
-السلام عليكم [الاسم]، «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://boutika.jawladev.com/ — أو جرّبه فوراً (المعرّف demo وكلمة المرور demo). هل أعرضه عليك في 15 دقيقة؟
+السلام عليكم [الاسم]، «بوتيكا» يسيّر متجرك من الهاتف: صندوق بمسح الباركود، مخزون وصلاحية، توصيل بالدفع عند الاستلام، ديون الزبائن وربح اليوم. تجربة مجانية دون التزام: https://jawladev.com/#boutika — التسجيل في دقيقة واحدة. هل أعرضه عليك في 15 دقيقة؟
 
 **Message court (English)**
 
-Hello [First name], Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://boutika.jawladev.com/ — or try the demo right now (username demo, password demo). Can I show it to you in 15 minutes?
+Hello [First name], Boutika runs your shop from your phone: checkout with scanning, stock and expiry, delivery with cash on delivery, customer credit and today's profit. Free trial, no commitment: https://jawladev.com/#boutika — sign-up takes a minute. Can I show it to you in 15 minutes?
 
 **SMS**
 
-Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Démo : https://boutika.jawladev.com/ (demo / demo) — JawlaDev · boutika@jawladev.com
+Boutika : caisse, stock, livraison et bénéfice du jour depuis votre téléphone. Essai gratuit : https://jawladev.com/#boutika — JawlaDev · boutika@jawladev.com

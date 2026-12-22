@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 GREEN, DEEP, ORANGE, CREAM, INK, MUTED, WHITE = (RGBColor.from_string(x) for x in ('3F7D1E', '24470F', 'F28C28', 'F5F7F0', '1B2A1E', '67776A', 'FFFFFF'))
 PALE = RGBColor.from_string('DCEBCB'); SOFT = RGBColor.from_string('A6C98A'); LINE = RGBColor.from_string('DDE5D2')
 W, H = 13.333, 7.5
-SITE = 'boutika.jawladev.com'
+SITE = 'jawladev.com/#boutika'
 
 
 def build(lang):
@@ -171,7 +171,7 @@ def build(lang):
 
     # 14 — démarrer
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, CREAM); title(s, L('Démarrer en trois étapes', 'ابدؤوا في ثلاث خطوات', 'Start in three steps'))
-    steps = [(L('Essayez la démo', 'جرّبوا العرض التجريبي', 'Try the demo'), L('Un clic sur boutika.jawladev.com : identifiant demo, mot de passe demo', 'نقرة واحدة على boutika.jawladev.com: المعرّف demo وكلمة المرور demo', 'One click on boutika.jawladev.com: username demo, password demo')), (L('Nous préparons votre boutique', 'نجهّز متجركم', 'We prepare your shop'), L('Comptes, catégories, produits : nous vous guidons', 'الحسابات والفئات والمنتجات: نرافقكم', 'Accounts, categories, products: we guide you')), (L('Vous vendez, nous suivons', 'أنتم تبيعون ونحن نتابع', 'You sell, we follow up'), L('Aide dans l\'application et support', 'مساعدة داخل التطبيق ودعم', 'In-app help and support'))]
+    steps = [(L('Essayez gratuitement', 'جرّبوا مجانًا', 'Try it for free'), L('Inscrivez-vous sur jawladev.com/#boutika : vous recevez votre accès d\'essai', 'سجّلوا على jawladev.com/#boutika وستتلقون رابط التجربة', 'Sign up at jawladev.com/#boutika: you receive your trial access')), (L('Nous préparons votre boutique', 'نجهّز متجركم', 'We prepare your shop'), L('Comptes, catégories, produits : nous vous guidons', 'الحسابات والفئات والمنتجات: نرافقكم', 'Accounts, categories, products: we guide you')), (L('Vous vendez, nous suivons', 'أنتم تبيعون ونحن نتابع', 'You sell, we follow up'), L('Aide dans l\'application et support', 'مساعدة داخل التطبيق ودعم', 'In-app help and support'))]
     for i, (h1, d) in enumerate(steps):
         x = 0.7 + i * 4.1
         card(s, x, 1.8, 3.85, 2.8); badge(s, x + 0.3, 2.1, str(i + 1), d=0.7, size=24); text(s, x + 0.3, 3.0, 3.3, 0.8, h1, size=20, bold=True, color=DEEP); text(s, x + 0.3, 3.8, 3.3, 0.8, d, size=14, color=MUTED)
@@ -182,7 +182,7 @@ def build(lang):
     # 15 — contact
     s = prs.slides.add_slide(BLANK); n += 1; bg(s, DEEP)
     text(s, 0.9, 1.7, 11.5, 1.2, L('Essayez Boutika dans votre commerce', 'جرّبوا بوتيكا في متجركم', 'Try Boutika in your shop'), size=44, bold=True, color=ORANGE, font=HEAD)
-    text(s, 0.9, 3.1, 11.5, 0.6, L('Essai immédiat : ' + SITE + ' (demo / demo)', 'تجربة فورية: ' + SITE + ' (demo / demo)', 'Instant trial: ' + SITE + ' (demo / demo)'), size=22, color=WHITE)
+    text(s, 0.9, 3.1, 11.5, 0.6, L('Essai gratuit : ' + SITE, 'تجربة مجانية: ' + SITE, 'Free trial: ' + SITE), size=22, color=WHITE)
     text(s, 0.9, 4.0, 11.5, 0.6, 'JawlaDev', size=20, color=PALE)
     text(s, 0.9, 4.7, 11.5, 0.6, 'boutika@jawladev.com  ·  jawladev.com/#contact/boutika', size=22, color=WHITE, align=PP_ALIGN.RIGHT if ar else PP_ALIGN.LEFT)
     text(s, 0.9, 5.7, 11.5, 0.6, L('Boutika — votre commerce, simple et beau', 'بوتيكا — متجرك ببساطة وجمال', 'Boutika — your shop, simple and beautiful'), size=22, color=ORANGE)

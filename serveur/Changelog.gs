@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.11', date: '2026-12-22', titre: 'Page de connexion simplifiée', points: [
+    'La page d\'accueil ne garde que la connexion ; pour essayer Boutika gratuitement, un lien mène à la page d\'inscription de JawlaDev.'
+  ], pub: { fr: ['La page de connexion est simplifiée : pour essayer Boutika gratuitement, un lien mène à la page d\'inscription.'], en: ['The sign-in page is simplified: a link leads to the sign-up page to try Boutika for free.'], ar: ['تم تبسيط صفحة الدخول: رابط يقود إلى صفحة التسجيل لتجربة بوتيكا مجانًا.'] } },
   { v: '1.2.10', date: '2026-12-20', titre: 'Décor de fête plus présent', points: [
     'Le décor de fête reste visible une fois connecté : guirlande, une ligne de vœux et une neige ou des étoiles très légères, sans gêner la caisse ni la gestion.'
   ], pub: { fr: ['Le décor de fête reste visible une fois connecté, avec une ligne de vœux, sans gêner la caisse.'], en: ['The festive decoration stays visible once signed in, with a line of greetings, without getting in the way of the till.'], ar: ['يبقى ديكور المناسبات ظاهرًا بعد تسجيل الدخول مع سطر تهانٍ، دون إزعاج الصندوق.'] } },
