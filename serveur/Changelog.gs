@@ -3,6 +3,10 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.14', date: '2026-12-22', titre: 'Aide reliée à l\'assistant Naïm', points: [
+    'Chaque guide de l\'aide a maintenant un lien direct (aide?s=…) qui l\'ouvre tout de suite.',
+    '§ Fichier naim-kb.json généré depuis l\'aide intégrée pour l\'assistant Naïm (même version que version.json, sans chapitre éditeur).'
+  ], pub: { fr: ['Chaque guide de l\'aide peut maintenant être ouvert directement par un lien.'], en: ['Each help guide can now be opened directly from a link.'], ar: ['يمكن الآن فتح كل دليل في المساعدة مباشرة عبر رابط.'] } },
   { v: '1.2.13', date: '2026-12-22', titre: 'Bouton « Installer » mis à jour', points: [
     'Le bouton « Installer » est mis à jour (même rendu, placement plus fiable sur tous les écrans).'
   ], pub: { fr: ['Le bouton « Installer » est mis à jour, avec un placement plus fiable sur tous les écrans.'], en: ['The “Install” button is updated, with more reliable placement on every screen.'], ar: ['تم تحديث زر «تثبيت» مع موضع أكثر ثباتًا على جميع الشاشات.'] } },

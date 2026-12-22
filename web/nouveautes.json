@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.14",
+   "date": "2026-12-22",
+   "fr": [
+    "Chaque guide de l'aide peut maintenant être ouvert directement par un lien."
+   ],
+   "en": [
+    "Each help guide can now be opened directly from a link."
+   ],
+   "ar": [
+    "يمكن الآن فتح كل دليل في المساعدة مباشرة عبر رابط."
+   ]
+  },
+  {
    "version": "1.2.13",
    "date": "2026-12-22",
    "fr": [

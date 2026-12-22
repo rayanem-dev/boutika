@@ -1,5 +1,25 @@
 [
  {
+  "v": "1.2.14",
+  "date": "2026-12-22",
+  "titre": "Aide reliée à l'assistant Naïm",
+  "points": [
+   "Chaque guide de l'aide a maintenant un lien direct (aide?s=…) qui l'ouvre tout de suite.",
+   "§ Fichier naim-kb.json généré depuis l'aide intégrée pour l'assistant Naïm (même version que version.json, sans chapitre éditeur)."
+  ],
+  "pub": {
+   "fr": [
+    "Chaque guide de l'aide peut maintenant être ouvert directement par un lien."
+   ],
+   "en": [
+    "Each help guide can now be opened directly from a link."
+   ],
+   "ar": [
+    "يمكن الآن فتح كل دليل في المساعدة مباشرة عبر رابط."
+   ]
+  }
+ },
+ {
   "v": "1.2.13",
   "date": "2026-12-22",
   "titre": "Bouton « Installer » mis à jour",

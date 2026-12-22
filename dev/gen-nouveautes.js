@@ -13,6 +13,6 @@ function generer() {
 }
 if (require.main === module) {
   const f = path.join(__dirname, '..', 'web', 'nouveautes.json'); const txt = generer();
-  if (process.argv.includes('--check')) { if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== txt) { console.error('web/nouveautes.json n\'est pas à jour : node dev/gen-nouveautes.js'); process.exit(1); } } else { fs.writeFileSync(f, txt); console.log('web/nouveautes.json généré'); }
+  if (process.argv.includes('--check')) { if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== txt) { console.error('web/nouveautes.json n\'est pas à jour : node dev/gen-nouveautes.js'); process.exit(1); } } else { fs.writeFileSync(f, txt); console.log('web/nouveautes.json généré'); const nk = require('./gen-naim'); fs.writeFileSync(nk.OUT, nk.generer()); console.log('web/naim-kb.json généré'); }
 }
 module.exports = { generer };

@@ -93,3 +93,19 @@ test('nouveautes.json (vitrine) : à jour, même version que version.json, trois
 test('cœur des sauvegardes : copie exacte de la brique commune (lib)', { skip: !fs.existsSync('/home/user/lib/sauvegardes/serveur/Sauvegardes.php') }, () => {
   assert.strictEqual(fs.readFileSync(path.join(racine, 'php', 'src', 'Sauvegardes.php'), 'utf8'), fs.readFileSync('/home/user/lib/sauvegardes/serveur/Sauvegardes.php', 'utf8'));
 });
+
+test('naim-kb.json (assistant Naïm) : généré depuis l\'aide, même version que version.json, contrat respecté, rien de confidentiel', () => {
+  const f = path.join(racine, 'web', 'naim-kb.json'); const txt = fs.readFileSync(f, 'utf8');
+  assert.strictEqual(txt, require('../dev/gen-naim').generer(), 'web/naim-kb.json périmé : node dev/gen-nouveautes.js');
+  const kb = JSON.parse(txt); assert.strictEqual(kb.schema, 1); assert.strictEqual(kb.appli, 'boutika');
+  assert.strictEqual(kb.version, JSON.parse(fs.readFileSync(path.join(racine, 'web', 'version.json'), 'utf8')).version);
+  assert.ok(kb.passages.length > 0 && kb.passages.length <= 600 && Buffer.byteLength(txt) <= 400 * 1024);
+  const ids = {}; kb.passages.forEach((p) => {
+    assert.ok(['fr', 'en', 'ar'].includes(p.langue) && ['utilisateur', 'responsable'].includes(p.audience), p.id);
+    assert.ok(p.titre.length >= 3 && p.titre.length <= 120 && p.texte.length >= 40 && p.texte.length <= 1200, p.id);
+    assert.ok(/^https:\/\/boutika\.jawladev\.com\//.test(p.url), p.url);
+    assert.ok(!/@|github|raw\.githubusercontent|https?:\/\/(?!boutika\.jawladev\.com)|\b0[5-7][\d ]{8,}|éditeur|console|compte suprême|ADMIN\b|api\.php|token|jeton/i.test(p.titre + ' ' + p.texte), 'contenu interdit : ' + p.id + ' ' + p.langue);
+    (ids[p.id] = ids[p.id] || new Set()).add(p.langue);
+  });
+  Object.entries(ids).forEach(([id, l]) => assert.deepStrictEqual([...l].sort(), ['ar', 'en', 'fr'], 'id présent dans les trois langues : ' + id));
+});
