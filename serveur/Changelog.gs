@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.16', date: '2026-12-23', titre: 'Caisse : panier mieux placé', points: [
+    'Sur ordinateur, le panier de la caisse s\'arrête au-dessus du bouton de l\'assistant Naïm : plus aucun bouton ne se superpose.'
+  ], pub: { fr: ['Sur ordinateur, le panier de la caisse ne passe plus sous le bouton de l\'assistant.'], en: ['On computers, the checkout cart no longer goes under the assistant button.'], ar: ['على الحاسوب، لم تعد سلة الصندوق تمر تحت زر المساعد.'] } },
   { v: '1.2.15', date: '2026-12-23', titre: 'Assistant Naïm', points: [
     'Un bouton rond en bas à gauche ouvre Naïm, l\'assistant qui répond à vos questions sur l\'utilisation de Boutika en s\'appuyant sur l\'aide.'
   ], pub: { fr: ['Un nouvel assistant, Naïm, répond à vos questions sur l\'utilisation de Boutika grâce à un bouton en bas à gauche.'], en: ['A new assistant, Naïm, answers your questions about using Boutika from a button at the bottom left.'], ar: ['مساعد جديد اسمه نعيم يجيب عن أسئلتك حول استخدام بوتيكا عبر زر في أسفل اليسار.'] } },
