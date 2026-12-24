@@ -57,7 +57,7 @@ jobs:
         run: |
           node dev/build.js
           for f in $(find dist/php -name '*.php'); do php -l "$f" > /dev/null || { echo "::error::Erreur de syntaxe PHP : $f"; exit 1; }; done
-          test -f dist/php/version.json && test -f dist/php/icon-512.png && test -f dist/php/.htaccess
+          test -f dist/php/.well-known/assetlinks.json && test -f dist/php/version.json && test -f dist/php/icon-512.png && test -f dist/php/.htaccess
       - name: Envoyer sur l'hébergement
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:

@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.18', date: '2026-12-24', titre: 'Préparation de la version Android', points: [
+    'Dossier android/ (enveloppe TWA, paquet de test), liaison site ↔ application prête à remplir.'
+  ], pub: { fr: ['Préparation de l\'application Android de Boutika.'], en: ['Preparing the Android app for Boutika.'], ar: ['تحضير تطبيق بوتيكا لنظام أندرويد.'] } },
   { v: '1.2.17', date: '2026-12-24', titre: 'Téléphone : plus de défilement de côté', points: [
     'À 390 px, les pages Clients, Prospects, Ventes, Rapports et Connexions ne dépassent plus la largeur de l\'écran.'
   ], pub: { fr: ['Sur téléphone, les pages ne se décalent plus sur le côté.'], en: ['On phones, pages no longer scroll sideways.'], ar: ['على الهاتف، لم تعد الصفحات تنزاح جانبًا.'] } },

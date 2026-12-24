@@ -1,0 +1,11 @@
+# Jamais de clé, de mot de passe ni de paquet généré dans le dépôt.
+*.keystore
+*.jks
+*.p12
+*.apk
+*.aab
+*.idsig
+app-release-*
+build/
+.gradle/
+node_modules/

@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "1.2.18",
+   "date": "2026-12-24",
+   "fr": [
+    "Préparation de l'application Android de Boutika."
+   ],
+   "en": [
+    "Preparing the Android app for Boutika."
+   ],
+   "ar": [
+    "تحضير تطبيق بوتيكا لنظام أندرويد."
+   ]
+  },
+  {
    "version": "1.2.17",
    "date": "2026-12-24",
    "fr": [
@@ -248,22 +261,6 @@
    "ar": [
     "مساعدة كاملة داخل التطبيق، خطوة بخطوة مع لقطات شاشة، بالفرنسية والعربية والإنجليزية.",
     "ترجمات مراجَعة ومكتملة."
-   ]
-  },
-  {
-   "version": "1.0.0",
-   "date": "2026-10-22",
-   "fr": [
-    "Première version : caisse rapide, stock, livraison, clients à crédit et chiffres clairs pour votre commerce.",
-    "Disponible en français, arabe et anglais, en thème clair ou sombre, et installable sur téléphone."
-   ],
-   "en": [
-    "First version: fast checkout, stock, delivery, customer credit and clear figures for your shop.",
-    "Available in French, Arabic and English, in light or dark theme, and installable on your phone."
-   ],
-   "ar": [
-    "النسخة الأولى: صندوق سريع ومخزون وتوصيل وزبائن بالدين وأرقام واضحة لمتجرك.",
-    "متوفرة بالفرنسية والعربية والإنجليزية، بمظهر فاتح أو داكن، وقابلة للتثبيت على الهاتف."
    ]
   }
  ]

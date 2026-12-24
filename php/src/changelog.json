@@ -1,5 +1,24 @@
 [
  {
+  "v": "1.2.18",
+  "date": "2026-12-24",
+  "titre": "Préparation de la version Android",
+  "points": [
+   "Dossier android/ (enveloppe TWA, paquet de test), liaison site ↔ application prête à remplir."
+  ],
+  "pub": {
+   "fr": [
+    "Préparation de l'application Android de Boutika."
+   ],
+   "en": [
+    "Preparing the Android app for Boutika."
+   ],
+   "ar": [
+    "تحضير تطبيق بوتيكا لنظام أندرويد."
+   ]
+  }
+ },
+ {
   "v": "1.2.17",
   "date": "2026-12-24",
   "titre": "Téléphone : plus de défilement de côté",
