@@ -1,5 +1,24 @@
 [
  {
+  "v": "1.2.17",
+  "date": "2026-12-24",
+  "titre": "Téléphone : plus de défilement de côté",
+  "points": [
+   "À 390 px, les pages Clients, Prospects, Ventes, Rapports et Connexions ne dépassent plus la largeur de l'écran."
+  ],
+  "pub": {
+   "fr": [
+    "Sur téléphone, les pages ne se décalent plus sur le côté."
+   ],
+   "en": [
+    "On phones, pages no longer scroll sideways."
+   ],
+   "ar": [
+    "على الهاتف، لم تعد الصفحات تنزاح جانبًا."
+   ]
+  }
+ },
+ {
   "v": "1.2.16",
   "date": "2026-12-23",
   "titre": "Caisse : panier mieux placé",

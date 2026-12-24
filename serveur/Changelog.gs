@@ -3,6 +3,9 @@
  * Public (page d'accueil, vendeurs, livreurs) : points sans marqueur ; gérant : sans « § » ; éditeur : tout (marqueurs retirés).
  */
 var CHANGELOG = [
+  { v: '1.2.17', date: '2026-12-24', titre: 'Téléphone : plus de défilement de côté', points: [
+    'À 390 px, les pages Clients, Prospects, Ventes, Rapports et Connexions ne dépassent plus la largeur de l\'écran.'
+  ], pub: { fr: ['Sur téléphone, les pages ne se décalent plus sur le côté.'], en: ['On phones, pages no longer scroll sideways.'], ar: ['على الهاتف، لم تعد الصفحات تنزاح جانبًا.'] } },
   { v: '1.2.16', date: '2026-12-23', titre: 'Caisse : panier mieux placé', points: [
     'Sur ordinateur, le panier de la caisse s\'arrête au-dessus du bouton de l\'assistant Naïm : plus aucun bouton ne se superpose.'
   ], pub: { fr: ['Sur ordinateur, le panier de la caisse ne passe plus sous le bouton de l\'assistant.'], en: ['On computers, the checkout cart no longer goes under the assistant button.'], ar: ['على الحاسوب، لم تعد سلة الصندوق تمر تحت زر المساعد.'] } },

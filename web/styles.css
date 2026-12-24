@@ -153,3 +153,11 @@ label.inline { display: flex; align-items: center; gap: 8px; font-weight: 500; c
 
 /* Barre du haut étroite : la pastille « Installer » ne doit pas pousser le compte hors de l'écran */
 @media (max-width: 480px) { header.top { gap: 6px; padding-inline: 12px; } header.top h1 { display: none; } header.top select { max-width: 84px; min-width: 0; } header.top .bi-pill { padding-inline: 10px; font-size: .85rem; flex: none; } header.top .who .nm { display: none; } }
+
+/* Petits écrans : aucun contenu ne dépasse la largeur (champs, cartes, tableaux défilent dans leur cadre). */
+.stack > *, .card, .row > label.fld { min-width: 0; }
+.card input, .card select, .card textarea { max-width: 100%; box-sizing: border-box; }
+.card { overflow-wrap: anywhere; }
+.list > .item { min-width: 0; flex-wrap: wrap; } .list > .item > * { min-width: 0; }
+.row > label.fld > input, .row > label.fld > select { width: 100%; }
+.row > .auto { max-width: 100%; }
