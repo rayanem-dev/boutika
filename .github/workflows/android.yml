@@ -56,6 +56,8 @@ jobs:
           sed -i "s/\"appVersionCode\": [0-9]*/\"appVersionCode\": ${{ inputs.version_code }}/" twa-manifest.json
           # Génère le projet Gradle, puis compile (Maven Central renvoie parfois 429 : on réessaie).
           bubblewrap update --skipVersionUpgrade --manifest=twa-manifest.json < /dev/null
+          # Le build.gradle généré pointe sur jcenter (service fermé) : on le remplace par Maven Central.
+          sed -i 's/jcenter()/mavenCentral()/' build.gradle
           for i in 1 2 3; do bubblewrap build --skipPwaValidation --manifest=twa-manifest.json < /dev/null && break || { echo "essai $i échoué"; sleep 60; }; done
           test -f app-release-signed.apk
           "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump badging app-release-signed.apk | grep -E "^package" | tee -a "$GITHUB_STEP_SUMMARY"
