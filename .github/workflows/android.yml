@@ -25,6 +25,8 @@ jobs:
           mkdir -p "$ANDROID_HOME/cmdline-tools" && mv "$ANDROID_HOME/cmdline-tools-tmp/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.1.0" "platform-tools"
+          # Bubblewrap attend les outils à la racine du SDK (bin/, lib/).
+          ln -sfn cmdline-tools/latest/bin "$ANDROID_HOME/bin"; ln -sfn cmdline-tools/latest/lib "$ANDROID_HOME/lib"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
       - name: Bubblewrap 1.28.1
         run: |
@@ -52,8 +54,11 @@ jobs:
         working-directory: android
         run: |
           sed -i "s/\"appVersionCode\": [0-9]*/\"appVersionCode\": ${{ inputs.version_code }}/" twa-manifest.json
-          bubblewrap update --skipVersionUpgrade --manifest=twa-manifest.json || true
-          bubblewrap build --skipPwaValidation --manifest=twa-manifest.json
+          # Génère le projet Gradle, puis compile (Maven Central renvoie parfois 429 : on réessaie).
+          bubblewrap update --skipVersionUpgrade --manifest=twa-manifest.json < /dev/null
+          for i in 1 2 3; do bubblewrap build --skipPwaValidation --manifest=twa-manifest.json < /dev/null && break || { echo "essai $i échoué"; sleep 60; }; done
+          test -f app-release-signed.apk
+          "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump badging app-release-signed.apk | grep -E "^package" | tee -a "$GITHUB_STEP_SUMMARY"
           keytool -list -v -keystore boutika-test.keystore -alias boutika -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" | grep "SHA256:" | tee empreinte.txt
           rm -f boutika-test.keystore
           echo "### Paquet Android — signature : $SIGNATURE" >> "$GITHUB_STEP_SUMMARY"
@@ -62,8 +67,8 @@ jobs:
         with:
           name: boutika-android
           path: |
-            android/*.apk
-            android/*.aab
+            android/app-release-signed.apk
+            android/app-release-bundle.aab
             android/empreinte.txt
           if-no-files-found: error
           retention-days: 7

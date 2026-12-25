@@ -19,14 +19,19 @@
   "webManifestUrl": "https://boutika.jawladev.com/manifest.json",
   "appVersion": "1.2.18",
   "appVersionCode": 1,
-  "signingKey": { "path": "./boutika-test.keystore", "alias": "boutika" },
+  "signingKey": {
+    "path": "./boutika-test.keystore",
+    "alias": "boutika"
+  },
   "fallbackType": "customtabs",
   "features": {},
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "minSdkVersion": 21,
+  "minSdkVersion": 24,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "retainedBundles": [],
-  "fingerprints": []
+  "fingerprints": [],
+  "splashScreenFadeOutDuration": 300,
+  "enableSiteSettingsShortcut": true
 }

@@ -31,4 +31,4 @@ Modèle `assetlinks.json` :
 JDK 17 ou 21, Android build-tools 36.1.0, `npm i -g @bubblewrap/cli@1.28.1`, puis `cd android && bubblewrap build --manifest=twa-manifest.json` avec une clé **hors dépôt**. Maven Central répond parfois 429 : relancer. `dl.google.com` doit être joignable.
 
 ## État
-Workflow et réglages écrits mais **non exécutés** (l'environnement de session n'autorise pas `dl.google.com`) : premier essai à faire au lancement du workflow.
+Paquet de test compilé en session (clé jetable) : `com.jawladev.boutika`, `versionName` = version du site, `versionCode` 1, APK signé v2/v3 vérifié, minSdk 24. Le workflow reprend les mêmes commandes (non encore lancé sur GitHub).
