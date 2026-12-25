@@ -63,6 +63,8 @@ jobs:
           if grep -q 'minifyEnabled true' app/build.gradle; then echo '::error::minifyEnabled true subsiste'; exit 1; fi
           for i in 1 2 3; do bubblewrap build --skipPwaValidation --manifest=twa-manifest.json < /dev/null && break || { echo "essai $i échoué"; sleep 60; }; done
           test -f app-release-signed.apk
+          # Sans enableSiteSettingsShortcut, ManageDataLauncherActivity manque au manifeste et l'application plante au lancement.
+          "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump xmltree --file AndroidManifest.xml app-release-signed.apk | grep -q 'trusted.ManageDataLauncherActivity' || { echo '::error::ManageDataLauncherActivity absente du manifeste'; exit 1; }
           # Contrôle final : le paquet ne doit pas être minifié (la classe d'origine doit être présente).
           unzip -o -q app-release-signed.apk 'classes*.dex' -d /tmp/dex && grep -aq 'com/google/androidbrowserhelper/trusted/LauncherActivity' /tmp/dex/classes*.dex || { echo '::error::paquet minifié ou LauncherActivity absente'; exit 1; }
           "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump badging app-release-signed.apk | grep -E "^package" | tee -a "$GITHUB_STEP_SUMMARY"
