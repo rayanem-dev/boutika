@@ -30,5 +30,8 @@ Modèle `assetlinks.json` :
 ## Construire en local (facultatif)
 JDK 17 ou 21, Android build-tools 36.1.0, `npm i -g @bubblewrap/cli@1.28.1`, puis `cd android && bubblewrap build --manifest=twa-manifest.json` avec une clé **hors dépôt**. Maven Central répond parfois 429 : relancer. `dl.google.com` doit être joignable.
 
+## Point d'attention
+Le workflow désactive `minifyEnabled` (R8 renommait une classe d'androidbrowserhelper : plantage au lancement, constaté sur un vrai téléphone chez Sijil) et échoue si le paquet est minifié. Ne jamais livrer un APK construit avec minify. Il remplace aussi `jcenter()` par `mavenCentral()`.
+
 ## État
 Paquet de test compilé en session (clé jetable) : `com.jawladev.boutika`, `versionName` = version du site, `versionCode` 1, APK signé v2/v3 vérifié, minSdk 24. Le workflow reprend les mêmes commandes (non encore lancé sur GitHub).
